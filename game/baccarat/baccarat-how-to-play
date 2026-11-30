@@ -28,7 +28,7 @@
     "description": "用圖解看懂百家樂牌桌、三個投注區和佣金盒，再跟著四個步驟完整走一局。",
     "inLanguage": "zh-Hant",
     "datePublished": "2026-11-20",
-    "dateModified": "2026-11-26",
+    "dateModified": "2026-11-30",
     "author": { "@type": "Organization", "name": "玩局誌 PlayLogTW" },
     "publisher": { "@type": "Organization", "name": "玩局誌 PlayLogTW" },
     "mainEntityOfPage": "https://playlogtw.com/game/baccarat/baccarat-how-to-play"
@@ -215,7 +215,7 @@
   <header>
     <div class="nav-wrap">
       <a class="brand" href="/">
-        <img class="brand-logo" src="/playlogtw-logo.png" alt="玩局誌 PlayLogTW Logo" />
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
       </a>
 
       <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
@@ -234,7 +234,7 @@
     <h1>百家樂怎麼玩？圖解牌桌、投注區與每局 4 步驟</h1>
     <!-- TODO：作者名稱與日期請換成實際資料，並連到作者頁或關於頁 -->
     <p class="byline">
-      作者：<a href="/">玩局誌 PlayLogTW</a> ｜ 發布：<time datetime="2026-11-20">2026-11-20</time> ｜ 更新：<time datetime="2026-11-26">2026-11-26</time>
+      作者：<a href="/">玩局誌 PlayLogTW</a> ｜ 發布：<time datetime="2026-11-20">2026-11-20</time> ｜ 更新：<time datetime="2026-11-30">2026-11-30</time>
     </p>
     <p class="lead">
       第一次坐到百家樂桌前，最容易搞混的往往不是規則，而是桌上那一堆格子：哪一格押莊、哪一格押閒，旁邊那排編號小方格又是做什麼的？
@@ -356,9 +356,9 @@
     </div>
 
     <div class="next-box">
-      <span class="box-title">下一步：搞懂規則與賠率</span>
+      <span class="box-title">下一步：搞懂規則、賠率與牌路</span>
       <p style="margin-bottom: 0;">
-        → <a href="/game/baccarat/baccarat-rules">從零開始學百家樂規則：算點方式、補牌表、賠率與莊家優勢</a>
+        → <a href="/game/baccarat/baccarat-rules">從零開始學百家樂規則：算點方式、補牌表、賠率與莊家優勢</a> ｜ <a href="/game/baccarat/baccaratroad">百家樂牌路怎麼看？大路、珠盤路、下三路圖解教學</a>
       </p>
     </div>
 
