@@ -481,7 +481,7 @@
       大眼仔、小路、曱甴路合稱「下三路」，都是從大路衍生出來的比較路。
     </p>
     <figure class="article-fig">
-      <img src="image/fig1_overview.webp" alt="百家樂五種牌路對照圖：珠盤路、大路、大眼仔、小路與曱甴路" loading="lazy" />
+      <img src="/image/fig1_overview.webp" alt="百家樂五種牌路對照圖：珠盤路、大路、大眼仔、小路與曱甴路" loading="lazy" />
       <figcaption>圖 1：百家樂五種路單對照圖（珠盤路、大路與下三路）</figcaption>
     </figure>
 
@@ -495,7 +495,7 @@
       珠盤路就依序記錄這 6 個結果，和局也會占一格。珠盤路的優點是每一局都完整保留下來；缺點是比較不容易直接看出莊閒連續出現的形狀，所以接著才會用到大路。
     </p>
     <figure class="article-fig">
-      <img src="image/fig2_pearl.webp" alt="珠盤路 12 局原始紀錄圖解" loading="lazy" />
+      <img src="/image/fig2_pearl.webp" alt="珠盤路 12 局原始紀錄圖解" loading="lazy" />
       <figcaption>圖 2：珠盤路 12 局原始紀錄（每局一格，滿 6 格換欄）</figcaption>
     </figure>
 
@@ -513,7 +513,7 @@
       大路的欄長就是：<strong>1、3、1、2、3、1</strong>，也就是第一欄 1 格、第二欄 3 格，接著 1 格、2 格、3 格、1 格。一欄連續幾格，就代表該邊連開幾局。「連莊」、「連閒」就是從大路的排列看出來的。
     </p>
     <figure class="article-fig">
-      <img src="image/fig3_big.webp" alt="大路同邊往下與換邊換欄排列圖解" loading="lazy" />
+      <img src="/image/fig3_big.webp" alt="大路同邊往下與換邊換欄排列圖解" loading="lazy" />
       <figcaption>圖 3：大路同邊往下、換邊換欄示意圖</figcaption>
     </figure>
 
@@ -534,7 +534,7 @@
       大眼仔出現紅色，不代表莊贏，也不是在暗示下一局會開莊。
     </p>
     <figure class="article-fig">
-      <img src="image/fig4_bigeye.webp" alt="大眼仔空心圈符號與對照前 1 欄規則圖解" loading="lazy" />
+      <img src="/image/fig4_bigeye.webp" alt="大眼仔空心圈符號與對照前 1 欄規則圖解" loading="lazy" />
       <figcaption>圖 4：大眼仔符號與對照前 1 欄示意</figcaption>
     </figure>
 
@@ -543,7 +543,7 @@
       小路的判斷方式與大眼仔相似，只是比較的欄位更遠。大眼仔看前 1 欄，小路看前 2 欄，常見符號是實心點。因此，同一格大路在大眼仔可能是紅色，在小路卻可能是藍色，因為兩條路比較的對象不同。
     </p>
     <figure class="article-fig">
-      <img src="image/fig5_small.webp" alt="小路實心點符號與對照前 2 欄規則圖解" loading="lazy" />
+      <img src="/image/fig5_small.webp" alt="小路實心點符號與對照前 2 欄規則圖解" loading="lazy" />
       <figcaption>圖 5：小路符號與對照前 2 欄示意</figcaption>
     </figure>
 
@@ -552,7 +552,7 @@
       曱甴路也叫蟑螂路，常見符號是斜線。它比較前 3 欄的排列，紅色代表對得上，藍色代表對不上。因為需要更多歷史資料才能比較，曱甴路通常比大眼仔、小路更晚開始出現。
     </p>
     <figure class="article-fig">
-      <img src="image/fig6_cockroach.webp" alt="曱甴路斜線符號與對照前 3 欄規則圖解" loading="lazy" />
+      <img src="/image/fig6_cockroach.webp" alt="曱甴路斜線符號與對照前 3 欄規則圖解" loading="lazy" />
       <figcaption>圖 6：曱甴路符號與對照前 3 欄示意</figcaption>
     </figure>
 
@@ -696,7 +696,7 @@
     </div>
     <p>畫圖時，同色通常往下排，換色就換欄。</p>
     <figure class="article-fig">
-      <img src="image/fig7_derive.webp" alt="12 局實際結果推導珠盤路、大路與下三路完整圖" loading="lazy" />
+      <img src="/image/fig7_derive.webp" alt="12 局實際結果推導珠盤路、大路與下三路完整圖" loading="lazy" />
       <figcaption>圖 7：12 局結果推導五種路單完整對照圖</figcaption>
     </figure>
 
@@ -720,7 +720,7 @@
     </ul>
     <p>這些名稱只是描述已經出現的排列，不代表接下來一定會照著走。</p>
     <figure class="article-fig">
-      <img src="image/fig8_patterns.webp" alt="百家樂常見大路排列：長龍、單跳與雙跳圖解" loading="lazy" />
+      <img src="/image/fig8_patterns.webp" alt="百家樂常見大路排列：長龍、單跳與雙跳圖解" loading="lazy" />
       <figcaption>圖 8：常見牌路排列型態（長龍、單跳、雙跳）示意</figcaption>
     </figure>
 
@@ -736,7 +736,7 @@
       這個功能只是幫你預覽「如果開某一邊，路單會怎麼畫」，並不是在計算哪一邊比較容易贏。<strong>問路顯示全紅，不代表下一局勝率比較高；全藍也不代表下一局一定不會開。</strong>
     </p>
     <figure class="article-fig">
-      <img src="image/fig9_ask.webp" alt="百家樂莊問路與閒問路下三路預覽示意圖" loading="lazy" />
+      <img src="/image/fig9_ask.webp" alt="百家樂莊問路與閒問路下三路預覽示意圖" loading="lazy" />
       <figcaption>圖 9：莊問路與閒問路下三路預覽示意</figcaption>
     </figure>
 
