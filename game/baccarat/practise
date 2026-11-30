@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>百家樂補牌練習器：閒家與莊家第三張牌規則題庫與補牌表｜playlogtw-玩局誌</title>
+  <meta name="description" content="百家樂補牌規則怎麼記？透過互動式補牌練習器實際判斷閒補莊停、閒補莊補、閒停莊補與雙方皆停，並附上完整 0～9 點補牌表與常見誤區解析。" />
+  <link rel="canonical" href="https://playlogtw.com/game/baccarat/practise" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="百家樂補牌練習器：閒家與莊家第三張牌規則題庫與補牌表｜playlogtw-玩局誌" />
+  <meta property="og:description" content="透過互動式補牌練習器實際判斷閒補莊停、閒補莊補、閒停莊補與雙方皆停，並附上完整 0～9 點補牌表與常見誤區解析。" />
+  <meta property="og:url" content="https://playlogtw.com/game/baccarat/practise" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+      --ok: #22c55e;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.3;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin: 38px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+      color: var(--text);
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 22px 0 8px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 14px; color: #e2e8f0; }
+    ul, ol { margin: 0 0 18px; padding-left: 22px; color: #e2e8f0; }
+    li { margin-bottom: 8px; }
+
+    /* 互動補牌練習器樣式 */
+    .practice-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 22px 0 32px;
+    }
+    .practice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .practice-heading {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .stats-bar span strong {
+      color: var(--text);
+    }
+    .hands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .hand-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .hand-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pts-badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .cards-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .playing-card {
+      min-width: 48px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .playing-card.red { color: #dc2626; }
+    .playing-card.extra {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold);
+      border: 1px dashed var(--gold);
+      box-shadow: none;
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .choice-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+    .choice-btn.correct {
+      border-color: var(--ok);
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+    .choice-btn.wrong {
+      border-color: var(--bad);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+    .feedback-panel {
+      display: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+    }
+    .feedback-panel.show { display: block; }
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+    .feedback-title.ok { color: #4ade80; }
+    .feedback-title.bad { color: #f87171; }
+    .practice-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .next-q-btn {
+      background: var(--gold);
+      color: #0b1120;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .next-q-btn:hover { filter: brightness(1.06); }
+    .reset-stat-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .reset-stat-btn:hover { color: var(--text); border-color: var(--muted); }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 480px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 22px 0;
+    }
+    .callout strong { color: var(--gold); }
+    .next-box {
+      margin-top: 32px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲教學</a> / <a href="/game/baccarat/">百家樂</a> / 百家樂補牌練習
+    </div>
+
+    <span class="tag">百家樂實戰 · 互動補牌測驗與補牌表</span>
+    <h1>百家樂補牌練習：看牌面判要不要補牌，搭配完整補牌表</h1>
+    <p class="lead">
+      百家樂算點不難，但「到底誰要補第三張牌」常讓人看一眼就猶豫。這頁先用互動練習器讓你直接看牌面作答、看解析，下方再附上完整 0～9 點補牌表方便對照。
+    </p>
+
+    <!-- 互動補牌練習器 -->
+    <section class="practice-box" aria-label="百家樂互動補牌練習器">
+      <div class="practice-top">
+        <div class="practice-heading">互動補牌練習器（起手兩張牌判斷）</div>
+        <div class="stats-bar">
+          <span>已作答：<strong id="stat-total">0</strong></span>
+          <span>答對：<strong id="stat-correct">0</strong></span>
+          <span>連續答對：<strong id="stat-streak">0</strong></span>
+          <span>正確率：<strong id="stat-acc">0%</strong></span>
+        </div>
+      </div>
+
+      <div class="hands-grid">
+        <div class="hand-card">
+          <div class="hand-label">
+            <span>閒家起手牌</span>
+            <span class="pts-badge" id="player-pts">0 點</span>
+          </div>
+          <div class="cards-row" id="player-cards"></div>
+        </div>
+
+        <div class="hand-card">
+          <div class="hand-label">
+            <span>莊家起手牌</span>
+            <span class="pts-badge" id="banker-pts">0 點</span>
+          </div>
+          <div class="cards-row" id="banker-cards"></div>
+        </div>
+      </div>
+
+      <p style="margin-bottom: 10px; font-size: 0.94rem; color: var(--muted);">
+        請依起手牌點數判斷這一局的補牌動作：
+      </p>
+
+      <div class="choice-grid" id="choice-grid">
+        <button class="choice-btn" type="button" data-answer="both-stand">雙方皆停</button>
+        <button class="choice-btn" type="button" data-answer="player-draw-banker-stand">閒補莊停</button>
+        <button class="choice-btn" type="button" data-answer="player-draw-banker-draw">閒補莊補</button>
+        <button class="choice-btn" type="button" data-answer="player-stand-banker-draw">閒停莊補</button>
+      </div>
+
+      <div class="feedback-panel" id="feedback-panel" aria-live="polite">
+        <div class="feedback-title" id="feedback-title"></div>
+        <p id="feedback-detail" style="margin: 0;"></p>
+      </div>
+
+      <div class="practice-actions">
+        <button class="next-q-btn" type="button" id="next-q-btn">換下一題</button>
+        <button class="reset-stat-btn" type="button" id="reset-stat-btn">重設統計</button>
+      </div>
+    </section>
+
+    <h2>補牌判斷 3 步驟心法</h2>
+    <ol>
+      <li><strong>先看例牌（8 或 9 點）</strong>：閒家或莊家任一方起手兩張合計 8 或 9 點就是例牌（天生贏家），雙方都不補牌，直接比大小。</li>
+      <li><strong>再看閒家（0～5 補、6～7 停）</strong>：沒有例牌時，閒家 0～5 點必須補牌，6～7 點停牌。</li>
+      <li><strong>最後看莊家（看閒家有沒有補、補幾點）</strong>：如果閒家停牌，莊家就跟閒家一樣「0～5 補、6～7 停」；如果閒家有補牌，莊家 0～2 點必補、7 點必停，3～6 點則依下方補牌表對照閒家第三張牌的點數。</li>
+    </ol>
+
+    <div class="callout">
+      <strong>最常看錯的兩個點：</strong>莊家起手 <strong>6 點</strong>時，不是完全不能補，而是「閒家沒補或閒家補到非 6、7 點時停牌；若閒家補到 6 或 7 點，莊家要補牌」；莊家起手 <strong>3 點</strong>時，只有「閒家補到 8 點」莊家才不補，其餘狀況莊家都要補。
+    </div>
+
+    <h2>百家樂補牌規則對照表（0～9 點）</h2>
+    <p>
+      10、J、Q、K 算 0 點，A 算 1 點，其餘依牌面點數相加取個位數。下表整理各起手點數的補牌條件（含閒家未補牌時的莊家基本動作）：
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 14%;">點數</th>
+            <th style="width: 28%;">閒</th>
+            <th>庄</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0</strong></td>
+            <td>需要補牌</td>
+            <td>需要補牌</td>
+          </tr>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>需要補牌</td>
+            <td>需要補牌</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>需要補牌</td>
+            <td>需要補牌</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>需要補牌</td>
+            <td>若閒家未補牌則需要補牌；若閒家有補牌，<strong>如果閒補得 8，庄不需要補牌</strong>，其餘點數庄需要補牌</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td>需要補牌</td>
+            <td>若閒家未補牌則需要補牌；若閒家有補牌，<strong>如果閒補得 2、3、4、5、6、7，庄需要補牌</strong>（補得 0、1、8、9 則不需要補牌）</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>需要補牌</td>
+            <td>若閒家未補牌則需要補牌；若閒家有補牌，<strong>如果閒補得 4、5、6、7，庄需要補牌</strong>（補得 0、1、2、3、8、9 則不需要補牌）</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td>不需要補牌</td>
+            <td>若閒家未補牌，庄不需要補牌；若閒家有補牌，<strong>如果閒補得 6、7，庄需要補牌</strong>，其餘點數庄不需要補牌</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td>不需要補牌</td>
+            <td>不需要補牌</td>
+          </tr>
+          <tr>
+            <td><strong>8</strong></td>
+            <td>例牌，庄閒都不需要補牌</td>
+            <td>例牌，庄閒都不需要補牌</td>
+          </tr>
+          <tr>
+            <td><strong>9</strong></td>
+            <td>例牌，庄閒都不需要補牌</td>
+            <td>例牌，庄閒都不需要補牌</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="next-box">
+      <strong style="color: var(--gold); display: block; margin-bottom: 6px;">延伸閱讀：把算點、流程與看路串起來</strong>
+      <p style="margin: 0;">
+        想複習點數計算與賠率抽水，可看 <a href="/game/baccarat/baccarat-rules">從零開始學百家樂規則：算點方式、補牌表、賠率與莊家優勢</a>；想看完整牌桌與每局步驟，可看 <a href="/game/baccarat/baccarat-how-to-play">百家樂怎麼玩？圖解牌桌、投注區與每局 4 步驟</a>；想了解路單與風控，可看 <a href="/game/baccarat/baccaratroad">百家樂牌路怎麼看</a> 與 <a href="/risk-management/ev-and-bankroll">期望值與資金控管</a>。
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+
+  <script>
+    (function () {
+      const RANKS = [
+        { label: "A", val: 1 },
+        { label: "2", val: 2 },
+        { label: "3", val: 3 },
+        { label: "4", val: 4 },
+        { label: "5", val: 5 },
+        { label: "6", val: 6 },
+        { label: "7", val: 7 },
+        { label: "8", val: 8 },
+        { label: "9", val: 9 },
+        { label: "10", val: 0 },
+        { label: "J", val: 0 },
+        { label: "Q", val: 0 },
+        { label: "K", val: 0 }
+      ];
+      const SUITS = [
+        { sym: "♠", red: false },
+        { sym: "♥", red: true },
+        { sym: "♦", red: true },
+        { sym: "♣", red: false }
+      ];
+
+      let totalCount = 0;
+      let correctCount = 0;
+      let streakCount = 0;
+      let currentQuestion = null;
+
+      const elPlayerCards = document.getElementById("player-cards");
+      const elBankerCards = document.getElementById("banker-cards");
+      const elPlayerPts = document.getElementById("player-pts");
+      const elBankerPts = document.getElementById("banker-pts");
+      const elChoiceGrid = document.getElementById("choice-grid");
+      const elFeedback = document.getElementById("feedback-panel");
+      const elFeedbackTitle = document.getElementById("feedback-title");
+      const elFeedbackDetail = document.getElementById("feedback-detail");
+      const elNextBtn = document.getElementById("next-q-btn");
+      const elResetBtn = document.getElementById("reset-stat-btn");
+
+      function drawCard() {
+        const r = RANKS[Math.floor(Math.random() * RANKS.length)];
+        const s = SUITS[Math.floor(Math.random() * SUITS.length)];
+        return { text: s.sym + r.label, val: r.val, red: s.red };
+      }
+
+      function handTotal(c1, c2) {
+        return (c1.val + c2.val) % 10;
+      }
+
+      function bankerDrawsWhenPlayerDraws(bPts, p3Val) {
+        if (bPts <= 2) return true;
+        if (bPts === 3) return p3Val !== 8;
+        if (bPts === 4) return [2, 3, 4, 5, 6, 7].includes(p3Val);
+        if (bPts === 5) return [4, 5, 6, 7].includes(p3Val);
+        if (bPts === 6) return [6, 7].includes(p3Val);
+        return false;
+      }
+
+      function buildQuestion() {
+        const p1 = drawCard(), p2 = drawCard();
+        const b1 = drawCard(), b2 = drawCard();
+        const pPts = handTotal(p1, p2);
+        const bPts = handTotal(b1, b2);
+
+        let answer = "both-stand";
+        let reason = "";
+        let p3 = null;
+
+        if (pPts >= 8 || bPts >= 8) {
+          answer = "both-stand";
+          reason = `閒家 ${pPts} 點、莊家 ${bPts} 點，任一方起手 8 或 9 點為例牌，雙方皆停牌。`;
+        } else if (pPts <= 5) {
+          p3 = drawCard();
+          const bDraw = bankerDrawsWhenPlayerDraws(bPts, p3.val);
+          if (bDraw) {
+            answer = "player-draw-banker-draw";
+            reason = `閒家 ${pPts} 點（0～5 點）需補牌，補得 ${p3.text}（${p3.val} 點）；莊家 ${bPts} 點對照閒家第三張 ${p3.val} 點後也需補牌。`;
+          } else {
+            answer = "player-draw-banker-stand";
+            reason = `閒家 ${pPts} 點（0～5 點）需補牌，補得 ${p3.text}（${p3.val} 點）；莊家 ${bPts} 點對照閒家第三張 ${p3.val} 點後不需補牌。`;
+          }
+        } else {
+          if (bPts <= 5) {
+            answer = "player-stand-banker-draw";
+            reason = `閒家 ${pPts} 點（6～7 點）停牌；莊家 ${bPts} 點（0～5 點）需補牌。`;
+          } else {
+            answer = "both-stand";
+            reason = `閒家 ${pPts} 點（6～7 點）停牌，莊家 ${bPts} 點（6～7 點）也停牌，雙方皆停。`;
+          }
+        }
+
+        return { p1, p2, b1, b2, pPts, bPts, p3, answer, reason };
+      }
+
+      function renderCardEl(card, extraText) {
+        const span = document.createElement("span");
+        span.className = "playing-card" + (card.red ? " red" : "");
+        span.textContent = card.text;
+        if (extraText) {
+          const tag = document.createElement("span");
+          tag.className = "playing-card extra";
+          tag.textContent = extraText;
+          const wrap = document.createElement("span");
+          wrap.style.display = "inline-flex";
+          wrap.style.gap = "6px";
+          wrap.style.alignItems = "center";
+          wrap.appendChild(span);
+          wrap.appendChild(tag);
+          return wrap;
+        }
+        return span;
+      }
+
+      function updateStats() {
+        document.getElementById("stat-total").textContent = totalCount;
+        document.getElementById("stat-correct").textContent = correctCount;
+        document.getElementById("stat-streak").textContent = streakCount;
+        const acc = totalCount === 0 ? 0 : Math.round((correctCount / totalCount) * 100);
+        document.getElementById("stat-acc").textContent = acc + "%";
+      }
+
+      function loadNewQuestion() {
+        currentQuestion = buildQuestion();
+        elPlayerCards.innerHTML = "";
+        elBankerCards.innerHTML = "";
+        elPlayerCards.appendChild(renderCardEl(currentQuestion.p1));
+        elPlayerCards.appendChild(renderCardEl(currentQuestion.p2));
+        elBankerCards.appendChild(renderCardEl(currentQuestion.b1));
+        elBankerCards.appendChild(renderCardEl(currentQuestion.b2));
+
+        elPlayerPts.textContent = currentQuestion.pPts + " 點";
+        elBankerPts.textContent = currentQuestion.bPts + " 點";
+
+        elFeedback.classList.remove("show");
+        elFeedbackTitle.className = "feedback-title";
+        elFeedbackTitle.textContent = "";
+        elFeedbackDetail.textContent = "";
+
+        elChoiceGrid.querySelectorAll(".choice-btn").forEach((btn) => {
+          btn.disabled = false;
+          btn.classList.remove("correct", "wrong");
+        });
+      }
+
+      elChoiceGrid.addEventListener("click", function (e) {
+        const btn = e.target.closest(".choice-btn");
+        if (!btn || btn.disabled || !currentQuestion) return;
+
+        const picked = btn.getAttribute("data-answer");
+        const isRight = picked === currentQuestion.answer;
+
+        totalCount += 1;
+        if (isRight) {
+          correctCount += 1;
+          streakCount += 1;
+        } else {
+          streakCount = 0;
+        }
+        updateStats();
+
+        if (currentQuestion.p3) {
+          elPlayerCards.appendChild(
+            renderCardEl(currentQuestion.p3, "閒補：" + currentQuestion.p3.val + "點")
+          );
+        }
+
+        elChoiceGrid.querySelectorAll(".choice-btn").forEach((b) => {
+          b.disabled = true;
+          const ans = b.getAttribute("data-answer");
+          if (ans === currentQuestion.answer) {
+            b.classList.add("correct");
+          } else if (b === btn && !isRight) {
+            b.classList.add("wrong");
+          }
+        });
+
+        elFeedback.classList.add("show");
+        elFeedbackTitle.classList.add(isRight ? "ok" : "bad");
+        elFeedbackTitle.textContent = isRight ? "答對了！" : "答錯了，看看這題的判斷：";
+        elFeedbackDetail.textContent = currentQuestion.reason;
+      });
+
+      elNextBtn.addEventListener("click", loadNewQuestion);
+      elResetBtn.addEventListener("click", function () {
+        totalCount = 0;
+        correctCount = 0;
+        streakCount = 0;
+        updateStats();
+        loadNewQuestion();
+      });
+
+      loadNewQuestion();
+    })();
+  </script>
+</body>
+</html>
