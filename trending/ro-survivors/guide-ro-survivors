@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RO 倖存者是什麼？官方網址、玩法、職業推薦與二轉攻略一次看｜playlogtw-玩局誌</title>
+  <meta name="description" content="《RO 倖存者》（RO Survivors）完整介紹與新手攻略：整理原作者網址、基本玩法與 7 步驟、六大一轉與十二種二轉、關卡與裝備分數、精煉與組隊、最新交易規則、11 月改版紀錄與 FAQ。" />
+  <link rel="canonical" href="https://playlogtw.com/trending/ro-survivors/guide-ro-survivors" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="RO 倖存者是什麼？官方網址、玩法、職業推薦與二轉攻略一次看｜playlogtw-玩局誌" />
+  <meta property="og:description" content="整理原作者網址、基本玩法與 7 步驟、六大一轉與十二種二轉、關卡與裝備分數、精煉與組隊、最新交易規則、11 月改版紀錄與 FAQ。" />
+  <meta property="og:url" content="https://playlogtw.com/trending/ro-survivors/guide-ro-survivors" />
+  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.3;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 0 0 28px;
+    }
+    .toc-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 4px 18px;
+      font-size: 0.92rem;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin: 38px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+      color: var(--text);
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 22px 0 8px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 14px; color: #e2e8f0; }
+    ul, ol { margin: 0 0 18px; padding-left: 22px; color: #e2e8f0; }
+    li { margin-bottom: 8px; }
+    code {
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 22px 0;
+    }
+    .callout strong { color: var(--gold); }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 520px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .faq-q {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .faq-a {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .meta-note {
+      margin-top: 32px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .meta-note ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .next-box {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/trending/">熱門趨勢專區</a> / <a href="/trending/ro-survivors/">RO 倖存者</a> / 完整介紹與新手攻略
+    </div>
+
+    <span class="tag">RO Survivors · 完整介紹與攻略</span>
+    <h1>RO 倖存者是什麼？官方網址、玩法、職業推薦與二轉攻略一次看</h1>
+    <p class="lead">
+      《RO 倖存者》（RO Survivors）是一款由 Reven4nt 製作的非官方粉絲網頁遊戲，以《仙境傳說》（Ragnarok Online）的職業、魔物和場景為背景，結合《吸血鬼倖存者》類型的自動攻擊、生存與角色養成玩法。玩家可以選擇劍士、魔法師、弓箭手、服事、盜賊或商人，在關卡中擊殺魔物、收集經驗、強化技能，再挑戰 MVP 解鎖新地圖。遊戲透過瀏覽器就能遊玩，不需要下載大型安裝程式。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">項目</th>
+            <th>說明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>遊戲名稱</strong></td><td>RO 倖存者（RO Survivors）</td></tr>
+          <tr><td><strong>開發者</strong></td><td>Reven4nt</td></tr>
+          <tr><td><strong>遊戲類型</strong></td><td>倖存者類、生存割草、角色養成</td></tr>
+          <tr><td><strong>遊戲性質</strong></td><td>非官方粉絲自製作品</td></tr>
+          <tr><td><strong>官方遊戲入口</strong></td><td><a href="https://ro-survivors.com/" target="_blank" rel="noopener noreferrer">https://ro-survivors.com/</a></td></tr>
+          <tr><td><strong>遊玩方式</strong></td><td>電腦、手機瀏覽器</td></tr>
+          <tr><td><strong>初始職業</strong></td><td>劍士、魔法師、弓箭手、服事、盜賊、商人</td></tr>
+          <tr><td><strong>二轉職業</strong></td><td>12 種職業方向</td></tr>
+          <tr><td><strong>語言</strong></td><td>支援繁體中文</td></tr>
+          <tr><td><strong>遊戲狀態</strong></td><td>Beta 測試</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>先提醒：</strong>RO 倖存者不是 Gravity 發行的官方 RO 遊戲，而是使用《仙境傳說》相關素材製作的非官方粉絲作品。遊戲仍在 Beta 測試，職業能力、關卡條件和交易規則可能隨更新調整。本文新聞與版本資訊查核至 2026 年 11 月 27 日，職業與關卡數值表主要依 Beta 0.7.1 資料整理，尚未完整反映後續改版，實際遊戲內容請以遊戲內公告為準。
+    </div>
+
+    <nav class="toc" aria-label="文章目錄">
+      <div class="toc-title">快速跳轉章節</div>
+      <ul class="toc-list">
+        <li><a href="#sec-1">一、RO 倖存者是什麼？跟原本的 RO 有什麼不同？</a></li>
+        <li><a href="#sec-2">二、RO 倖存者是官方遊戲嗎？官方網址在哪？</a></li>
+        <li><a href="#sec-3">三、RO 倖存者怎麼玩？一局遊戲流程介紹</a></li>
+        <li><a href="#sec-4">四、RO 倖存者電腦、手機怎麼玩？操作方式與快捷鍵</a></li>
+        <li><a href="#sec-5">五、RO 倖存者新手攻略：帳號、難度與升級設定</a></li>
+        <li><a href="#sec-6">六、RO 倖存者職業推薦：六大一轉職業怎麼選？</a></li>
+        <li><a href="#sec-7">七、RO 倖存者二轉攻略：12 種職業怎麼選？</a></li>
+        <li><a href="#sec-8">八、RO 倖存者新手練功攻略：關卡順序與裝備分數</a></li>
+        <li><a href="#sec-9">九、RO 倖存者裝備攻略：精煉、卡片、素質與寵物</a></li>
+        <li><a href="#sec-10">十、RO 倖存者可以組隊嗎？最新交易規則整理</a></li>
+        <li><a href="#sec-11">十一、RO 倖存者 2026 年 11 月改版紀錄</a></li>
+        <li><a href="#sec-12">十二、RO 倖存者常見問題 FAQ</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="sec-1">一、RO 倖存者是什麼？跟原本的 RO 有什麼不同？</h2>
+    <p>
+      RO 倖存者可以理解成「把仙境傳說改成生存割草遊戲」。如果你玩過《吸血鬼倖存者》，應該很容易理解它的玩法：角色進入關卡後，魔物會不斷出現，你需要控制角色移動、躲避攻擊，而普通攻擊與技能會依照冷卻時間自動施放。
+    </p>
+    <p>
+      擊殺魔物可以取得經驗，升級後從卡片選項中挑選新技能或強化效果。隨著角色變強，畫面上的魔物也會越來越多，最後必須面對小頭目和 MVP。
+    </p>
+    <p>
+      不過，它不只是單純打一場就結束的遊戲。RO 倖存者保留了不少原本 RO 的養成元素，包括六大素質、職業等級、天賦樹、裝備精煉、魔物卡片和寵物。即使一局結束，角色累積的成長資源仍然可以繼續使用。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>RO 倖存者</th>
+            <th>傳統 RO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>核心玩法</strong></td><td>生存割草、自動攻擊</td><td>練功、打怪、任務</td></tr>
+          <tr><td><strong>戰鬥操作</strong></td><td>主要控制走位</td><td>主動操作技能與攻擊</td></tr>
+          <tr><td><strong>升級方式</strong></td><td>擊殺魔物取得經驗，選擇技能</td><td>擊殺魔物、完成任務</td></tr>
+          <tr><td><strong>職業系統</strong></td><td>一轉與二轉養成</td><td>完整職業轉職體系</td></tr>
+          <tr><td><strong>裝備系統</strong></td><td>裝備、精煉、卡片</td><td>裝備、精煉、卡片</td></tr>
+          <tr><td><strong>遊戲進度</strong></td><td>關卡推進與角色養成</td><td>地圖探索與角色成長</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      簡單來說，如果你喜歡 RO 的職業、魔物和懷舊場景，卻不想花大量時間操作每一次攻擊，RO 倖存者會是另一種不同的體驗。
+    </p>
+
+    <h2 id="sec-2">二、RO 倖存者是官方遊戲嗎？官方網址在哪？</h2>
+    <p>
+      這點要先講清楚。RO 倖存者是 Reven4nt 製作的非官方粉絲遊戲，並沒有取得 Gravity、李命進或其他 RO 營運商的正式認可，也不是官方推出的 RO 新作。開發者在法律聲明中也提醒，遊戲內容可能因版權要求而修改或移除，甚至可能停止營運或重置進度。
+    </p>
+
+    <h3>RO 倖存者原作者網址</h3>
+    <p>
+      原作者版本的遊戲入口：<a href="https://ro-survivors.com/" target="_blank" rel="noopener noreferrer">https://ro-survivors.com/</a>。原作者聲明，遊戲透過這個網站提供，其他人自行架設的版本不代表獲得授權或合作。
+    </p>
+    <p>
+      最近台灣玩家增加，網路上也出現一些名稱相似的網站，有些還加入拍賣、排行榜或組隊功能。要注意的是，網站名稱相似，不代表伺服器、帳號系統和角色資料互通。進入遊戲前，建議先確認：
+    </p>
+    <ul>
+      <li>網址是否為 <code>ro-survivors.com</code>。</li>
+      <li>網站是否清楚標示營運者與帳號政策。</li>
+      <li>不要下載來源不明的遊戲程式。</li>
+      <li>不要在其他網站輸入原本 RO 或其他遊戲的帳號密碼。</li>
+      <li>不要把第三方販售的帳號、裝備當成原作者提供的官方服務。</li>
+    </ul>
+
+    <h3>玩非官方同人遊戲要注意什麼？</h3>
+    <p>
+      因為不是正式營運的商業遊戲，開發者也可能隨時調整或移除內容。因此建議把它當成免費的同人遊戲體驗，不要投入輸不起的金錢，也不要花錢向陌生人購買帳號或裝備。
+    </p>
+
+    <h2 id="sec-3">三、RO 倖存者怎麼玩？一局遊戲流程介紹</h2>
+    <p>
+      遊戲主要分成三個部分：<strong>城鎮整備、關卡戰鬥、角色養成</strong>。第一次進入遊戲，不需要急著研究全部技能。先熟悉以下流程就能開始玩。
+    </p>
+
+    <h3>一局遊戲的 7 個步驟</h3>
+    <ol>
+      <li><strong>選擇職業：</strong>在普隆德拉廣場建立角色，選擇想玩的職業。</li>
+      <li><strong>整備裝備：</strong>確認目前的武器、防具與寵物。</li>
+      <li><strong>選擇關卡：</strong>找到遠征隊長，選擇要挑戰的地圖與難度。</li>
+      <li><strong>進入戰場：</strong>控制角色移動，利用自動攻擊與技能清除魔物。</li>
+      <li><strong>收集經驗：</strong>撿取經驗寶石，升級後選擇技能或強化效果。</li>
+      <li><strong>挑戰頭目：</strong>擊敗菁英怪取得寶箱，注意小頭目和 MVP 的攻擊範圍。</li>
+      <li><strong>解鎖新地圖：</strong>擊敗關卡 MVP，取得推進後續地圖的資格。</li>
+    </ol>
+
+    <h3>戰鬥時要注意什麼？</h3>
+    <p>
+      RO 倖存者不是站著讓技能自動打怪就好。普通攻擊和技能會在符合冷卻時間、射程及目標條件時自動施放，但角色仍然需要玩家控制走位。例如，畫面出現紅色攻擊範圍時，就應該盡快移動離開。如果為了繼續輸出而站在範圍內，很容易被怪物連續攻擊。
+    </p>
+    <p>
+      新手開局有一段怪物較少的緩衝時間，可以利用這段時間熟悉移動方式、技能射程與攻擊節奏。
+    </p>
+
+    <h3>角色等級與長期養成</h3>
+    <p>
+      RO 倖存者跟一般單局結束就重新開始的生存遊戲不同，保留了角色長期養成系統。每局結束後，角色累積的基本等級、職業等級與養成資源可以繼續使用，因此不需要每次進入關卡都從零開始。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%;">養成系統</th>
+            <th>主要用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Base Lv</strong></td><td>角色基本等級</td></tr>
+          <tr><td><strong>Job Lv</strong></td><td>職業等級，與二轉進度有關</td></tr>
+          <tr><td><strong>六大素質</strong></td><td>STR、AGI、VIT、INT、DEX、LUK</td></tr>
+          <tr><td><strong>天賦樹</strong></td><td>強化技能與職業玩法</td></tr>
+          <tr><td><strong>裝備系統</strong></td><td>提升角色能力與裝備分數</td></tr>
+          <tr><td><strong>卡片系統</strong></td><td>收集魔物卡片，增加額外效果</td></tr>
+          <tr><td><strong>寵物系統</strong></td><td>培養寵物親密度與配件</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="sec-4">四、RO 倖存者電腦、手機怎麼玩？操作方式與快捷鍵</h2>
+    <p>
+      RO 倖存者透過瀏覽器就能遊玩，不需要下載大型遊戲程式。電腦可以使用鍵盤、滑鼠或相容手把；手機則能透過觸控搖桿控制角色。如果想讓手機開啟遊戲更方便，可以使用瀏覽器的「加入主畫面」功能，建立類似 App 的入口。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">裝置</th>
+            <th>操作方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Windows 電腦</strong></td><td>瀏覽器、鍵盤、滑鼠或手把</td></tr>
+          <tr><td><strong>Mac 電腦</strong></td><td>瀏覽器與相容操作裝置</td></tr>
+          <tr><td><strong>Android 手機</strong></td><td>手機瀏覽器、觸控搖桿</td></tr>
+          <tr><td><strong>iPhone</strong></td><td>Safari、加入主畫面</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>常用快捷鍵整理</h3>
+    <p>以下依遊戲內圖書館員的操作說明整理：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>操作</th>
+            <th>鍵盤／滑鼠</th>
+            <th>手把或手機</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>移動</strong></td><td>WASD、方向鍵、滑鼠點擊</td><td>觸控搖桿、左搖桿</td></tr>
+          <tr><td><strong>傷害統計</strong></td><td>K</td><td>小地圖按鈕</td></tr>
+          <tr><td><strong>暫停／關閉視窗</strong></td><td>Esc</td><td>Start、B</td></tr>
+          <tr><td><strong>選擇升級卡片</strong></td><td>滑鼠點擊</td><td>點擊、A</td></tr>
+          <tr><td><strong>累積升級選擇</strong></td><td>B</td><td>升級按鈕</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      手機如果出現卡頓、發熱或閃退，可以先降低畫質與特效透明度，再關閉其他占用記憶體的 App。另外，依遊戲提供的帳號機制，電腦和手機使用同一帳號時，可以延續角色進度。
+    </p>
+
+    <h2 id="sec-5">五、RO 倖存者新手攻略：帳號、難度與升級設定</h2>
+    <p>
+      第一次進入遊戲，建議先把帳號和基本操作弄清楚，再開始研究職業配點。
+    </p>
+
+    <h3>建立帳號與角色</h3>
+    <p>
+      目前登入需要先建立帳號，不需要填寫電子郵件，也不需要付費。早期可以使用訪客模式直接遊玩，但依 <a href="https://www.nownews.com/news/6895039" target="_blank" rel="noopener noreferrer">NOWnews 11 月 24 日的報導</a>，目前已不開放訪客遊玩，需要先建立帳號。
+    </p>
+    <ul>
+      <li>一個帳號最多可以建立 15 個角色。</li>
+      <li>背包、未鑲入的卡片、礦石、卡普拉點數等部分資源為帳號共用。</li>
+      <li>建立帳號時可以設定安全問題，忘記密碼時可用來找回。</li>
+      <li>安全問題設定後不能隨意修改，答案要自行保存好。</li>
+    </ul>
+    <p>
+      伺服器人數過多時可能需要排隊；在普隆德拉廣場閒置太久，也可能被系統登出。
+    </p>
+
+    <h3>難度怎麼選？</h3>
+    <p>
+      選擇關卡時，可以透過難度滑桿調整挑戰程度。難度會影響怪物數量、血量、攻擊力、移動速度與事件強度。難度越高，戰利品倍率也會提高，但相對更容易死亡。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 35%;">遊玩方式</th>
+            <th>最高戰利品倍率</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>單人</strong></td><td>×2.5</td></tr>
+          <tr><td><strong>組隊</strong></td><td>×2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      新手不建議一開始就把難度拉滿。先熟悉技能、走位與頭目攻擊模式，確定能穩定擊敗 MVP，再慢慢提高難度，通常比一直挑戰打不過的關卡有效率。
+    </p>
+
+    <h3>立即升級與累積升級有什麼不同？</h3>
+    <p>
+      Beta 0.7 加入累積升級功能，玩家可以決定升級時是否暫停戰鬥。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>模式</th>
+            <th>運作方式</th>
+            <th>適合玩家</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>立即升級</strong></td><td>每次升級或開寶箱就暫停，選完後繼續</td><td>新手</td></tr>
+          <tr><td><strong>累積升級</strong></td><td>先累積升級與寶箱選擇，之後再一次處理</td><td>熟悉戰鬥節奏的玩家</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      累積升級可以減少戰鬥中斷，但也有風險。如果累積太多還沒選擇就倒下，未完成的選擇可能會消失。第一次玩建議先使用立即升級，等熟悉技能組合後，再改用累積升級。
+    </p>
+
+    <h2 id="sec-6">六、RO 倖存者職業推薦：六大一轉職業怎麼選？</h2>
+    <p>
+      目前角色建立畫面提供六種一轉職業：劍士、魔法師、弓箭手、服事、盜賊、商人。每個職業的初始血量、移動速度、護甲與主要傷害素質都不同。如果你第一次玩，不需要急著找網路上的最高傷害流派，先選擇符合自己操作習慣的職業就好。
+    </p>
+
+    <h3>六大職業基本能力比較</h3>
+    <p>以下數值依 Beta 0.7.1 職業資料整理，尚未完整反映 11 月 23 日之後的技能平衡調整。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>職業</th>
+            <th>初始技能</th>
+            <th>主要傷害素質</th>
+            <th>HP</th>
+            <th>移動速度</th>
+            <th>護甲</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>劍士</strong></td><td>狂擊</td><td>STR</td><td>130</td><td>150</td><td>1</td></tr>
+          <tr><td><strong>魔法師</strong></td><td>火箭術</td><td>INT</td><td>80</td><td>145</td><td>0</td></tr>
+          <tr><td><strong>弓箭手</strong></td><td>二連矢</td><td>DEX</td><td>95</td><td>165</td><td>0</td></tr>
+          <tr><td><strong>服事</strong></td><td>治癒術</td><td>INT／STR</td><td>105</td><td>150</td><td>1</td></tr>
+          <tr><td><strong>盜賊</strong></td><td>施毒</td><td>STR</td><td>90</td><td>175</td><td>0</td></tr>
+          <tr><td><strong>商人</strong></td><td>金錢攻擊</td><td>STR</td><td>130</td><td>145</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>劍士：第一次玩最容易上手</h3>
+    <p>
+      劍士的優勢是血量和護甲。初始 HP 130，與商人並列六大一轉職業最高。主要技能狂擊屬於近戰攻擊，需要靠近魔物輸出。劍士系使用單手或雙手武器時，近戰普通攻擊還有額外傷害加成。如果你還不熟悉怪物攻擊範圍，劍士的生存容錯率會比較好。
+    </p>
+
+    <h3>魔法師：遠距離法術輸出</h3>
+    <p>
+      魔法師主要依賴 INT 提升魔法傷害，初始技能是火箭術，後續還能取得冰箭術、雷擊術。這三種箭術的攻擊方式和詠唱設定不同，適合喜歡遠距離清怪的玩家。缺點是初始 HP 只有 80，是六大職業最低。被大量怪物包圍時，必須依靠走位保持距離。另外，11 月 23 日的技能平衡更新曾引起法師玩家討論，不能直接把舊版技能傷害當成目前實際表現。
+    </p>
+
+    <h3>弓箭手：移動快，適合邊跑邊打</h3>
+    <p>
+      弓箭手初始移動速度 165，使用弓箭時具有貫穿攻擊。初始技能二連矢可以搭配走位持續輸出，適合採用風箏打法。不過弓箭手初始 HP 只有 95，護甲也沒有額外加成，不適合長時間待在怪物群中。
+    </p>
+
+    <h3>服事：能治療，也能轉近戰</h3>
+    <p>
+      服事比較特別，因為二轉可以選擇祭司或武僧，兩種職業的玩法差異很大。想走治療、祝福與輔助路線，可以考慮 INT；想轉武僧、走近戰攻擊，可以考慮 STR。如果喜歡支援隊友，服事是值得考慮的選擇；想體驗近戰連續技，也可以往武僧方向發展。
+    </p>
+
+    <h3>盜賊：六大職業移動速度最快</h3>
+    <p>
+      盜賊初始移動速度 175，是六大職業最快的。初始技能施毒讓攻擊帶有毒素傷害，後續還能搭配飛刀扇、投擲石頭等技能。優勢是移動靈活，適合不斷移動、調整攻擊位置的玩家。但 HP 只有 90，沒有額外護甲，操作時需要避免被怪物包圍。
+    </p>
+
+    <h3>商人：使用金幣攻擊的特殊職業</h3>
+    <p>
+      商人初始 HP 130，與劍士並列最高。主要技能金錢攻擊與金幣雨都是利用金幣造成傷害，攻擊節奏比較慢，但單次攻擊威力高。商人系也有近戰攻擊加成，二轉可以選擇鐵匠或鍊金術師。
+    </p>
+
+    <h3>六大職業推薦怎麼選？</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>你的遊玩習慣</th>
+            <th>推薦職業</th>
+            <th>原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>第一次遊玩</strong></td><td>劍士</td><td>血量高、有護甲</td></tr>
+          <tr><td><strong>喜歡魔法</strong></td><td>魔法師</td><td>遠距離法術攻擊</td></tr>
+          <tr><td><strong>喜歡風箏怪物</strong></td><td>弓箭手</td><td>移動速度快、有貫穿攻擊</td></tr>
+          <tr><td><strong>喜歡支援隊友</strong></td><td>服事</td><td>治療與祝福技能</td></tr>
+          <tr><td><strong>喜歡高速移動</strong></td><td>盜賊</td><td>六職中移動速度最快</td></tr>
+          <tr><td><strong>喜歡重擊輸出</strong></td><td>商人</td><td>血量高、金幣攻擊有特色</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      另外，跆拳少年、忍者、神槍手等職業曾出現在後續規劃中，但角色建立畫面上的鎖定圖示，不代表已經正式開放。實際可選職業，仍要以遊戲內建立角色畫面為準。
+    </p>
+
+    <h2 id="sec-7">七、RO 倖存者二轉攻略：12 種職業怎麼選？</h2>
+    <p>
+      一轉只是角色養成的開始，二轉才是後續職業玩法的重要分水嶺。目前六種一轉職業各有兩種二轉方向，總共 12 種。不同二轉職業會取得不同技能與天賦，連帶影響角色的攻擊方式與養成方向。不過遊戲仍在 Beta 測試，完整二轉技能並非全部穩定開放。以下職業定位與數值以測試版資料為參考，實際內容請以遊戲內為準。
+    </p>
+
+    <h3>RO 倖存者二轉條件</h3>
+    <p>依目前整理的測試版資料，二轉需要完成以下條件：</p>
+    <ul>
+      <li>職業等級 Job Lv 達到 50。</li>
+      <li>擊敗指定前置 MVP（月夜貓）。</li>
+      <li>裝備分數達到 185。</li>
+      <li>解鎖普隆德拉城劇情並完成指定關卡。</li>
+    </ul>
+    <p>
+      條件達成後，可以前往普隆德拉城完成二轉。這段轉職劇情比較特殊，不能組隊，也沒有一般關卡的難度調整與戰利品結算。如果同一帳號已經有角色完成過這段劇情，其他符合條件的角色可以使用跳過劇情的方式轉職，實際選項以遊戲內顯示為準。
+    </p>
+
+    <h3>12 種二轉職業能力比較</h3>
+    <p>以下 HP 與職業定位依 Beta 0.7.1 資料整理，並非 0.8.2 改版後已重新核實的最新數值。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>一轉職業</th>
+            <th>二轉職業</th>
+            <th>HP</th>
+            <th>主要特色</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>劍士</td><td><strong>騎士</strong></td><td>360</td><td>大嘴鳥、長矛、雙手劍</td></tr>
+          <tr><td>劍士</td><td><strong>十字軍</strong></td><td>380</td><td>盾牌、防禦、神聖攻擊</td></tr>
+          <tr><td>魔法師</td><td><strong>巫師</strong></td><td>205</td><td>隕石、暴風雪、大範圍魔法</td></tr>
+          <tr><td>魔法師</td><td><strong>賢者</strong></td><td>240</td><td>元素、魔法領域、自動法術</td></tr>
+          <tr><td>弓箭手</td><td><strong>獵人</strong></td><td>230</td><td>獵鷹、陷阱、遠程攻擊</td></tr>
+          <tr><td>弓箭手</td><td><strong>吟遊詩人／舞孃</strong></td><td>220</td><td>歌曲、舞蹈、輔助效果</td></tr>
+          <tr><td>服事</td><td><strong>祭司</strong></td><td>270</td><td>治療、祝福、驅魔</td></tr>
+          <tr><td>服事</td><td><strong>武僧</strong></td><td>300</td><td>拳擊、氣彈、連續技</td></tr>
+          <tr><td>盜賊</td><td><strong>刺客</strong></td><td>250</td><td>拳刃、毒素、暗影攻擊</td></tr>
+          <tr><td>盜賊</td><td><strong>流氓</strong></td><td>205</td><td>背刺、掠奪、特殊技巧</td></tr>
+          <tr><td>商人</td><td><strong>鐵匠</strong></td><td>370</td><td>錘擊、鍛造、近戰攻擊</td></tr>
+          <tr><td>商人</td><td><strong>鍊金術師</strong></td><td>370</td><td>強酸、火焰瓶、植物、生命體</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      補充：吟遊詩人與舞孃是同一個二轉職業，會依角色性別顯示不同名稱，共用技能與天賦設定。
+    </p>
+
+    <h3>劍士二轉：騎士還是十字軍？</h3>
+    <p>
+      騎士偏向攻擊型近戰，可以使用長矛與雙手劍，也能騎乘大嘴鳥，適合喜歡近身持續輸出的玩家。十字軍著重盾牌、防禦與神聖攻擊，Beta 0.7.1 資料中的初始 HP 為 380，是表列二轉職業最高。如果想繼續走穩定近戰路線，可以考慮十字軍；想要更偏攻擊的打法，可以選騎士。
+    </p>
+
+    <h3>魔法師二轉：巫師還是賢者？</h3>
+    <p>
+      巫師以隕石術、暴風雪等大範圍魔法為主，適合喜歡快速清理大量魔物的玩家。賢者著重元素控制、魔法領域與自動施法，技能組合相對多元。簡單來說，巫師偏向直接輸出，賢者則更重視不同魔法效果的搭配。
+    </p>
+
+    <h3>弓箭手二轉：獵人還是吟遊詩人／舞孃？</h3>
+    <p>
+      獵人延續弓箭手的遠程攻擊，加入獵鷹和陷阱技能，適合遠距離輸出與控場。吟遊詩人／舞孃以歌曲、舞蹈與輔助效果為特色，玩法不再只是單純射箭。喜歡遠距離輸出的玩家可以選獵人；想嘗試不同輔助與技能效果，可以考慮吟遊詩人／舞孃。
+    </p>
+
+    <h3>服事二轉：祭司還是武僧？</h3>
+    <p>
+      祭司延續服事的治療與祝福能力，加入驅魔和神聖攻擊，適合喜歡輔助與支援的玩家。武僧走近戰攻擊路線，主要使用拳擊、氣彈與連續技，並包含 RO 玩家熟悉的阿修羅霸凰拳。如果不想一直扮演輔助角色，武僧會是完全不同的選擇。
+    </p>
+
+    <h3>盜賊二轉：刺客還是流氓？</h3>
+    <p>
+      刺客以拳刃、毒素與暗影攻擊為主，延續盜賊的高機動與近戰爆發特色。流氓著重背刺、掠奪與特殊技巧，玩法比較重視技能組合。喜歡直接輸出和快速攻擊可以選刺客；想玩不同技能機制，可以考慮流氓。
+    </p>
+
+    <h3>商人二轉：鐵匠還是鍊金術師？</h3>
+    <p>
+      鐵匠以錘擊和鍛造相關能力為主，延續商人的近戰重擊特色。鍊金術師可以使用強酸、火焰瓶、植物與生命體，玩法比一般近戰職業更多元。兩者在 Beta 0.7.1 資料中的初始 HP 都是 370，選擇時可以優先考慮自己喜歡的技能機制。
+    </p>
+
+    <h3>二轉新手推薦怎麼選？</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">需求</th>
+            <th>可以考慮的職業</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>想要較高血量</strong></td><td>十字軍、鐵匠、鍊金術師、騎士</td></tr>
+          <tr><td><strong>喜歡大範圍魔法</strong></td><td>巫師</td></tr>
+          <tr><td><strong>喜歡遠程攻擊</strong></td><td>獵人</td></tr>
+          <tr><td><strong>喜歡輔助與治療</strong></td><td>祭司</td></tr>
+          <tr><td><strong>喜歡近戰連續技</strong></td><td>武僧</td></tr>
+          <tr><td><strong>喜歡快速近戰爆發</strong></td><td>刺客</td></tr>
+          <tr><td><strong>喜歡特殊技能組合</strong></td><td>賢者、流氓、鍊金術師</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      HP 只是選擇職業的其中一個參考。技能範圍、冷卻時間、攻擊方式和天賦配置，同樣會影響實際戰鬥表現。轉職前也可以先查看原作者網站的天賦樹：<a href="https://ro-survivors.com/talents.html" target="_blank" rel="noopener noreferrer">https://ro-survivors.com/talents.html</a>。先確認想玩的職業方向，再決定素質與天賦怎麼分配，會比只看初始 HP 更有幫助。
+    </p>
+
+    <h2 id="sec-8">八、RO 倖存者新手練功攻略：關卡順序與裝備分數</h2>
+    <p>
+      新手最常遇到的問題之一，就是角色等級明明不低，卻進不了下一張地圖。這通常與裝備分數、前置 MVP 或職業經驗收益有關。RO 倖存者的每張地圖都有不同的怪物強度和進入條件。當同一張地圖提供的職業經驗逐漸減少，就可以考慮往下一張地圖推進。
+    </p>
+
+    <h3>新手關卡順序與裝備需求</h3>
+    <p>以下數值依 Beta 0.7.1 資料整理，11 月 23～24 日的改版後，實際要求仍應以遠征隊長顯示為準。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>關卡</th>
+            <th>建議等級</th>
+            <th>最低裝備分數</th>
+            <th>職業等級參考上限</th>
+            <th>備註</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>普隆德拉原野</strong></td><td>1～8</td><td>0</td><td>12</td><td>起始地圖</td></tr>
+          <tr><td><strong>普隆德拉地下水道</strong></td><td>9～12</td><td>20</td><td>20</td><td>MVP：黃金盜蟲</td></tr>
+          <tr><td><strong>沉船</strong></td><td>13～15</td><td>40</td><td>25</td><td>有劇情關卡</td></tr>
+          <tr><td><strong>柏伊亞嵐島</strong></td><td>16～20</td><td>110</td><td>31</td><td>MVP：海王</td></tr>
+          <tr><td><strong>斐揚森林</strong></td><td>21～25</td><td>135</td><td>38</td><td>擊敗前置 MVP 後開放</td></tr>
+          <tr><td><strong>斐揚洞穴</strong></td><td>26～30</td><td>165</td><td>49</td><td>二轉前重要練功地圖</td></tr>
+          <tr><td><strong>普隆德拉城</strong></td><td>31～35</td><td>185</td><td>Job 50</td><td>二轉劇情</td></tr>
+          <tr><td><strong>燈籠節</strong></td><td>26～30</td><td>0</td><td>依活動設定</td><td>季節限定地圖</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>為什麼很多玩家會刷斐揚洞穴？</h3>
+    <p>
+      斐揚洞穴是二轉前的重要練功地圖。前面幾張地圖的職業經驗都有收益上限，當角色等級接近該地圖的經驗上限後，繼續刷同一張地圖的效率就會下降。如果目標是把 Job Lv 練到 50，可以將斐揚洞穴列入主要練功地點。
+    </p>
+
+    <h3>裝備分數不夠怎麼辦？</h3>
+    <p>
+      每張地圖都有最低裝備分數要求，沒達標就無法進入。提高裝備分數的主要方式包括：
+    </p>
+    <ul>
+      <li>更換高階武器與防具。</li>
+      <li>淘汰不適合目前職業的裝備。</li>
+      <li>利用精煉提高裝備能力。</li>
+      <li>留意寵物是否能提供裝備分數。</li>
+    </ul>
+    <p>
+      如果等級已經達到要求，卻還是無法進入下一張地圖，可以依序檢查：前一張地圖的 MVP 是否已經擊敗？裝備分數是否達標？是否缺少指定裝備或寵物？遠征隊長是否還顯示其他前置條件？不要只顧著刷等級，有時候先換一件合適的裝備，就能解決卡關問題。
+    </p>
+
+    <h2 id="sec-9">九、RO 倖存者裝備攻略：精煉、卡片、素質與寵物</h2>
+    <p>
+      裝備是角色戰力的重要來源。擊敗魔物可以取得不同品質的裝備與卡片，除了直接更換更好的裝備，也可以透過精煉、卡片鑲嵌與寵物培養提升能力。
+    </p>
+
+    <h3>裝備品質與卡片怎麼選？</h3>
+    <p>
+      裝備會依照品質區分顏色，品質越高，通常能力越好，也可能附帶更多特殊效果。部分傳說裝備還會提供額外技能傷害加成。因此挑選裝備時，不要只看裝備分數，也要確認附加能力是否符合自己的職業。例如，魔法師應該優先留意與 INT、魔法傷害相關的能力，而近戰職業則可以注意 STR 與近戰輸出效果。
+    </p>
+    <p>
+      卡片則是透過擊敗特定魔物取得，可以鑲嵌在指定裝備部位，提供額外能力。拿到好卡片時，建議先確認目前裝備是否值得長期使用，再決定要不要鑲嵌。
+    </p>
+
+    <h3>裝備精煉最高可以到幾級？</h3>
+    <p>
+      精煉需要找普隆德拉廣場的鐵匠忽克連。依測試版本資料，裝備最高可以精煉至 +10，+4 以內屬於安全區，從 +5 開始失敗就可能導致裝備與卡片一起損失。新手建議先把常用裝備提高到 +4，不需要急著挑戰高精煉。背包裡不常使用的裝備，也可以開啟保護功能，避免不小心賣掉或丟棄。
+    </p>
+
+    <h3>卡普拉點數可以做什麼？</h3>
+    <p>
+      不需要的裝備與卡片可以交給礦石商人處理，換取卡普拉點數。卡普拉點數可以用來購買精煉礦石、寵物配件及其他資源。部分資源屬於帳號共用，因此建立新角色時，也能使用已經累積的資源。
+    </p>
+
+    <h3>六大素質怎麼分配？</h3>
+    <p>遊戲有六種基本素質：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">素質</th>
+            <th>主要作用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>STR</strong></td><td>近戰物理傷害</td></tr>
+          <tr><td><strong>AGI</strong></td><td>冷卻縮減等能力</td></tr>
+          <tr><td><strong>VIT</strong></td><td>生命恢復與治療相關效果</td></tr>
+          <tr><td><strong>INT</strong></td><td>魔法傷害</td></tr>
+          <tr><td><strong>DEX</strong></td><td>遠程攻擊與相關能力</td></tr>
+          <tr><td><strong>LUK</strong></td><td>爆擊率等能力</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      各職業適合的主要素質不同：劍士、盜賊、商人主要考慮 STR，魔法師主要考慮 INT，弓箭手偏 DEX，服事則依二轉方向考慮 INT 或 STR。
+    </p>
+    <p>
+      <strong>素質需要全部集中在同一項嗎？</strong>不一定。部分素質存在收益遞減，全部投入單一屬性，不代表傷害或能力會一直等比例增加。除了主要傷害素質，也應該考慮冷卻縮減、生存能力及其他屬性帶來的實際效果。如果還不確定怎麼點，可以先嘗試不同配置，再觀察實戰表現。遊戲提供面板重置功能時，也可以利用重置調整方向。
+    </p>
+    <p>
+      <strong>天賦樹怎麼選？</strong>每個職業有三棵天賦樹，隨著 Job Lv 提升可以取得天賦點數。天賦可能強化技能傷害、增加攻擊目標數，或讓技能取得特殊效果。部分高階天賦甚至會改變技能的使用方式，因此不要只看單一技能的傷害數字。建議先決定一轉與二轉的職業方向，再研究適合的技能與天賦搭配。
+    </p>
+
+    <h3>寵物與成就系統</h3>
+    <p>
+      寵物蛋可以透過擊敗特定魔物取得。取得寵物後，可以帶著寵物一起冒險，提高親密度。親密度達到一定程度後，可以找寵物飼育員購買配件，繼續培養寵物。
+    </p>
+    <p>
+      成就則以帳號為單位，完成指定條件後可以取得事蹟點數，兌換部分遊戲功能。另外，擊敗特定關卡頭目達到指定次數，也可能取得對應的外觀獎勵。如果喜歡收集，寵物、成就與頭目擊殺紀錄都是可以慢慢累積的內容。
+    </p>
+
+    <h2 id="sec-10">十、RO 倖存者可以組隊嗎？最新交易規則整理</h2>
+    <p>
+      RO 倖存者可以在普隆德拉廣場邀請其他玩家組隊。依目前整理的測試版規則，一隊最多 3 人，由隊長負責選擇關卡與主機端運算。
+    </p>
+
+    <h3>組隊時要注意什麼？</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">項目</th>
+            <th>規則</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>隊伍人數</strong></td><td>最多 3 人</td></tr>
+          <tr><td><strong>經驗與本局等級</strong></td><td>依隊伍規則共享</td></tr>
+          <tr><td><strong>金幣</strong></td><td>依隊伍規則共享</td></tr>
+          <tr><td><strong>肉等部分拾取物品</strong></td><td>由實際撿到的玩家持有</td></tr>
+          <tr><td><strong>關卡結算</strong></td><td>戰利品進行分配</td></tr>
+          <tr><td><strong>Need 次數</strong></td><td>每位玩家每局 2 次</td></tr>
+          <tr><td><strong>Need 使用限制</strong></td><td>只能用在自己職業能穿戴的物品</td></tr>
+          <tr><td><strong>二轉劇情</strong></td><td>普隆德拉城二轉劇情不能組隊</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      如果想拿特定職業的傳說裝備，建議在開打前先跟隊友溝通，避免結算時才發生爭議。
+    </p>
+
+    <h3>RO 倖存者最新交易規則</h3>
+    <p>
+      2026 年 11 月中旬，交易系統經過多次調整。早期玩家可以比較自由地交換裝備，後來因為機器人刷寶與現金交易等問題，開發者開始增加交易限制，避免新帳號大量轉移物品給主帳號。依原文整理的測試版規則：
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">交易項目</th>
+            <th>規則</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>帳號資格</strong></td><td>雙方帳號建立滿 3 天</td></tr>
+          <tr><td><strong>每日交易次數</strong></td><td>每個帳號每天 3 次</td></tr>
+          <tr><td><strong>普通至史詩裝備</strong></td><td>需與好友建立好友關係滿 3 天</td></tr>
+          <tr><td><strong>傳說裝備與卡片</strong></td><td>取得後 1 小時內，限當時同隊隊友交易</td></tr>
+          <tr><td><strong>單人取得的傳說物品</strong></td><td>不符合上述隊伍交易條件</td></tr>
+          <tr><td><strong>交易取得物品</strong></td><td>綁定帳號，無法再次轉交</td></tr>
+          <tr><td><strong>卡普拉點數與礦石</strong></td><td>不可交易</td></tr>
+          <tr><td><strong>已鑲嵌卡片的裝備</strong></td><td>不可交易</td></tr>
+          <tr><td><strong>改版前取得的物品</strong></td><td>依當時規則列為不可交易</td></tr>
+          <tr><td><strong>禁言帳號</strong></td><td>禁言期間無法發起或接受交易</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Beta 0.7.3 另外加入公平交易限制，雙方放入的物品價值差距最多不能超過 10%。也就是說，即使帳號和好友條件都符合，也不能單方面把大量高價值裝備轉給朋友。
+    </p>
+
+    <h3>想送裝備給朋友怎麼做？</h3>
+    <p>
+      如果要交換普通裝備，建議提早建立好友關係，並確認雙方帳號都符合交易資格。如果目標是傳說裝備或卡片，更要注意取得時間與隊伍狀態。因為這類物品的交易資格與取得當下是否在同一隊有關，最好在進入關卡前就先確認好。交易前也要仔細核對雙方放入的物品。開發者已提醒，因為操作失誤或信錯人造成的損失，不保證能追回。
+    </p>
+
+    <h3>RO 倖存者可以用現金買賣裝備嗎？</h3>
+    <p>
+      不可以。RMT（Real Money Trading）指的是使用真實貨幣買賣遊戲帳號、裝備、物品或點數。依遊戲規範，這類行為可能導致買賣雙方帳號遭到永久刪除，而且不提供補償。此外，修改遊戲程式、使用機器人或巨集、透過瀏覽器主控台取得不公平優勢，以及利用漏洞牟利，也可能受到處分。
+    </p>
+
+    <h2 id="sec-11">十一、RO 倖存者 2026 年 11 月改版紀錄</h2>
+    <p>
+      RO 倖存者目前仍處於 Beta 測試階段，職業平衡、技能傷害、交易條件和伺服器規則都可能變動。尤其 11 月 23～24 日的更新，對部分職業和戰鬥機制有明顯影響。
+    </p>
+
+    <h3>11 月 23～24 日更新重點</h3>
+    <ul>
+      <li><strong>11 月 23 日：職業與技能平衡調整。</strong>依 NOWnews 報導，這次更新調整了多項職業技能傷害。其中法師三矢被玩家指出傷害降低約 44%，這個數字屬於玩家回報，並非官方公布的完整平衡數據。</li>
+      <li><strong>11 月 24 日：Beta 0.8.2 更新。</strong>取消 Boss 單次技能最多扣除 5% 生命的限制，改為依技能設定減傷；神祇改為 20 級時手動選擇；一般怪物卡片效果恢復為 Beta 0.8 之前的數值。</li>
+    </ul>
+
+    <h3>近期版本更新紀錄</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>版本／更新</th>
+            <th>日期</th>
+            <th>主要更新</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Beta 0.8.2</strong></td><td>11/24</td><td>Boss 技能傷害限制調整、神祇改為 20 級手動選擇、一般怪物卡片效果調整</td></tr>
+          <tr><td><strong>11/23 更新</strong></td><td>11/23</td><td>多項職業平衡與技能傷害調整</td></tr>
+          <tr><td><strong>Beta 0.7.6</strong></td><td>11/19</td><td>升級自動選擇功能、同網路帳號限制</td></tr>
+          <tr><td><strong>Beta 0.7.3</strong></td><td>11/17</td><td>公平交易限制、加入日文</td></tr>
+          <tr><td><strong>Beta 0.7.1</strong></td><td>11/16</td><td>修正二轉傷害調整</td></tr>
+          <tr><td><strong>Beta 0.7</strong></td><td>11/15</td><td>加入燈籠節季節關卡</td></tr>
+          <tr><td><strong>Beta 0.6.8</strong></td><td>11/14</td><td>大幅調整交易規則</td></tr>
+          <tr><td><strong>Beta 0.6.6</strong></td><td>11/13</td><td>帳號與遊戲登入機制調整</td></tr>
+          <tr><td><strong>Beta 0.5.4</strong></td><td>11/10</td><td>繁體中文譯名校對</td></tr>
+          <tr><td><strong>Beta 0.5.2</strong></td><td>11/09</td><td>加入繁體中文</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      特別提醒：本文的職業能力與關卡需求表仍以 Beta 0.7.1 為主要資料基準，不能直接當成 Beta 0.8.2 的最新數值。選職業、配點或刷裝備前，最好先查看遊戲內目前的技能說明與公告。
+    </p>
+
+    <h2 id="sec-12">十二、RO 倖存者常見問題 FAQ</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">Q1：RO 倖存者是什麼遊戲？</div>
+      <p class="faq-a">RO 倖存者是一款由 Reven4nt 製作的非官方粉絲網頁遊戲，以《仙境傳說》的職業、魔物和場景為背景，結合自動攻擊、生存割草與角色養成玩法。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q2：RO 倖存者是官方正版遊戲嗎？</div>
+      <p class="faq-a">不是。RO 倖存者是非官方粉絲自製作品，並非 Gravity 發行或正式授權的 RO 新作。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q3：RO 倖存者官方網址是什麼？</div>
+      <p class="faq-a">原作者版本的遊戲入口是 <a href="https://ro-survivors.com/" target="_blank" rel="noopener noreferrer">https://ro-survivors.com/</a>。其他名稱相似的網站不代表與原作者合作，帳號與角色資料也不要預設互通。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q4：RO 倖存者需要下載嗎？手機可以玩嗎？</div>
+      <p class="faq-a">不需要下載大型安裝程式，透過電腦或手機瀏覽器就能遊玩。Android 與 iPhone 都可以使用瀏覽器開啟，也可以將網站加入主畫面，方便下次進入。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q5：RO 倖存者有繁體中文嗎？</div>
+      <p class="faq-a">有。Beta 0.5.2 已加入繁體中文，後續也經過社群玩家協助校對職業與技能名稱，可以在遊戲語言設定中切換。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q6：RO 倖存者新手推薦選哪個職業？</div>
+      <p class="faq-a">第一次玩可以優先考慮劍士。它的初始 HP 為 130，還有護甲，容錯率相對較好。喜歡遠程攻擊可以選弓箭手或魔法師；喜歡高速移動可以選盜賊；想玩治療與支援則可以考慮服事。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q7：RO 倖存者怎麼二轉？</div>
+      <p class="faq-a">依測試版資料，需要 Job Lv 50、擊敗指定前置 MVP、裝備分數達到 185，並完成普隆德拉城的轉職劇情。六大一轉職業各有兩種二轉方向，總共 12 種。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q8：RO 倖存者哪個二轉職業最耐打？</div>
+      <p class="faq-a">依 Beta 0.7.1 的 HP 資料，十字軍為 380，鐵匠與鍊金術師為 370，騎士為 360。但這些是舊版參考數值，實際生存能力還會受到技能、裝備與天賦影響。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q9：RO 倖存者可以跟朋友交易裝備嗎？</div>
+      <p class="faq-a">可以，但有帳號建立時間、好友關係、每日次數與物品種類等限制。傳說裝備和卡片還有取得時間及同隊條件，另外也有公平交易價值差距限制。實際交易前應先確認遊戲內最新規則。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q10：RO 倖存者可以用現金買裝備嗎？</div>
+      <p class="faq-a">不可以。使用真實貨幣買賣遊戲帳號、裝備、物品或點數屬於 RMT 違規行為，可能導致買賣雙方帳號永久刪除，而且不提供補償。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q11：RO 倖存者一個帳號可以建立幾個角色？</div>
+      <p class="faq-a">依目前整理的測試版資料，一個帳號最多可以建立 15 個角色，可以分別體驗不同職業與養成方向。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q12：RO 倖存者目前是哪個版本？</div>
+      <p class="faq-a">本文查核的新聞與版本資訊截至 2026 年 11 月 27 日，當時最新確認的版本為 Beta 0.8.2。遊戲仍持續更新，實際版本請以原作者網站及登入後的遊戲公告為準。</p>
+    </div>
+
+    <div class="meta-note">
+      <strong>本文最後查核日期：2026 年 11 月 27 日</strong>
+      <ul>
+        <li>主要資料來源：RO Survivors 原作者遊戲網站（<a href="https://ro-survivors.com/" target="_blank" rel="noopener noreferrer">ro-survivors.com</a>）、RO Survivors 法律聲明、RO Survivors 天賦樹總覽（<a href="https://ro-survivors.com/talents.html" target="_blank" rel="noopener noreferrer">talents.html</a>）</li>
+        <li>媒體報導參考：NOWnews 改版與攻略報導（<a href="https://www.nownews.com/news/6895039" target="_blank" rel="noopener noreferrer">6895039</a>、<a href="https://www.nownews.com/news/6895094" target="_blank" rel="noopener noreferrer">6895094</a>）、Yahoo 新聞交易與外掛爭議報導</li>
+        <li>聲明：本文為遊戲資訊整理與新手攻略，並非 Gravity 官方公告。由於 RO 倖存者仍在 Beta 測試，職業數值、關卡條件、交易規則與更新內容都可能變動，請以遊戲內最新公告為準。</li>
+      </ul>
+    </div>
+
+    <div class="next-box">
+      <strong style="color: var(--gold); display: block; margin-bottom: 6px;">延伸閱讀：返回熱門趨勢專區</strong>
+      <p style="margin: 0;">
+        想看更多熱門遊戲與專區整理，可回到 <a href="/trending/">熱門趨勢專區</a> 或 <a href="/trending/ro-survivors/">RO 倖存者專區首頁</a> 查看最新動態。
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
