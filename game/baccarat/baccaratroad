@@ -19,7 +19,7 @@
   <meta property="og:title" content="百家樂牌路怎麼看？大路、珠盤路、下三路圖解教學｜playlogtw-玩局誌" />
   <meta property="og:description" content="用 12 局實例教你畫珠盤路、大路、大眼仔、小路與曱甴路，理解下三路紅藍、長龍、單跳及問路功能。" />
   <meta property="og:url" content="https://playlogtw.com/game/baccarat/baccaratroad" />
-  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
 
   <style>
     :root {
@@ -189,9 +189,14 @@
       margin-bottom: 12px;
     }
     h1 {
-      margin: 0 0 14px;
+      margin: 0 0 10px;
       font-size: clamp(1.6rem, 3.2vw, 2.2rem);
       line-height: 1.3;
+    }
+    .post-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 18px;
     }
     .lead {
       color: var(--muted);
@@ -353,6 +358,9 @@
 
     <span class="tag">百家樂實戰 · 五種路單圖解</span>
     <h1>百家樂牌路怎麼看？大路、珠盤路、下三路圖解教學</h1>
+    <div class="post-meta">
+      作者：<a href="/">玩局誌 PlayLogTW</a> ｜ 發布：2026-11-20 ｜ 更新：2026-11-30
+    </div>
     <p class="lead">
       路單上那一排排紅藍圈圈，到底在說什麼？簡單講，百家樂牌路就是把每一局莊、閒、和的結果，依照固定規則整理成圖表。常見的有珠盤路、大路，以及大眼仔、小路、曱甴路這三種下三路。牌路能幫你回顧這靴牌發生過什麼，但不能保證下一局會開什麼。這篇會用同一組 12 局資料，帶你從珠盤路開始一步步畫出五種路單，如果你手邊有紙筆，可以跟著一起畫。
     </p>
