@@ -19,7 +19,7 @@
   <meta property="og:title" content="百家樂技巧有用嗎？牌路怎麼看、下注怎麼控，一次講清楚｜playlogtw-玩局誌" />
   <meta property="og:description" content="押莊還是押閒、牌路能不能預測、馬丁格爾倍投的風險，用數字和例子說清楚，並附上預算與停損停利的設定方式。" />
   <meta property="og:url" content="https://playlogtw.com/game/baccarat/baccarat-tips" />
-  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
 
   <style>
     :root {
@@ -186,9 +186,14 @@
       margin-bottom: 12px;
     }
     h1 {
-      margin: 0 0 14px;
+      margin: 0 0 10px;
       font-size: clamp(1.6rem, 3.2vw, 2.2rem);
       line-height: 1.3;
+    }
+    .post-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 18px;
     }
     .lead {
       color: var(--muted);
@@ -348,6 +353,9 @@
 
     <span class="tag">百家樂實戰 · 機率與注碼控制</span>
     <h1>百家樂技巧有用嗎？牌路怎麼看、下注怎麼控，一次講清楚</h1>
+    <div class="post-meta">
+      作者：<a href="/">玩局誌 PlayLogTW</a> ｜ 發布：2026-11-20 ｜ 更新：2026-11-30
+    </div>
     <p class="lead">
       桌上連開四把莊，你猶豫了一下，第五把才跟進去，結果開閒。下一把不甘心，加碼押閒，偏偏又開莊。一晚上被這樣來回打個幾次，本金就薄了一截。百家樂技巧能不能解決這個問題，要看你期待它做什麼。想靠它預測下一局開什麼，沒辦法；它能做的，是幫你少亂下注、把輸錢的速度壓下來。下面依序談押莊和押閒的差別、百家樂牌路能看出什麼、馬丁格爾倍投的風險，最後是預算與停損的設定方式。
     </p>
