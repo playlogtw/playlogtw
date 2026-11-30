@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>百家樂牌路怎麼看？大路、珠盤路、下三路圖解教學｜playlogtw-玩局誌</title>
+  <meta name="description" content="百家樂牌路怎麼看？用 12 局實例教你畫珠盤路、大路、大眼仔、小路與曱甴路，理解下三路紅藍、長龍、單跳及問路功能。" />
+  <link rel="canonical" href="https://playlogtw.com/game/baccarat/baccaratroad" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="百家樂牌路怎麼看？大路、珠盤路、下三路圖解教學｜playlogtw-玩局誌" />
+  <meta property="og:description" content="用 12 局實例教你畫珠盤路、大路、大眼仔、小路與曱甴路，理解下三路紅藍、長龍、單跳及問路功能。" />
+  <meta property="og:url" content="https://playlogtw.com/game/baccarat/baccaratroad" />
+  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+      --red-dot: #ef4444;
+      --blue-dot: #3b82f6;
+      --green-dot: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.3;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 0 0 28px;
+    }
+    .toc-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 4px 18px;
+      font-size: 0.92rem;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin: 38px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+      color: var(--text);
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 22px 0 8px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 14px; color: #e2e8f0; }
+    ul, ol { margin: 0 0 18px; padding-left: 22px; color: #e2e8f0; }
+    li { margin-bottom: 8px; }
+    .seq-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0 16px;
+      font-weight: 600;
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 22px 0;
+    }
+    .callout strong { color: var(--gold); }
+    .img-placeholder {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 20px 18px;
+      margin: 20px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .img-placeholder span {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .article-fig {
+      margin: 22px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .article-fig img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .article-fig figcaption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 460px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .faq-q {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .faq-a {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .next-box {
+      margin-top: 32px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲教學</a> / <a href="/game/baccarat/">百家樂</a> / 百家樂牌路圖解教學
+    </div>
+
+    <span class="tag">百家樂實戰 · 五種路單圖解</span>
+    <h1>百家樂牌路怎麼看？大路、珠盤路、下三路圖解教學</h1>
+    <p class="lead">
+      路單上那一排排紅藍圈圈，到底在說什麼？簡單講，百家樂牌路就是把每一局莊、閒、和的結果，依照固定規則整理成圖表。常見的有珠盤路、大路，以及大眼仔、小路、曱甴路這三種下三路。牌路能幫你回顧這靴牌發生過什麼，但不能保證下一局會開什麼。這篇會用同一組 12 局資料，帶你從珠盤路開始一步步畫出五種路單，如果你手邊有紙筆，可以跟著一起畫。
+    </p>
+
+    <div class="callout">
+      <strong>新手最容易卡住的關鍵：</strong>大眼仔、小路、曱甴路這三條「下三路」的紅藍，並不是莊贏或閒贏，而是用來比較大路排列是否對得上的結果。
+    </div>
+
+    <nav class="toc" aria-label="文章目錄">
+      <div class="toc-title">快速跳轉章節</div>
+      <ul class="toc-list">
+        <li><a href="#intro">一、百家樂牌路是什麼？先認識路單</a></li>
+        <li><a href="#five-roads">二、百家樂五種牌路有什麼差別？</a></li>
+        <li><a href="#bead-plate">三、珠盤路怎麼看？一局一格最直覺</a></li>
+        <li><a href="#big-road">四、大路怎麼看？同邊往下、換邊換欄</a></li>
+        <li><a href="#derived-roads">五、大眼仔、小路、曱甴路怎麼看？</a></li>
+        <li><a href="#red-blue-rule">六、下三路紅藍到底怎麼算？</a></li>
+        <li><a href="#12-hands-demo">七、用 12 局實際結果畫出五種路單</a></li>
+        <li><a href="#patterns">八、長龍、單跳、雙跳是什麼？</a></li>
+        <li><a href="#ask-road">九、百家樂問路是什麼？怎麼看？</a></li>
+        <li><a href="#prediction">十、百家樂牌路能預測下一局嗎？</a></li>
+        <li><a href="#tools">十一、記路工具與路單紀錄表怎麼用？</a></li>
+        <li><a href="#faq">十二、百家樂牌路 FAQ</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="intro">一、百家樂牌路是什麼？先認識路單</h2>
+    <p>
+      平常大家會把「牌路」和「路單」混著講，意思大致相近，但可以稍微區分：
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>名稱</th>
+            <th>意思</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>路單</strong></td>
+            <td>實際畫出來的圖表，例如珠盤路、大路。</td>
+          </tr>
+          <tr>
+            <td><strong>牌路</strong></td>
+            <td>整體的記錄方式，以及玩家對路單排列的描述。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      例如，看到莊連開 5 局，玩家可能會說「現在出長龍」；這是在描述牌路，而大路就是呈現這個結果的圖表。
+    </p>
+
+    <h3>莊、閒、和的顏色代表什麼？</h3>
+    <p>多數百家樂桌台會使用以下配色：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>結果</th>
+            <th>常見顏色</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>莊</strong></td>
+            <td>紅色</td>
+          </tr>
+          <tr>
+            <td><strong>閒</strong></td>
+            <td>藍色</td>
+          </tr>
+          <tr>
+            <td><strong>和</strong></td>
+            <td>綠色</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      珠盤路會直接記錄莊、閒、和；大路則通常以紅色、藍色記錄莊閒，和局用綠色斜線標在前一格（若你對莊、閒、和的點數計算與補牌結算還不熟，可以先看 <a href="/game/baccarat/baccarat-rules">從零開始學百家樂規則：算點方式、補牌表、賠率與莊家優勢</a>）。要特別注意：<strong>下三路的紅藍不是莊閒，而是排列比較的結果。</strong>不同平台的顏色、符號或和局顯示方式可能略有不同，實際仍要以桌台介面為準。
+    </p>
+
+    <h2 id="five-roads">二、百家樂五種牌路有什麼差別？</h2>
+    <p>先看五種路單的用途：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>路單</th>
+            <th>主要記錄什麼</th>
+            <th>新手重點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>珠盤路</strong></td>
+            <td>每一局的莊、閒、和</td>
+            <td>一局一格</td>
+          </tr>
+          <tr>
+            <td><strong>大路</strong></td>
+            <td>莊閒連續與換邊</td>
+            <td>同邊往下，換邊換欄</td>
+          </tr>
+          <tr>
+            <td><strong>大眼仔</strong></td>
+            <td>比較大路排列</td>
+            <td>對照前 1 欄</td>
+          </tr>
+          <tr>
+            <td><strong>小路</strong></td>
+            <td>比較大路排列</td>
+            <td>對照前 2 欄</td>
+          </tr>
+          <tr>
+            <td><strong>曱甴路</strong></td>
+            <td>比較大路排列</td>
+            <td>對照前 3 欄</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      大眼仔、小路、曱甴路合稱「下三路」，都是從大路衍生出來的比較路。
+    </p>
+    <div class="img-placeholder">
+      <span>【插入圖片：五種路單對照圖】</span><br />
+      預留圖位：上傳至 /image/ 後替換為 &lt;figure class="article-fig"&gt;
+    </div>
+
+    <h2 id="bead-plate">三、珠盤路怎麼看？一局一格最直覺</h2>
+    <p>
+      珠盤路是最容易理解的路單。每開一局，就在格子裡記錄一個結果。莊用紅色、閒用藍色、和局用綠色。通常由上往下填，一欄滿 6 格後再換下一欄。
+    </p>
+    <p>例如這 6 局：</p>
+    <div class="seq-box">莊、閒、和、閒、閒、莊</div>
+    <p>
+      珠盤路就依序記錄這 6 個結果，和局也會占一格。珠盤路的優點是每一局都完整保留下來；缺點是比較不容易直接看出莊閒連續出現的形狀，所以接著才會用到大路。
+    </p>
+    <div class="img-placeholder">
+      <span>【插入圖片：珠盤路 12 局原始紀錄】</span><br />
+      預留圖位：上傳至 /image/ 後替換為 &lt;figure class="article-fig"&gt;
+    </div>
+
+    <h2 id="big-road">四、大路怎麼看？同邊往下、換邊換欄</h2>
+    <p>大路是其他路單的基礎，先記住兩個規則：</p>
+    <ol>
+      <li><strong>同一邊連續開</strong>，就往同一欄往下排。</li>
+      <li><strong>換成另一邊</strong>，就到下一欄的第一格。</li>
+    </ol>
+    <p>
+      和局不另外占一格，通常用綠色斜線標在前一個結果上。例如：
+    </p>
+    <div class="seq-box">莊、閒、閒、閒、莊、閒、閒、莊、莊、莊、閒</div>
+    <p>
+      大路的欄長就是：<strong>1、3、1、2、3、1</strong>，也就是第一欄 1 格、第二欄 3 格，接著 1 格、2 格、3 格、1 格。一欄連續幾格，就代表該邊連開幾局。「連莊」、「連閒」就是從大路的排列看出來的。
+    </p>
+    <div class="img-placeholder">
+      <span>【插入圖片：大路同邊往下、換邊換欄】</span><br />
+      預留圖位：上傳至 /image/ 後替換為 &lt;figure class="article-fig"&gt;
+    </div>
+
+    <h2 id="derived-roads">五、大眼仔、小路、曱甴路怎麼看？</h2>
+    <p>
+      下三路不是直接記錄莊閒，而是拿大路的排列互相比較。
+    </p>
+
+    <h3>大眼仔：比較前 1 欄</h3>
+    <p>
+      大眼仔是下三路的第一條，常見符號是空心圈。它會比較大路這一格與前面對應欄位的排列：
+    </p>
+    <ul>
+      <li><strong>紅色</strong>：排列對得上。</li>
+      <li><strong>藍色</strong>：排列對不上。</li>
+    </ul>
+    <p>
+      大眼仔出現紅色，不代表莊贏，也不是在暗示下一局會開莊。
+    </p>
+
+    <h3>小路：比較前 2 欄</h3>
+    <p>
+      小路的判斷方式與大眼仔相似，只是比較的欄位更遠。大眼仔看前 1 欄，小路看前 2 欄，常見符號是實心點。因此，同一格大路在大眼仔可能是紅色，在小路卻可能是藍色，因為兩條路比較的對象不同。
+    </p>
+
+    <h3>曱甴路：比較前 3 欄</h3>
+    <p>
+      曱甴路也叫蟑螂路，常見符號是斜線。它比較前 3 欄的排列，紅色代表對得上，藍色代表對不上。因為需要更多歷史資料才能比較，曱甴路通常比大眼仔、小路更晚開始出現。
+    </p>
+    <div class="img-placeholder">
+      <span>【插入圖片：大眼仔、小路、曱甴路符號與對照欄位】</span><br />
+      預留圖位：上傳至 /image/ 後替換為 &lt;figure class="article-fig"&gt;
+    </div>
+
+    <h2 id="red-blue-rule">六、下三路紅藍到底怎麼算？</h2>
+    <p>
+      這是新手最容易弄混的地方。先記住一個原則：<strong>大路每多一格，下三路就可能多一格；至於是紅色還是藍色，要看這一格與對照欄位的排列是否符合規則。</strong>以大眼仔為例，常見算法分成兩種情況：
+    </p>
+
+    <h3>情況一：大路剛換到新欄</h3>
+    <p>這時要比較前面兩欄的長度：</p>
+    <ul>
+      <li><strong>長度相同</strong>：紅色</li>
+      <li><strong>長度不同</strong>：藍色</li>
+    </ul>
+    <p>例如前一欄有 3 格，再前一欄也有 3 格，這次比較就會是紅色。</p>
+
+    <h3>情況二：大路在同一欄往下排</h3>
+    <p>這時看前 1 欄的同一列有沒有記號：</p>
+    <ul>
+      <li><strong>對應位置有記號</strong>：紅色</li>
+      <li><strong>對應位置沒有記號，但上一列有</strong>：藍色</li>
+      <li><strong>對應位置與上一列都沒有記號（已經超過對照欄長度）</strong>：紅色</li>
+    </ul>
+
+    <p>小路與曱甴路使用相同的判斷概念，只是對照欄位不同：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>路單</th>
+            <th>同欄往下時對照</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>大眼仔</strong></td>
+            <td>前 1 欄</td>
+          </tr>
+          <tr>
+            <td><strong>小路</strong></td>
+            <td>前 2 欄</td>
+          </tr>
+          <tr>
+            <td><strong>曱甴路</strong></td>
+            <td>前 3 欄</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      實際起算位置與細節可能因桌台的路單算法略有不同，建議搭配本文圖解理解，不要只背一串口訣。
+    </p>
+
+    <h2 id="12-hands-demo">七、用 12 局實際結果畫出五種路單</h2>
+    <p>接下來用同一組結果，從頭畫一次：</p>
+    <div class="seq-box">莊、閒、和、閒、閒、莊、閒、閒、莊、莊、莊、閒</div>
+    <p>這組資料共有：<strong>莊 5 局、閒 6 局、和 1 局</strong>，總計 12 局。</p>
+
+    <h3>第一步：畫珠盤路</h3>
+    <p>每局一格，由上往下填，滿 6 格換欄。</p>
+    <ul>
+      <li><strong>第一欄（第 1～6 局）</strong>：莊、閒、和、閒、閒、莊</li>
+      <li><strong>第二欄（第 7～12 局）</strong>：閒、閒、莊、莊、莊、閒</li>
+    </ul>
+    <p>珠盤路共 12 格，和局也占一格。</p>
+
+    <h3>第二步：畫大路</h3>
+    <p>先不管和局，只看莊與閒，再依照同邊往下、換邊換欄的規則排列：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>欄位</th>
+            <th>內容</th>
+            <th>欄長</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第 1 欄</td>
+            <td>莊</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>第 2 欄</td>
+            <td>閒閒閒</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>第 3 欄</td>
+            <td>莊</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>第 4 欄</td>
+            <td>閒閒</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>第 5 欄</td>
+            <td>莊莊莊</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>第 6 欄</td>
+            <td>閒</td>
+            <td>1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      所以大路欄長是：<strong>1、3、1、2、3、1</strong>，這串數字就是推導下三路時的重要依據。
+    </p>
+
+    <h3>第三步：推導下三路</h3>
+    <p>把大路每一格依序檢查，按照對照欄位判斷紅藍。這組 12 局結果的下三路記錄如下：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>路單</th>
+            <th>紅藍結果序列</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>大眼仔</strong></td>
+            <td>藍、紅、藍、藍、藍、藍、紅、藍、藍</td>
+          </tr>
+          <tr>
+            <td><strong>小路</strong></td>
+            <td>紅、紅、藍、藍、紅、藍</td>
+          </tr>
+          <tr>
+            <td><strong>曱甴路</strong></td>
+            <td>藍、藍、紅、紅、紅</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>畫圖時，同色通常往下排，換色就換欄。</p>
+    <div class="img-placeholder">
+      <span>【插入圖片：12 局結果推導五種路單完整圖】</span><br />
+      預留圖位：上傳至 /image/ 後替換為 &lt;figure class="article-fig"&gt;
+    </div>
+
+    <h3>第四步：畫完後如何核對？</h3>
+    <p>可以用這幾個方法檢查：</p>
+    <ul>
+      <li>珠盤路格數應等於總局數：12 格。</li>
+      <li>大路格數加上和局數，應等於總局數。</li>
+      <li>大路莊、閒格數應與原始結果一致。</li>
+      <li>下三路的起點與對照欄位要符合採用的算法。</li>
+    </ul>
+    <p>如果格數對不上，通常是把和局算錯、欄長抓錯，或下三路起點放錯位置。</p>
+
+    <h2 id="patterns">八、長龍、單跳、雙跳是什麼？</h2>
+    <p>這些名稱是玩家用來描述大路形狀的俗稱，不同平台或玩家可能有些差異：</p>
+    <ul>
+      <li><strong>長龍</strong>：同一邊連續開出多局，在大路上形成一長欄（例如：莊、莊、莊、莊、莊）。至於幾局才算長龍，沒有統一標準。</li>
+      <li><strong>單跳</strong>：莊、閒輪流出現（例如：莊、閒、莊、閒、莊、閒），大路每一欄通常只有 1 格。</li>
+      <li><strong>雙跳</strong>：莊、閒各連開 2 局就換邊（例如：莊、莊、閒、閒、莊、莊、閒、閒），大路看起來會形成每欄 2 格的排列。</li>
+      <li><strong>一房兩廳、一房三廳</strong>：玩家俗稱，定義可能不完全一致。若採用本文說法，「一房兩廳」指欄長 1、2、2 的循環；「一房三廳」指欄長 1、2、2、2 的循環。</li>
+    </ul>
+    <p>這些名稱只是描述已經出現的排列，不代表接下來一定會照著走。</p>
+
+    <h2 id="ask-road">九、百家樂問路是什麼？莊問路、閒問路怎麼看？</h2>
+    <p>
+      問路是部分真人百家樂介面提供的預覽功能（不熟悉牌桌投注區與每局下注節奏的新手，可先參考 <a href="/game/baccarat/baccarat-how-to-play">百家樂怎麼玩？圖解牌桌、投注區與每局 4 步驟</a>）。它會假設下一局開莊或開閒，然後先顯示大路與下三路可能增加的記號：
+    </p>
+    <ul>
+      <li>假設下一局開莊，看看大路會怎麼延伸。</li>
+      <li>假設下一局開閒，看看大眼仔、小路、曱甴路會出現什麼顏色。</li>
+    </ul>
+    <p>
+      這個功能只是幫你預覽「如果開某一邊，路單會怎麼畫」，並不是在計算哪一邊比較容易贏。<strong>問路顯示全紅，不代表下一局勝率比較高；全藍也不代表下一局一定不會開。</strong>
+    </p>
+    <div class="img-placeholder">
+      <span>【插入圖片：莊問路與閒問路示意】</span><br />
+      預留圖位：上傳至 /image/ 後替換為 &lt;figure class="article-fig"&gt;
+    </div>
+
+    <h2 id="prediction">十、百家樂牌路能預測下一局嗎？</h2>
+    <p>
+      <strong>答案是：不能單靠牌路圖形可靠地預測下一局。</strong>路單記錄的是已經發生的莊、閒、和結果。大路呈現連續與換邊，下三路則是從大路排列推導出來的比較路。它們沒有額外記錄完整的剩餘牌張資訊，因此不能只靠紅藍排列推算下一局的勝率。
+    </p>
+
+    <h3>連續開莊後，下一局更容易開閒嗎？</h3>
+    <p>
+      很多人看到莊連開幾局，就會想「是不是該換閒了？」這種想法容易落入賭徒謬誤：以為某個結果連續出現後，下一次就更應該出現相反結果。但連續出現莊，不代表下一局一定會補回閒。
+    </p>
+
+    <h3>長龍出現後會繼續嗎？</h3>
+    <p>
+      也不能這樣判斷。長龍只是描述同一結果連續出現的現象。它可能繼續，也可能在下一局就轉換。看到長龍，不代表它一定會延續，也不代表它快要中斷。
+    </p>
+
+    <h3>下三路會比大路更準嗎？</h3>
+    <p>
+      不會。下三路是從大路推導出來的，沒有增加新的牌局資訊，只是用不同方式呈現排列。同一份歷史結果重新整理，不會因此多出預測能力。想知道實際上該怎麼搭配期望值與注碼停損來控制風險，請看 <a href="/game/baccarat/baccarat-tips">百家樂技巧有用嗎？牌路怎麼看、下注怎麼控，一次講清楚</a>。
+    </p>
+
+    <h2 id="tools">十一、記路工具與路單紀錄表怎麼用？</h2>
+    <p>
+      新手剛開始學習時，可以先手動畫幾次，確認自己真的理解珠盤路、大路與下三路的規則。熟悉後，再使用平台內建的路單或記錄工具：
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>手動記路</th>
+            <th>自動記路</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>速度</strong></td>
+            <td>比較慢</td>
+            <td>通常較快</td>
+          </tr>
+          <tr>
+            <td><strong>學習效果</strong></td>
+            <td>容易理解規則</td>
+            <td>容易只看圖、不懂算法</td>
+          </tr>
+          <tr>
+            <td><strong>常見問題</strong></td>
+            <td>抄錯、漏局</td>
+            <td>過度依賴工具</td>
+          </tr>
+          <tr>
+            <td><strong>適合對象</strong></td>
+            <td>初學者</td>
+            <td>熟悉路單後</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      記路工具可以幫你整理結果，但不會額外提供下一局的真實機率。如果工具或服務宣稱能精準預測開獎，應該保持警覺。
+    </p>
+
+    <h2 id="faq">十二、百家樂牌路 FAQ</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">Q1：百家樂牌路有幾種？</div>
+      <p class="faq-a">最常見的是五種：珠盤路、大路、大眼仔、小路、曱甴路。其中大眼仔、小路、曱甴路合稱下三路。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q2：新手應該先學哪一種？</div>
+      <p class="faq-a">先學珠盤路，再學大路。等你能自己畫出大路後，再依序理解大眼仔、小路與曱甴路。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q3：珠盤路和大路有什麼不同？</div>
+      <p class="faq-a">珠盤路是一局一格，和局也占一格；大路則依莊閒連續與換邊排列，和局通常標在前一格，不另外占格。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q4：下三路的紅藍代表莊閒嗎？</div>
+      <p class="faq-a">不代表。下三路的紅藍是排列比較結果，不是莊贏或閒贏。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q5：百家樂問路可以預測下一局嗎？</div>
+      <p class="faq-a">不能。問路只是預覽假設下一局開莊或開閒時，路單會如何變化，並沒有計算哪一邊的勝率。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q6：百家樂牌路每一靴都會重置嗎？</div>
+      <p class="faq-a">一般換靴或重新洗牌後，路單會重新開始記錄。不同靴次的結果不要直接接在一起看。</p>
+    </div>
+
+    <h3>看懂百家樂牌路，先理解它記錄了什麼</h3>
+    <p>
+      珠盤路記錄每一局的結果，大路呈現莊閒的連續與換邊，下三路則從大路排列衍生出另一層比較。學會這些規則後，你就能看懂桌台上的路單，也能自己檢查記錄有沒有畫錯。
+    </p>
+    <p>
+      但牌路不是預測工具。長龍、單跳、雙跳都是描述已經發生的圖案，問路的紅藍也不是勝率。如果你選擇參與百家樂，請事先設定娛樂預算與時間，不要因為長龍、問路或連輸而追損加碼。看懂牌路，是讓你更清楚自己在看什麼；做出理性的娛樂決定，才是更重要的事。
+    </p>
+
+    <div class="next-box">
+      <strong style="color: var(--gold); display: block; margin-bottom: 6px;">延伸閱讀：把規則、玩法與下注控管串起來</strong>
+      <p style="margin: 0;">
+        看懂牌路之後，建議搭配 <a href="/game/baccarat/baccarat-rules">從零開始學百家樂規則：算點方式、補牌表、賠率與莊家優勢</a>、<a href="/game/baccarat/baccarat-how-to-play">百家樂怎麼玩？圖解牌桌、投注區與每局 4 步驟</a> 與 <a href="/game/baccarat/baccarat-tips">百家樂技巧有用嗎？牌路怎麼看、下注怎麼控，一次講清楚</a> 一起看，完整建立規則與風險意識。
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
