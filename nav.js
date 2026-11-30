@@ -10,7 +10,7 @@
         // 未來新增文章，只要在這裡加一行物件，全站選單自動同步
       ]
     },
-    { label: "精選實測與工具", href: "/#featured" },
+    { label: "娛樂城詐騙", href: "/guide/casino-guide" },
     {
       label: "熱門話題",
       href: "/trending/",
