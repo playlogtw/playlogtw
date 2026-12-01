@@ -1,1 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>百家樂算牌能贏錢嗎？數據揭曉：優勢只有 0.05%｜playlogtw-玩局誌</title>
+  <meta name="description" content="百家樂算牌能贏錢嗎？研究顯示，算牌最多只能降低莊家優勢約 0.05%。本文解析牌靴機率、流水數與真數、期望值，看完就知道算牌值不值得學。" />
+  <link rel="canonical" href="https://playlogtw.com/game/baccarat/card-counting" />
 
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="百家樂算牌能贏錢嗎？數據揭曉：優勢只有 0.05%｜playlogtw-玩局誌" />
+  <meta property="og:description" content="百家樂算牌能贏錢嗎？研究顯示，算牌最多只能降低莊家優勢約 0.05%。本文解析牌靴機率、流水數與真數、期望值，看完就知道算牌值不值得學。" />
+  <meta property="og:url" content="https://playlogtw.com/game/baccarat/card-counting" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
+
+  <!-- FAQPage 結構化資料 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "百家樂算牌有用嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "有理論基礎，但效果極小。算牌最多把莊家優勢降低約 0.05%，一般玩家很難靠它穩定獲利。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "百家樂算牌比 21 點算牌難嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "更難獲利。百家樂的補牌規則固定，玩家下注後沒有決策權，而且單張牌的影響比 21 點小很多。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "百家樂哪些牌對莊閒勝率影響最大？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "4、5、6、7 的影響最大，但單張牌的影響都在千分之幾。詳見上方移除效應資料表。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "百家樂的和局投注值得下嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "一般不建議。賠率 8：1 時莊家優勢約 14.36%，賠率 9：1 時仍約 4.84%，都遠高於莊或閒。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "百家樂算牌在網路牌桌有用嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不一定。若平台每一手都重新洗牌，就沒有剩餘牌組可算，算牌無效。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.3;
+    }
+    .post-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 0 0 28px;
+    }
+    .toc-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 4px 18px;
+      font-size: 0.92rem;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin: 38px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+      color: var(--text);
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 22px 0 8px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 14px; color: #e2e8f0; }
+    ul, ol { margin: 0 0 18px; padding-left: 22px; color: #e2e8f0; }
+    li { margin-bottom: 8px; }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 22px 0;
+    }
+    .callout strong { color: var(--gold); }
+    .formula-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+      font-size: 0.96rem;
+      color: var(--text);
+      overflow-x: auto;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 500px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .faq-q {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .faq-a {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .source-list {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .source-list li {
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .next-box {
+      margin-top: 32px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲教學</a> / <a href="/game/baccarat/">百家樂</a> / 百家樂算牌
+    </div>
+
+    <span class="tag">百家樂機制與機率 · 算牌與期望值</span>
+    <h1>百家樂算牌能贏錢嗎？數據揭曉：優勢只有 0.05%</h1>
+    <div class="post-meta">
+      作者：<a href="/">玩局誌 PlayLogTW</a> ｜ 發布：2026-12-01 ｜ 更新：2026-12-01
+    </div>
+    <p class="lead">
+      百家樂算牌在理論上可行，但優勢極小。根據研究，靠記牌最多只能把莊家優勢降低約 0.05%，遠不足以讓玩家穩定獲利，一般玩家不應期待靠算牌賺錢。不少玩家以為算牌就是看牌路、猜下一手，其實兩者完全不同。這篇文章從牌靴機率、牌值影響、流水數與真數，到期望值與賭場對策，說明百家樂算牌真正的運作方式與限制。
+    </p>
+
+    <div class="callout">
+      <strong>本文重點：</strong>
+      <ul style="margin: 8px 0 0; padding-left: 20px;">
+        <li>算牌是估算剩餘牌組對機率的影響，不是預測下一手。</li>
+        <li>標準規則下莊家優勢約 1.06%，閒家約 1.24%，和局高達 14.36%（8 賠 1）。</li>
+        <li>單張牌被移除對勝率的影響以千分之幾個百分點計，所以算牌優勢很小。</li>
+        <li>即使有正期望值，短期波動仍可能讓人輸光本金。</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="文章目錄">
+      <div class="toc-title">快速跳轉章節</div>
+      <ul class="toc-list">
+        <li><a href="#sec-1">一、百家樂算牌是什麼？和看牌路有什麼不同？</a></li>
+        <li><a href="#sec-2">二、百家樂算牌為什麼比 21 點困難？</a></li>
+        <li><a href="#sec-3">三、哪些牌值最影響莊閒勝率？移除效應（EOR）資料表</a></li>
+        <li><a href="#sec-4">四、百家樂算牌怎麼計算？流水數與真數</a></li>
+        <li><a href="#sec-5">五、百家樂算牌能提高勝率嗎？先看期望值（EV）</a></li>
+        <li><a href="#sec-6">六、百家樂算牌合法嗎？賭場和網路牌桌怎麼應對？</a></li>
+        <li><a href="#sec-7">七、百家樂算牌最容易犯的 3 個錯誤</a></li>
+        <li><a href="#sec-8">八、百家樂算牌值得學嗎？</a></li>
+        <li><a href="#sec-9">九、常見問題（FAQ）</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="sec-1">一、百家樂算牌是什麼？和看牌路有什麼不同？</h2>
+    <p>
+      百家樂算牌是追蹤牌靴中已發出的牌，推估剩餘牌組如何改變莊、閒、和的機率。百家樂通常用 8 副牌組成牌靴，共 416 張。每局發出的牌不會放回，所以牌靴的組成會隨牌局逐漸改變，這種抽牌方式稱為「不放回抽樣」。
+    </p>
+    <p>
+      例如牌靴裡原本有 128 張 10 點牌（10、J、Q、K 各 8 副 × 4 張 = 128 張）。當這些牌被大量發出後，剩下牌組的比例就和一開始不同。但這不代表下一手一定開莊或開閒，算牌只是在判斷：目前的牌組，是否讓某個投注的期望值出現足以行動的變化。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%;">比較項目</th>
+            <th style="width: 40%;">算牌</th>
+            <th style="width: 40%;">看牌路</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>依據</strong></td><td>已發出的牌（牌值）</td><td>已發生的莊閒結果</td></tr>
+          <tr><td><strong>目的</strong></td><td>估算剩餘牌組的機率變化</td><td>整理過去的輸贏紀錄</td></tr>
+          <tr><td><strong>數學基礎</strong></td><td>不放回抽樣，牌組組成會變</td><td>每手結果近似獨立，沒有已證實的預測力</td></tr>
+          <tr><td><strong>能否預測下一手</strong></td><td>只能微幅調整機率，不能預測</td><td>不能</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      牌路只記錄結果（更多圖解可參考 <a href="/game/baccarat/baccaratroad">百家樂牌路怎麼看？大路、大眼仔、小路與蟑螂路圖解</a>）；算牌則試著從已發出的牌，反推還沒發出的牌長什麼樣子。
+    </p>
+
+    <h2 id="sec-2">二、百家樂算牌為什麼比 21 點困難？</h2>
+    <p>
+      關鍵在規則：21 點玩家可以依牌組調整決策，百家樂玩家在下注後沒有任何決定權。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%;">比較項目</th>
+            <th style="width: 37%;">21 點</th>
+            <th style="width: 37%;">百家樂</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>玩家是否能決定要牌</strong></td><td>可以</td><td>不可以</td></tr>
+          <tr><td><strong>是否能依牌組調整策略</strong></td><td>可以（要牌、停牌、加倍、分牌）</td><td>不行，補牌規則固定</td></tr>
+          <tr><td><strong>算牌後能做什麼</strong></td><td>調整決策並調整下注金額</td><td>只能選擇下注莊、閒、和或不下注</td></tr>
+          <tr><td><strong>算牌帶來的優勢</strong></td><td>可達約 1%–2%（視規則與系統而定）</td><td>極小，常見說法約 0.05% 以下</td></tr>
+          <tr><td><strong>算牌系統</strong></td><td>成熟、普及</td><td>需要連同補牌規則精確計算</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      21 點的優勢不只來自知道剩餘牌組，更來自玩家能依牌組改變決策，例如高點牌多時調整要牌與停牌。百家樂的莊家與閒家補牌完全由固定規則決定（細節可見 <a href="/game/baccarat/baccarat-rules">從零開始學百家樂規則：算點方式、補牌表、賠率與莊家優勢</a>，也可透過 <a href="/game/baccarat/practise">百家樂補牌練習</a> 實際測試補牌條件），玩家無法選擇補不補牌，即使發現牌組有變化，也只能評估值不值得下注。
+    </p>
+    <p>
+      另一個原因是計算基礎不同：單張牌的影響大小不同。以 6 副牌的 21 點為例，移除一張 A 對玩家期望值的影響約 0.10%（見文末來源）；百家樂 8 副牌的單張牌影響則約在 0.01%–0.04% 的等級，這就是百家樂算牌很難獲利的數學原因。下一節會說明是哪些牌在影響勝率。
+    </p>
+
+    <h2 id="sec-3">三、哪些牌值最影響莊閒勝率？移除效應（EOR）資料表</h2>
+    <p>
+      百家樂中，4、5、6、7 這幾種牌值的影響最大，但單張牌的影響都不到 0.02%，主要價值在於理解算牌的邏輯。
+    </p>
+    <p>
+      算牌的起點是「移除效應」（Effect of Removal，簡稱 EOR）：從一副新牌靴中抽走某一種牌值的一張牌，對各投注期望值的改變。下表是 8 副牌、標準規則下的計算結果，正數表示該投注對玩家更有利。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>移除的牌值</th>
+            <th>莊注期望值變化</th>
+            <th>閒注期望值變化</th>
+            <th>和注期望值變化</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>10、J、Q、K（0 點）</strong></td><td>+0.002%</td><td>−0.002%</td><td>+0.051%</td></tr>
+          <tr><td><strong>A（1 點）</strong></td><td>+0.004%</td><td>−0.004%</td><td>+0.013%</td></tr>
+          <tr><td><strong>2</strong></td><td>+0.005%</td><td>−0.005%</td><td>−0.024%</td></tr>
+          <tr><td><strong>3</strong></td><td>+0.006%</td><td>−0.007%</td><td>−0.021%</td></tr>
+          <tr><td><strong>4</strong></td><td>+0.012%</td><td>−0.012%</td><td>−0.029%</td></tr>
+          <tr><td><strong>5</strong></td><td>−0.008%</td><td>+0.008%</td><td>−0.026%</td></tr>
+          <tr><td><strong>6</strong></td><td>−0.011%</td><td>+0.011%</td><td>−0.116%</td></tr>
+          <tr><td><strong>7</strong></td><td>−0.008%</td><td>+0.008%</td><td>−0.109%</td></tr>
+          <tr><td><strong>8</strong></td><td>−0.005%</td><td>+0.005%</td><td>+0.065%</td></tr>
+          <tr><td><strong>9</strong></td><td>−0.002%</td><td>+0.002%</td><td>+0.043%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="post-meta" style="margin-top: -10px;">
+      單位：百分點，以每 1 單位賭注計算。數據來自 Wizard of Odds 百家樂算牌頁面的資料，實際數值因計算方式而略有差異，在其他來源也看得到類似趨勢但幅度不同的版本。
+    </p>
+    <p>從表中可以看到三個重點：</p>
+    <ul>
+      <li>影響最大的是 4、6、7 這幾種牌值。例如移除 4 對莊注較有利，移除 5、6、7 則對閒注較有利。</li>
+      <li>莊與閒的變化方向幾乎相反，所以算牌最多是在「莊」和「閒」之間選哪邊，這也說明了百家樂算牌跟 21 點不同，玩家只能選擇押哪一邊、押多少或不押，沒有要牌、加倍這類決策可以調整。</li>
+      <li>和局投注對牌組變化最敏感，但它的起始莊家優勢約 14.36%，變化幅度仍不夠把期望值變正。</li>
+    </ul>
+    <p>
+      不能單純說「4 越多一定利閒」或「6 是莊家的關鍵牌」。實際影響要經過完整牌組組成、補牌規則與剩餘牌數計算，不能只看某種牌出現幾次就下結論。
+    </p>
+
+    <h2 id="sec-4">四、百家樂算牌怎麼計算？流水數與真數</h2>
+    <p>
+      多數算牌系統把不同牌值設成分數，累計出「流水數」，再除以剩餘牌副數得到「真數」。
+    </p>
+    <p>
+      <strong>流水數（Running Count）</strong> 是從發牌開始，依指定分數表持續累加的結果。某套系統可能把一部分牌值設成正分、另一部分設成負分，流水數就能粗略反映目前牌組跟原始牌組的差異。不同系統的分數表不同，不能互相套用。
+    </p>
+    <p>
+      <strong>真數（True Count）</strong> 把流水數和剩餘牌組的規模一起考慮：
+    </p>
+    <div class="formula-box">
+      $$真數 = \frac{流水數}{估計剩餘牌副數}$$
+    </div>
+    <p>例如流水數 +8：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>剩餘牌副數</th>
+            <th>真數</th>
+            <th>意義</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>4 副</strong></td><td>8 ÷ 4 = +2</td><td>偏差平均分散在 4 副牌上</td></tr>
+          <tr><td><strong>2 副</strong></td><td>8 ÷ 2 = +4</td><td>同樣的偏差集中在 2 副牌上，參考價值更高</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      這個公式只是部分系統使用的換算概念，不是所有百家樂算牌法都適用。真數也不是勝率，更不是下一手的預測，即使真數為正，也不代表這一局一定開莊或開閒，更不能直接推論已經取得正期望值。
+    </p>
+
+    <h2 id="sec-5">五、百家樂算牌能提高勝率嗎？先看期望值（EV）</h2>
+    <p>
+      算牌能把莊家優勢從約 1.06% 拉低到約 1% 左右，但仍是負期望值，核心問題不是能不能記牌，而是記完後期望值是否真的轉正。
+    </p>
+    <p>
+      <strong>期望值（Expected Value，簡稱 EV）</strong> 是把每種結果的機率和輸贏金額相乘後加總，用來衡量長期平均結果。以 8 副牌、莊家投注抽水 5% 的常見標準規則為例：
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>投注</th>
+            <th>勝率（含和局）</th>
+            <th>賠付</th>
+            <th>莊家優勢</th>
+            <th>每下注 100 元的理論損失</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>莊</strong></td><td>45.86%</td><td>1：1，扣 5% 抽水</td><td>1.06%</td><td>約 1.06 元</td></tr>
+          <tr><td><strong>閒</strong></td><td>44.62%</td><td>1：1</td><td>1.24%</td><td>約 1.24 元</td></tr>
+          <tr><td><strong>和（8：1）</strong></td><td>9.52%</td><td>8：1</td><td>14.36%</td><td>約 14.36 元</td></tr>
+          <tr><td><strong>和（9：1）</strong></td><td>9.52%</td><td>9：1</td><td>4.84%</td><td>約 4.84 元</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="post-meta" style="margin-top: -10px;">
+      數據來源：SportsLine 百家樂賠率資料、Wikipedia：百家樂。
+    </p>
+    <p>
+      這些是長期平均值，不代表每下注 100 元就固定輸掉相同金額，短期結果可能大幅波動。和局投注的賠率看起來最高，但基礎賭家優勢也最大，這也是算牌很難把和局變成正期望值的原因。
+    </p>
+
+    <h3>算牌能把負期望值變成正期望值嗎？</h3>
+    <p>
+      理論上，只要某種牌組組成讓特定投注轉為正值，而且能準確辨識，就可能找到有優勢的時機。但已公開的算牌策略顯示優勢幅度非常小，而且很難落到實戰：
+    </p>
+    <ul>
+      <li>Wikipedia 的百家樂條目指出，算牌可以把賭家優勢降低約 0.05%。</li>
+      <li>Wizard of Odds 的 Level 1 策略模型顯示，用算牌決定押莊或押閒後，閒注優勢可從 1.24% 降到 1.06%，莊注從 1.06% 降到 0.99%，仍然是負值。</li>
+      <li>這套策略大約 71.6% 的時間押莊、約 28.4% 的時間押閒，也就是要穩定準確地追蹤所有牌才能實現。</li>
+    </ul>
+    <p>要讓算牌真的獲利，這些條件都要同時成立：</p>
+    <ol>
+      <li>準確追蹤已發出的牌。</li>
+      <li>使用符合百家樂補牌規則的算牌模型。</li>
+      <li>估算剩餘牌組，而不是只看流水數。</li>
+      <li>確認當下投注的期望值真的為正。</li>
+      <li>願意承受短期輸贏波動與資金風險。</li>
+    </ol>
+    <p>
+      如果算牌模型本身不準確，即使記牌沒有錯，也可能做出錯誤的投注判斷。
+    </p>
+
+    <h2 id="sec-6">六、百家樂算牌合法嗎？賭場和網路牌桌怎麼應對？</h2>
+    <p>
+      算牌的合法性依地區而異，但實務上更常碰到的問題是賭場可以拒絕服務，而線上牌桌常常根本沒有可用的牌靴。
+    </p>
+    <ul>
+      <li><strong>合法性：</strong>在不借助器材的情況下，靠大腦記牌在很多地區並不被視為犯罪，但使用電子設備輔助在不少地區是違法的。賭博本身也受各地法規管制，例如台灣的刑法就有賭博罪的規範。在開始之前，請先確認所在地區的法規，本文不構成法律建議。</li>
+      <li><strong>賭場對策：</strong>即使算牌不違法，賭場也有權拒絕他人繼續遊戲。常見的限制方式包括：
+        <ul>
+          <li>提早切牌或重新洗牌，讓可用的牌少一些。</li>
+          <li>限制最低下注與最高下注的比例。</li>
+          <li>觀察下注金額與牌靴狀況的關聯，並警示或請玩家離場。</li>
+        </ul>
+      </li>
+      <li><strong>線上百家樂：</strong>線上視訊牌桌的牌靴規則因平台而異。有些體育版或電子百家樂會在每一手都重新洗牌，這時沒有「剩餘牌組」可算，算牌就完全失效。</li>
+    </ul>
+
+    <h2 id="sec-7">七、百家樂算牌最容易犯的 3 個錯誤</h2>
+    <p>最常見的三個錯誤，都是把機率的調整當成預言。</p>
+
+    <h3>1. 把算牌當成預測下一手</h3>
+    <p>
+      算牌是估算剩餘牌組對機率的影響，不是預言下一張牌。即使某一方勝率稍微提高，另一方仍可能在下一手獲勝。
+    </p>
+
+    <h3>2. 把牌路當成算牌</h3>
+    <p>
+      看到莊連開 5 手就認為第 6 手一定會斷，或看到莊閒交替就認為下一手要跟閒，這些判斷都不能單靠過去的結果證明。牌路可以幫你整理已發生的結果，但不能取代牌組機率分析。想更完整看清下注迷思，也可對照 <a href="/game/baccarat/baccarat-tips">百家樂技巧有用嗎？牌路怎麼看、下注怎麼控，一次講清楚</a>。
+    </p>
+
+    <h3>3. 以為正期望值就不會輸</h3>
+    <p>
+      即使某個投注真的有正期望值，短期內也不一定獲利，長期平均有利的投注仍可能連輸多手。如果資金不足，或連敗後不斷加碼，可能在優勢反映之前就耗盡資金。期望值描述的是長期平均，不是短期保證（更多資金與破產風險解析可見 <a href="/risk-management/ev-and-bankroll">期望值是正的，為什麼我還是輸光了？波動率、注碼比例與破產風險拆解</a>）。
+    </p>
+
+    <h2 id="sec-8">八、百家樂算牌值得學嗎？</h2>
+    <p>
+      值得學的是背後的機率觀念，而不是把它當作穩定賺錢的方法。透過算牌，你可以更清楚理解：
+    </p>
+    <ul>
+      <li>為什麼牌靴中的剩餘牌組會影響機率。</li>
+      <li>為什麼莊閒連開不代表下一手必然反轉。</li>
+      <li>為什麼勝率和期望值是兩個不同的概念。</li>
+      <li>為什麼即使有數學優勢，也可能因為波動而短期虧損。</li>
+    </ul>
+    <p>
+      百家樂的補牌規則固定，玩家能調整的決策有限，算牌又需要精確的模型與足夠的資金承受波動。學會期望值不會讓每一局都變成必勝，但能讓你分清楚：哪些是數學上的優勢，哪些只是牌桌上的錯覺。
+    </p>
+
+    <h2 id="sec-9">九、常見問題（FAQ）</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">Q1：百家樂算牌有用嗎？</div>
+      <p class="faq-a">有理論基礎，但效果極小。算牌最多把莊家優勢降低約 0.05%，一般玩家很難靠它穩定獲利。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q2：百家樂算牌比 21 點算牌難嗎？</div>
+      <p class="faq-a">更難獲利。百家樂的補牌規則固定，玩家下注後沒有決策權，而且單張牌的影響比 21 點小很多。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q3：百家樂哪些牌對莊閒勝率影響最大？</div>
+      <p class="faq-a">4、5、6、7 的影響最大，但單張牌的影響都在千分之幾。詳見上方移除效應資料表。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q4：百家樂的和局投注值得下嗎？</div>
+      <p class="faq-a">一般不建議。賠率 8：1 時莊家優勢約 14.36%，賠率 9：1 時仍約 4.84%，都遠高於莊或閒。</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q5：百家樂算牌在網路牌桌有用嗎？</div>
+      <p class="faq-a">不一定。若平台每一手都重新洗牌，就沒有剩餘牌組可算，算牌無效。</p>
+    </div>
+
+    <div class="callout">
+      <strong>負責任博彩提醒：</strong><br />
+      賭博有負期望值與資金風險，請只用你能承受損失的金額，預先設定輸贏上限，不要追從連敗。未滿 18 歲者不得參與賭博。若你或身邊的人已無法控制博彩行為，請尋求專業協助，例如致電安心專線 1925（台灣）。
+    </div>
+
+    <h3>資料來源</h3>
+    <ul class="source-list">
+      <li>Wizard of Odds 百家樂算牌（鏡像頁）：移除效應與 Level 1 策略（<a href="https://hbcg.vn/song-bac/three-card-baccarat.html" target="_blank" rel="noopener noreferrer">https://hbcg.vn/song-bac/three-card-baccarat.html</a>）</li>
+      <li>Wikipedia：Baccarat：莊閒和優勢、算牌約 0.05%（<a href="https://www.wikipedia.org/wiki/baccarat" target="_blank" rel="noopener noreferrer">https://www.wikipedia.org/wiki/baccarat</a>）</li>
+      <li>SportsLine：Baccarat odds：勝率與莊家優勢（<a href="https://www.sportsline.com/casinos/baccarat-odds/" target="_blank" rel="noopener noreferrer">https://www.sportsline.com/casinos/baccarat-odds/</a>）</li>
+      <li>Las Vegas Advisor：Over/Under Report：6 副牌 21 點移除 A 的影響（<a href="https://www.lasvegasadvisor.com/gambling-with-an-edge/the-over-under-report/" target="_blank" rel="noopener noreferrer">https://www.lasvegasadvisor.com/gambling-with-an-edge/the-over-under-report/</a>）</li>
+      <li>LCB：Online Baccarat Strategy Guide：線上體育版百家樂每手洗牌（<a href="https://lcb.org/articles/online-baccarat-strategy-guide" target="_blank" rel="noopener noreferrer">https://lcb.org/articles/online-baccarat-strategy-guide</a>）</li>
+      <li>Action Network：How to Count Cards：21 點算牌優勢（<a href="https://www.actionnetwork.com/casino/blackjack/how-to-count-cards" target="_blank" rel="noopener noreferrer">https://www.actionnetwork.com/casino/blackjack/how-to-count-cards</a>）</li>
+    </ul>
+
+    <div class="next-box">
+      <strong style="color: var(--gold); display: block; margin-bottom: 6px;">延伸閱讀：把規則、牌路與風險邊界看清楚</strong>
+      <p style="margin: 0;">
+        想把百家樂機制與實戰觀念串起來，可搭配 <a href="/game/baccarat/baccarat-rules">從零開始學百家樂規則：算點方式、補牌表、賠率與莊家優勢</a>、<a href="/game/baccarat/practise">百家樂補牌練習</a>、<a href="/game/baccarat/baccaratroad">百家樂牌路怎麼看？大路、大眼仔、小路與蟑螂路圖解</a> 與 <a href="/game/baccarat/baccarat-tips">百家樂技巧有用嗎？牌路怎麼看、下注怎麼控，一次講清楚</a> 一起閱讀。
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
