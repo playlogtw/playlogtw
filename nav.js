@@ -6,8 +6,8 @@
       label: "遊戲教學",
       href: "/game/",
       children: [
-        { label: "百家樂", href: "/game/baccarat/" }
-        // 未來新增文章，只要在這裡加一行物件，全站選單自動同步
+        { label: "百家樂", href: "/game/baccarat/" },
+        { label: "棋牌遊戲", href: "/game/board-games/" }
       ]
     },
     { label: "娛樂城詐騙", href: "/guide/casino-guide" },
