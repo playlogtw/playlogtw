@@ -288,15 +288,6 @@
       margin-bottom: 10px;
       color: var(--gold);
     }
-    .callout-note {
-      background: var(--surface-2);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin: 16px 0 22px;
-    }
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -440,9 +431,10 @@
       <h2>一局輪盤怎麼進行？5 個步驟看懂</h2>
       <p>一局輪盤從下注到派彩，在實體桌大約 1.5–2 分鐘，流程每局都一樣。</p>
 
-      <div class="callout-note">
-        （上架時可把這張流程圖做成圖片，檔名 roulette-round-flow.webp。）
-      </div>
+      <figure>
+        <img src="/image/輪盤一局流程：換籌碼、下注、轉輪、停止下注、派彩.webp" alt="輪盤一局流程：換籌碼、下注、轉輪、停止下注、派彩" />
+        <figcaption>輪盤一局流程：換籌碼、下注、轉輪、停止下注、派彩</figcaption>
+      </figure>
 
       <h3>① 換籌碼</h3>
       <p>在桌邊把現金換成籌碼。很多實體賭場會給每位玩家一種專屬顏色的輪盤籌碼，避免桌上籌碼混在一起。</p>
