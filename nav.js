@@ -7,6 +7,7 @@
       href: "/game/",
       children: [
         { label: "百家樂", href: "/game/baccarat/" },
+        { label: "輪盤", href: "/game/roulette/" },
         { label: "棋牌遊戲", href: "/game/board-games/" }
       ]
     },
