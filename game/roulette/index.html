@@ -3,534 +3,377 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>輪盤攻略與機率全解析：玩法、賠率、機率與策略總覽 | PlayLogTW</title>
-  <meta name="description" content="整理輪盤 10 篇主題攻略：從新手玩法規則、歐式與美式輪盤差異、完整賠率表、勝率與期望值公式，到馬丁格爾倍投法試算、資金控管與線上輪盤風險。" />
-  <link rel="canonical" href="https://playlogtw.com/game/roulette" />
+  <title>輪盤專區：規則、玩法、賠率表與機率策略拆解｜playlogtw-玩局誌</title>
+  <meta name="description" content="playlogtw-玩局誌輪盤專區，整理輪盤新手規則、內圍外圍下注方式、歐式與美式輪盤莊家優勢比較、完整賠率表、勝率與期望值公式、馬丁格爾倍投法試算與資金控管。" />
+  <link rel="canonical" href="https://playlogtw.com/game/roulette/" />
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "輪盤攻略與機率全解析：玩法、賠率、機率與策略總覽",
-    "description": "整理輪盤主題集群共 10 篇完整指南，涵蓋規則、歐美差異、賠率、機率公式、打法迷思、倍投試算、資金控管與線上風險。",
-    "url": "https://playlogtw.com/game/roulette"
-  }
-  </script>
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="輪盤專區：規則、玩法、賠率表與機率策略拆解｜playlogtw-玩局誌" />
+  <meta property="og:description" content="整理輪盤新手規則、內圍外圍下注方式、歐式與美式輪盤莊家優勢比較、完整賠率表、勝率與期望值公式、馬丁格爾倍投法試算與資金控管。" />
+  <meta property="og:url" content="https://playlogtw.com/game/roulette/" />
+  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
 
   <style>
     :root {
-      --bg: #0f131a;
-      --surface: #171c26;
-      --surface-2: #1e2533;
-      --text: #e8edf5;
-      --muted: #a6b0c3;
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
       --accent: #38bdf8;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: #334155;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.8;
     }
-
-    /* Header & nav.js 樣式 */
-    .site-header {
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(15, 19, 26, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
     }
-
-    .header-inner {
-      max-width: 1040px;
+    .nav-wrap {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
     }
-
     .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
-
-    .brand span {
-      color: var(--accent);
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
     }
-
     .menu-toggle {
       display: none;
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 1rem;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
       cursor: pointer;
     }
-
     .site-nav {
       display: flex;
       align-items: center;
       gap: 18px;
-    }
-
-    .site-nav a {
-      color: var(--text);
-      text-decoration: none;
+      flex-wrap: wrap;
       font-size: 0.95rem;
-      padding: 4px 2px;
     }
-
-    .site-nav a:hover {
-      color: var(--accent);
-    }
-
-    .nav-item.has-sub {
-      position: relative;
-    }
-
-    .nav-row {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
     .sub-toggle {
-      background: none;
+      background: transparent;
       border: none;
       color: var(--muted);
       cursor: pointer;
       padding: 2px 4px;
       font-size: 0.85rem;
+      line-height: 1;
     }
-
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
     .sub-menu {
-      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
       position: absolute;
       top: 100%;
       left: 0;
-      min-width: 160px;
-      margin: 6px 0 0;
-      padding: 8px 0;
-      list-style: none;
+      min-width: 170px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
     }
-
-    .nav-item.has-sub:hover .sub-menu,
-    .nav-item.has-sub.open .sub-menu {
-      display: block;
-    }
-
-    .sub-menu li {
-      margin: 0;
-    }
-
-    .sub-menu a {
+    .sub-menu li a {
       display: block;
       padding: 8px 14px;
+      color: var(--text);
       font-size: 0.92rem;
     }
-
-    .sub-menu a:hover {
+    .sub-menu li a:hover {
       background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
     }
-
-    @media (max-width: 720px) {
-      .menu-toggle {
-        display: inline-block;
-      }
-
-      #site-nav {
-        width: 100%;
-      }
-
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
       .site-nav {
         display: none;
+        width: 100%;
         flex-direction: column;
         align-items: stretch;
-        gap: 8px;
+        gap: 6px;
         padding-top: 10px;
         border-top: 1px solid var(--border);
       }
-
-      .site-nav.open {
-        display: flex;
-      }
-
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
       .sub-menu {
         position: static;
         box-shadow: none;
-        margin-top: 4px;
-        padding-left: 12px;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
       }
+      .nav-item.open .sub-menu { display: block; }
     }
 
-    /* 索引頁內容樣式 */
-    .container {
+    main {
       max-width: 920px;
       margin: 0 auto;
-      padding: 36px 20px 80px;
+      padding: 32px 20px 72px;
     }
-
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
     h1 {
-      font-size: clamp(1.75rem, 4vw, 2.3rem);
-      line-height: 1.3;
       margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.28;
     }
-
     .lead {
       color: var(--muted);
       font-size: 1.02rem;
-      margin: 0 0 28px;
-    }
-
-    h2 {
-      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
-      line-height: 1.35;
-      margin: 42px 0 14px;
-      padding-bottom: 8px;
+      margin: 0 0 32px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
-
-    h3 {
-      font-size: 1.12rem;
-      margin: 24px 0 12px;
-      color: var(--accent);
-    }
-
-    .pillar-card {
-      background: var(--surface);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-
-    .pillar-link {
+    h2 {
+      font-size: 1.28rem;
+      margin: 32px 0 14px;
       color: var(--text);
-      text-decoration: none;
     }
-
-    .pillar-link:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .card-grid {
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin: 14px 0 24px;
+      gap: 16px;
+      margin-top: 14px;
     }
-
-    .topic-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
+      border-radius: 12px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
-
-    .topic-card .code {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .topic-card .title-text {
-      font-size: 1.02rem;
+    .card-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--gold);
       font-weight: 700;
-      color: var(--text);
-      margin: 4px 0 6px;
+      margin-bottom: 4px;
     }
-
-    .topic-card .desc {
-      font-size: 0.92rem;
-      color: var(--muted);
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      line-height: 1.4;
+    }
+    .card p {
       margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
-
-    .topic-card .meta {
-      font-size: 0.82rem;
-      color: var(--accent);
+    .card.upcoming {
+      opacity: 0.75;
+      border-style: dashed;
     }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 16px 0 24px;
+    .card.upcoming .card-badge {
+      color: var(--muted);
+    }
+    .next-box {
+      margin-top: 38px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.08));
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
+      border-radius: 14px;
+      padding: 20px;
     }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 620px;
-      font-size: 0.94rem;
-    }
-
-    th, td {
-      padding: 11px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--surface-2);
-      font-weight: 700;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    table a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    table a:hover {
-      text-decoration: underline;
-    }
-
-    .notice {
-      background: var(--surface);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 16px 18px;
-      margin-top: 28px;
-      font-size: 0.94rem;
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/">PlayLog<span>TW</span></a>
-      <button class="menu-toggle" type="button" aria-label="開啟主選單" aria-expanded="false">☰ 選單</button>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
       <div id="site-nav"></div>
     </div>
   </header>
 
-  <main class="container">
-    <h1>輪盤攻略與機率全解析：玩法、賠率、機率與策略總覽</h1>
-    <p class="lead">這區整理了輪盤（Roulette）主題集群共 10 篇文章，涵蓋 1 篇入門支柱文與 A、B、C 三大子主題，幫助你從基礎規則、莊家優勢、數學機率到資金控管一次看懂。</p>
-
-    <h2>一、核心支柱文（先從這裡開始）</h2>
-    <div class="pillar-card">
-      <span class="badge">P 支柱文・已發布</span>
-      <div class="title-text"><a class="pillar-link" href="/game/roulette/how-to-play">輪盤怎麼玩？新手規則、下注方式與賠率一次看懂</a></div>
-      <p class="desc">完整介紹 5 個回合步驟、內圍注與外圍注位置、精簡賠率表、歐式與美式莊家優勢差異，以及新手上桌前的 5 個準備。</p>
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲總覽</a> / 輪盤專區
     </div>
 
-    <h2>二、9 篇子文章分類地圖</h2>
+    <span class="tag">輪盤專區 · 規則與機率</span>
+    <h1>輪盤專區</h1>
+    <p class="lead">
+      這裡整理了輪盤的規則、內圍與外圍下注方式、歐式與美式輪盤差異、完整賠率表、勝率與期望值計算，以及常見打法檢驗與資金控管。建議先從新手入門把每一局流程和莊家優勢看懂，再依序閱讀其他子題。還沒寫完的主題列在頁面下方，完成後會陸續補上。
+    </p>
 
-    <h3>A 組：認識輪盤（版本差異與線上運作）</h3>
-    <div class="card-grid">
-      <div class="topic-card">
+    <h2>已上架輪盤教學（1 篇）</h2>
+    <div class="grid">
+      <article class="card">
         <div>
-          <div class="code">A1・建議第 3 篇</div>
-          <div class="title-text">歐式輪盤和美式輪盤差在哪？莊家優勢 2.70% vs 5.26% 實算</div>
-          <p class="desc">對照單零（0）與雙零（00）的格數、法式規則 La Partage／En Prison（1.35%），以及避開美式五號注（7.89%）。</p>
+          <span class="card-badge">輪盤 · 新手入門</span>
+          <h3><a href="/game/roulette/how-to-play">輪盤怎麼玩？新手規則、下注方式與賠率</a></h3>
+          <p>一局 5 步驟流程圖、內圍注與外圍注位置、精簡賠率表、歐式 2.70% 與美式 5.26% 莊家優勢試算，以及上桌前 5 個準備。</p>
         </div>
-        <div class="meta">路徑：/game/roulette/european-vs-american</div>
-      </div>
-
-      <div class="topic-card">
-        <div>
-          <div class="code">A2・建議第 10 篇</div>
-          <div class="title-text">線上輪盤是真的嗎？RNG、真人荷官怎麼運作與台灣法律風險</div>
-          <p class="desc">解析電子 RNG 與真人直播轉輪機制、為何玩家難以查核公正性，以及台灣相關法律規範與理性提醒。</p>
-        </div>
-        <div class="meta">路徑：/game/roulette/online-roulette</div>
-      </div>
+        <div><a href="/game/roulette/how-to-play">閱讀文章 →</a></div>
+      </article>
     </div>
 
-    <h3>B 組：賠率與機率（查表、公式與紅黑實算）</h3>
-    <div class="card-grid">
-      <div class="topic-card">
+    <h2>規劃中的輪盤內容（9 篇）</h2>
+    <div class="grid">
+      <article class="card upcoming">
         <div>
-          <div class="code">B1・建議第 2 篇</div>
-          <div class="title-text">輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照</div>
-          <p class="desc">整理各注型涵蓋號碼、賠率、歐式／美式中獎機率、莊家優勢與派彩實算，看懂波動與賠率的關係。</p>
+          <span class="card-badge">籌備中 · 賠率與機率</span>
+          <h3>輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照</h3>
+          <p>完整涵蓋內圍、外圍、歐式前四注與美式五號注的賠率、中獎機率與派彩波動對照。</p>
         </div>
-        <div class="meta">路徑：/game/roulette/payouts</div>
-      </div>
-
-      <div class="topic-card">
+      </article>
+      <article class="card upcoming">
         <div>
-          <div class="code">B2・建議第 7 篇</div>
-          <div class="title-text">輪盤機率怎麼算？3 個公式看懂勝率、期望值與連輸機率</div>
-          <p class="desc">用中獎機率、期望值與連輸 n 次機率三個公式自己算，並拆解冷熱號迷思與短期／長期領先機率變化。</p>
+          <span class="card-badge">籌備中 · 認識輪盤</span>
+          <h3>歐式輪盤和美式輪盤差在哪？莊家優勢 2.70% vs 5.26% 實算</h3>
+          <p>比較單零（0）與雙零（00）、法式規則 La Partage 降為 1.35%，以及避開美式五號注（7.89%）。</p>
         </div>
-        <div class="meta">路徑：/game/roulette/probability</div>
-      </div>
-
-      <div class="topic-card">
+      </article>
+      <article class="card upcoming">
         <div>
-          <div class="code">B3・建議第 6 篇</div>
-          <div class="title-text">輪盤押紅黑勝率多少？不是 50%，玩 100 局會發生什麼</div>
-          <p class="desc">說明歐式 48.65%、美式 47.37% 的真實勝率，檢視 10／100／1,000 局領先機率與連開同色現象。</p>
+          <span class="card-badge">籌備中 · 策略與風控</span>
+          <h3>輪盤必勝法存在嗎？用數學檢驗 5 種常見「必勝」打法</h3>
+          <p>從獨立事件與負期望值檢驗馬丁格爾、反馬丁格爾、達朗貝爾、費波納契與看路追冷熱號。</p>
         </div>
-        <div class="meta">路徑：/game/roulette/red-black</div>
-      </div>
+      </article>
+      <article class="card upcoming">
+        <div>
+          <span class="card-badge">籌備中 · 策略與風控</span>
+          <h3>輪盤倍投法（馬丁格爾）會贏嗎？連輸機率與所需本金試算</h3>
+          <p>列出連輸 5～10 次的累計投入金額、長期局數遇到連輸的機率，以及賭桌限紅限制。</p>
+        </div>
+      </article>
+      <article class="card upcoming">
+        <div>
+          <span class="card-badge">籌備中 · 賠率與機率</span>
+          <h3>輪盤押紅黑勝率多少？不是 50%，玩 100 局會發生什麼</h3>
+          <p>拆解歐式 48.65% 與美式 47.37% 的真實勝率、連開同色機率與 10／100／1,000 局領先分布。</p>
+        </div>
+      </article>
+      <article class="card upcoming">
+        <div>
+          <span class="card-badge">籌備中 · 賠率與機率</span>
+          <h3>輪盤機率怎麼算？3 個公式看懂勝率、期望值與連輸機率</h3>
+          <p>提供中獎機率、期望值與連輸 n 次機率公式，搭配冷熱號統計真相與 Excel 計算步驟。</p>
+        </div>
+      </article>
+      <article class="card upcoming">
+        <div>
+          <span class="card-badge">籌備中 · 策略與風控</span>
+          <h3>輪盤資金控管：本金、單注金額、停損停利怎麼設</h3>
+          <p>示範娛樂預算、單注比例 1%–5%、停損停利與時間上限設定，並附每局紀錄表範本。</p>
+        </div>
+      </article>
+      <article class="card upcoming">
+        <div>
+          <span class="card-badge">籌備中 · 策略與風控</span>
+          <h3>輪盤技巧：不靠必勝法，真正能降低損失的 7 個做法</h3>
+          <p>整理選歐式／法式桌、避開五號注、固定單注、控制節奏與上桌前檢查清單。</p>
+        </div>
+      </article>
+      <article class="card upcoming">
+        <div>
+          <span class="card-badge">籌備中 · 認識輪盤</span>
+          <h3>線上輪盤是真的嗎？RNG、真人荷官怎麼運作與台灣法律風險</h3>
+          <p>說明電子亂數產生器與直播轉輪機制、無法自行稽核公平性的原因，以及刑法第 266 條法律提醒。</p>
+        </div>
+      </article>
     </div>
 
-    <h3>C 組：策略與資金控管（必勝法檢驗、倍投與停損）</h3>
-    <div class="card-grid">
-      <div class="topic-card">
-        <div>
-          <div class="code">C1・建議第 4 篇</div>
-          <div class="title-text">輪盤必勝法存在嗎？用數學檢驗 5 種常見「必勝」打法</div>
-          <p class="desc">從獨立事件與期望值檢驗馬丁格爾、反馬丁格爾、達朗貝爾、費波納契與看路追冷熱號，並解釋短期贏錢的由來。</p>
-        </div>
-        <div class="meta">路徑：/game/roulette/winning-system-myth</div>
-      </div>
-
-      <div class="topic-card">
-        <div>
-          <div class="code">C2・建議第 5 篇</div>
-          <div class="title-text">輪盤倍投法（馬丁格爾）會贏嗎？連輸機率與所需本金試算</div>
-          <p class="desc">列出連輸 5～10 次的累計投入與下一注金額、不同局數遇到連輸的機率，以及賭桌限紅與風險上限。</p>
-        </div>
-        <div class="meta">路徑：/game/roulette/martingale</div>
-      </div>
-
-      <div class="topic-card">
-        <div>
-          <div class="code">C3・建議第 9 篇</div>
-          <div class="title-text">輪盤技巧：不靠必勝法，真正能降低損失的 7 個做法</div>
-          <p class="desc">聚焦選桌、避開五號注、依本金選注型、固定單注、設停損停利與時間上限、每局記錄與控制節奏。</p>
-        </div>
-        <div class="meta">路徑：/game/roulette/tips</div>
-      </div>
-
-      <div class="topic-card">
-        <div>
-          <div class="code">C4・建議第 8 篇</div>
-          <div class="title-text">輪盤資金控管：本金、單注金額、停損停利怎麼設</div>
-          <p class="desc">示範如何設定娛樂預算、單注比例（1%–5%）、停損停利與時間上限，並辨識情緒追單警訊。</p>
-        </div>
-        <div class="meta">路徑：/game/roulette/bankroll-management</div>
-      </div>
-    </div>
-
-    <h2>三、完整 10 篇發布順序與網址一覽</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>順序</th>
-            <th>代號</th>
-            <th>文章標題</th>
-            <th>Clean URL</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>P</td>
-            <td><a href="/game/roulette/how-to-play">輪盤怎麼玩？新手規則、下注方式與賠率一次看懂</a></td>
-            <td>/game/roulette/how-to-play</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>B1</td>
-            <td>輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照</td>
-            <td>/game/roulette/payouts</td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>A1</td>
-            <td>歐式輪盤和美式輪盤差在哪？莊家優勢 2.70% vs 5.26% 實算</td>
-            <td>/game/roulette/european-vs-american</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>C1</td>
-            <td>輪盤必勝法存在嗎？用數學檢驗 5 種常見「必勝」打法</td>
-            <td>/game/roulette/winning-system-myth</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>C2</td>
-            <td>輪盤倍投法（馬丁格爾）會贏嗎？連輸機率與所需本金試算</td>
-            <td>/game/roulette/martingale</td>
-          </tr>
-          <tr>
-            <td>6</td>
-            <td>B3</td>
-            <td>輪盤押紅黑勝率多少？不是 50%，玩 100 局會發生什麼</td>
-            <td>/game/roulette/red-black</td>
-          </tr>
-          <tr>
-            <td>7</td>
-            <td>B2</td>
-            <td>輪盤機率怎麼算？3 個公式看懂勝率、期望值與連輸機率</td>
-            <td>/game/roulette/probability</td>
-          </tr>
-          <tr>
-            <td>8</td>
-            <td>C4</td>
-            <td>輪盤資金控管：本金、單注金額、停損停利怎麼設</td>
-            <td>/game/roulette/bankroll-management</td>
-          </tr>
-          <tr>
-            <td>9</td>
-            <td>C3</td>
-            <td>輪盤技巧：不靠必勝法，真正能降低損失的 7 個做法</td>
-            <td>/game/roulette/tips</td>
-          </tr>
-          <tr>
-            <td>10</td>
-            <td>A2</td>
-            <td>線上輪盤是真的嗎？RNG、真人荷官怎麼運作與台灣法律風險</td>
-            <td>/game/roulette/online-roulette</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="notice">
-      <strong>提醒：</strong>輪盤每局皆為獨立事件，長期期望值為負，任何打法都無法改變莊家優勢。請以輸得起的閒錢理性看待機率與規則，切勿過度投入或追單。
+    <div class="next-box">
+      <strong style="color: var(--gold); display: block; margin-bottom: 6px;">搭配資金與風險控管一起看</strong>
+      <p style="margin: 0;">
+        規則和賠率弄懂之後，下注時真正吃重的是注碼大小，以及你扛得住多大的波動。可以接著看：<a href="/risk-management/ev-and-bankroll">期望值是正的，為什麼我還是輸光了？波動率、注碼比例與破產風險拆解</a>
+      </p>
     </div>
   </main>
 
-  <script src="/nav.js"></script>
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
 </body>
 </html>
