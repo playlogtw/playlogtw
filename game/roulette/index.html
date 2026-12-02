@@ -40,6 +40,151 @@
       line-height: 1.75;
     }
 
+    /* Header & nav.js 樣式 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 19, 26, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .site-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 4px 2px;
+    }
+
+    .site-nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-item.has-sub {
+      position: relative;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sub-toggle {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+    }
+
+    .sub-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 160px;
+      margin: 6px 0 0;
+      padding: 8px 0;
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-item.has-sub:hover .sub-menu,
+    .nav-item.has-sub.open .sub-menu {
+      display: block;
+    }
+
+    .sub-menu li {
+      margin: 0;
+    }
+
+    .sub-menu a {
+      display: block;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+    }
+
+    .sub-menu a:hover {
+      background: var(--surface-2);
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      #site-nav {
+        width: 100%;
+      }
+
+      .site-nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .site-nav.open {
+        display: flex;
+      }
+
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        margin-top: 4px;
+        padding-left: 12px;
+      }
+    }
+
+    /* 索引頁內容樣式 */
     .container {
       max-width: 920px;
       margin: 0 auto;
@@ -78,6 +223,16 @@
       border-radius: 10px;
       padding: 20px;
       margin-bottom: 24px;
+    }
+
+    .pillar-link {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .pillar-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
     }
 
     .badge {
@@ -164,6 +319,15 @@
       border-bottom: none;
     }
 
+    table a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    table a:hover {
+      text-decoration: underline;
+    }
+
     .notice {
       background: var(--surface);
       border-left: 4px solid var(--accent);
@@ -175,7 +339,13 @@
   </style>
 </head>
 <body>
-  <script src="/nav.js"></script>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">PlayLog<span>TW</span></a>
+      <button class="menu-toggle" type="button" aria-label="開啟主選單" aria-expanded="false">☰ 選單</button>
+      <div id="site-nav"></div>
+    </div>
+  </header>
 
   <main class="container">
     <h1>輪盤攻略與機率全解析：玩法、賠率、機率與策略總覽</h1>
@@ -183,9 +353,9 @@
 
     <h2>一、核心支柱文（先從這裡開始）</h2>
     <div class="pillar-card">
-      <span class="badge">P 支柱文・建議第 1 篇</span>
-      <div class="title-text">輪盤怎麼玩？新手規則、下注方式與賠率一次看懂</div>
-      <p class="desc">完整介紹 5 個回合步驟、內圍注與外圍注位置、精簡賠率表、歐式與美式莊家優勢差異，以及新手上桌前的 5 個準備。網址：<code>/game/roulette/how-to-play</code></p>
+      <span class="badge">P 支柱文・已發布</span>
+      <div class="title-text"><a class="pillar-link" href="/game/roulette/how-to-play">輪盤怎麼玩？新手規則、下注方式與賠率一次看懂</a></div>
+      <p class="desc">完整介紹 5 個回合步驟、內圍注與外圍注位置、精簡賠率表、歐式與美式莊家優勢差異，以及新手上桌前的 5 個準備。</p>
     </div>
 
     <h2>二、9 篇子文章分類地圖</h2>
@@ -198,7 +368,7 @@
           <div class="title-text">歐式輪盤和美式輪盤差在哪？莊家優勢 2.70% vs 5.26% 實算</div>
           <p class="desc">對照單零（0）與雙零（00）的格數、法式規則 La Partage／En Prison（1.35%），以及避開美式五號注（7.89%）。</p>
         </div>
-        <div class="meta">網址：/game/roulette/european-vs-american</div>
+        <div class="meta">路徑：/game/roulette/european-vs-american</div>
       </div>
 
       <div class="topic-card">
@@ -207,7 +377,7 @@
           <div class="title-text">線上輪盤是真的嗎？RNG、真人荷官怎麼運作與台灣法律風險</div>
           <p class="desc">解析電子 RNG 與真人直播轉輪機制、為何玩家難以查核公正性，以及台灣相關法律規範與理性提醒。</p>
         </div>
-        <div class="meta">網址：/game/roulette/online-roulette</div>
+        <div class="meta">路徑：/game/roulette/online-roulette</div>
       </div>
     </div>
 
@@ -219,7 +389,7 @@
           <div class="title-text">輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照</div>
           <p class="desc">整理各注型涵蓋號碼、賠率、歐式／美式中獎機率、莊家優勢與派彩實算，看懂波動與賠率的關係。</p>
         </div>
-        <div class="meta">網址：/game/roulette/payouts</div>
+        <div class="meta">路徑：/game/roulette/payouts</div>
       </div>
 
       <div class="topic-card">
@@ -228,7 +398,7 @@
           <div class="title-text">輪盤機率怎麼算？3 個公式看懂勝率、期望值與連輸機率</div>
           <p class="desc">用中獎機率、期望值與連輸 n 次機率三個公式自己算，並拆解冷熱號迷思與短期／長期領先機率變化。</p>
         </div>
-        <div class="meta">網址：/game/roulette/probability</div>
+        <div class="meta">路徑：/game/roulette/probability</div>
       </div>
 
       <div class="topic-card">
@@ -237,7 +407,7 @@
           <div class="title-text">輪盤押紅黑勝率多少？不是 50%，玩 100 局會發生什麼</div>
           <p class="desc">說明歐式 48.65%、美式 47.37% 的真實勝率，檢視 10／100／1,000 局領先機率與連開同色現象。</p>
         </div>
-        <div class="meta">網址：/game/roulette/red-black</div>
+        <div class="meta">路徑：/game/roulette/red-black</div>
       </div>
     </div>
 
@@ -249,7 +419,7 @@
           <div class="title-text">輪盤必勝法存在嗎？用數學檢驗 5 種常見「必勝」打法</div>
           <p class="desc">從獨立事件與期望值檢驗馬丁格爾、反馬丁格爾、達朗貝爾、費波納契與看路追冷熱號，並解釋短期贏錢的由來。</p>
         </div>
-        <div class="meta">網址：/game/roulette/winning-system-myth</div>
+        <div class="meta">路徑：/game/roulette/winning-system-myth</div>
       </div>
 
       <div class="topic-card">
@@ -258,7 +428,7 @@
           <div class="title-text">輪盤倍投法（馬丁格爾）會贏嗎？連輸機率與所需本金試算</div>
           <p class="desc">列出連輸 5～10 次的累計投入與下一注金額、不同局數遇到連輸的機率，以及賭桌限紅與風險上限。</p>
         </div>
-        <div class="meta">網址：/game/roulette/martingale</div>
+        <div class="meta">路徑：/game/roulette/martingale</div>
       </div>
 
       <div class="topic-card">
@@ -267,7 +437,7 @@
           <div class="title-text">輪盤技巧：不靠必勝法，真正能降低損失的 7 個做法</div>
           <p class="desc">聚焦選桌、避開五號注、依本金選注型、固定單注、設停損停利與時間上限、每局記錄與控制節奏。</p>
         </div>
-        <div class="meta">網址：/game/roulette/tips</div>
+        <div class="meta">路徑：/game/roulette/tips</div>
       </div>
 
       <div class="topic-card">
@@ -276,7 +446,7 @@
           <div class="title-text">輪盤資金控管：本金、單注金額、停損停利怎麼設</div>
           <p class="desc">示範如何設定娛樂預算、單注比例（1%–5%）、停損停利與時間上限，並辨識情緒追單警訊。</p>
         </div>
-        <div class="meta">網址：/game/roulette/bankroll-management</div>
+        <div class="meta">路徑：/game/roulette/bankroll-management</div>
       </div>
     </div>
 
@@ -295,7 +465,7 @@
           <tr>
             <td>1</td>
             <td>P</td>
-            <td>輪盤怎麼玩？新手規則、下注方式與賠率一次看懂</td>
+            <td><a href="/game/roulette/how-to-play">輪盤怎麼玩？新手規則、下注方式與賠率一次看懂</a></td>
             <td>/game/roulette/how-to-play</td>
           </tr>
           <tr>
@@ -360,5 +530,7 @@
       <strong>提醒：</strong>輪盤每局皆為獨立事件，長期期望值為負，任何打法都無法改變莊家優勢。請以輸得起的閒錢理性看待機率與規則，切勿過度投入或追單。
     </div>
   </main>
+
+  <script src="/nav.js"></script>
 </body>
 </html>
