@@ -94,6 +94,151 @@
       line-height: 1.8;
     }
 
+    /* Header & nav.js 樣式 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 19, 26, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .site-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 4px 2px;
+    }
+
+    .site-nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-item.has-sub {
+      position: relative;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sub-toggle {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+    }
+
+    .sub-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 160px;
+      margin: 6px 0 0;
+      padding: 8px 0;
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-item.has-sub:hover .sub-menu,
+    .nav-item.has-sub.open .sub-menu {
+      display: block;
+    }
+
+    .sub-menu li {
+      margin: 0;
+    }
+
+    .sub-menu a {
+      display: block;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+    }
+
+    .sub-menu a:hover {
+      background: var(--surface-2);
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      #site-nav {
+        width: 100%;
+      }
+
+      .site-nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .site-nav.open {
+        display: flex;
+      }
+
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        margin-top: 4px;
+        padding-left: 12px;
+      }
+    }
+
+    /* 文章內容樣式 */
     .container {
       max-width: 860px;
       margin: 0 auto;
@@ -211,7 +356,13 @@
   </style>
 </head>
 <body>
-  <script src="/nav.js"></script>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">PlayLog<span>TW</span></a>
+      <button class="menu-toggle" type="button" aria-label="開啟主選單" aria-expanded="false">☰ 選單</button>
+      <div id="site-nav"></div>
+    </div>
+  </header>
 
   <main class="container">
     <article>
@@ -617,5 +768,7 @@
       </ul>
     </article>
   </main>
+
+  <script src="/nav.js"></script>
 </body>
 </html>
