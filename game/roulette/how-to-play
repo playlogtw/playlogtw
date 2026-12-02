@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>輪盤怎麼玩？新手規則、下注方式與賠率</title>
+  <meta name="description" content="輪盤就是猜球落在 0–36 哪一格：押單號賠 35 倍，押紅黑賠 1 倍。本文用流程圖、賠率表和試算，帶你看懂內圍外圍下注、歐式與美式差別，以及上桌前該準備什麼。" />
+  <link rel="canonical" href="https://playlogtw.com/game/roulette/how-to-play" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "輪盤怎麼玩？新手規則、下注方式與賠率",
+        "description": "輪盤就是猜球落在 0–36 哪一格：押單號賠 35 倍，押紅黑賠 1 倍。本文用流程圖、賠率表和試算，帶你看懂內圍外圍下注、歐式與美式差別，以及上桌前該準備什麼。",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://playlogtw.com/game/roulette/how-to-play"
+        },
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "輪盤的 0 算紅色還是黑色？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "都不算，0 是綠色。開出 0 時，押紅、黑、單、雙、大、小、打、欄的外圍注全部算輸；只有法式規則會退回平注的一半。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "輪盤最好押什麼？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在歐式輪盤上，所有注型的莊家優勢都是 2.70%，沒有哪一種長期比較划算。差別只在波動：外圍注常中但贏得少，內圍注難中但一次贏得多。唯一要避開的是美式輪盤的五號注（0、00、1、2、3），莊家優勢 7.89%。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "輪盤一局大概多久？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "實體桌一局大約 1.5–2 分鐘，一小時約 30–40 局。線上電子輪盤快很多，一小時可能超過 100 局，同樣的單注金額，期望損失也會跟著局數倍增。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "線上輪盤和實體輪盤的規則一樣嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "下注方式和賠率基本一樣，莊家優勢也沒有因為上網而消失。差別在結果由亂數程式或直播轉輪產生，你無法查核平台是否公正，而且在台灣有法律風險。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "輪盤有最低下注金額嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "有，每張桌子都會在桌邊牌子標示最低和最高下注。有些桌子內圍注和外圍注的最低金額分開計算，上桌前先看清楚，再依本金選桌。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f131a;
+      --surface: #171c26;
+      --surface-2: #1e2533;
+      --text: #e8edf5;
+      --muted: #a6b0c3;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      line-height: 1.3;
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      line-height: 1.35;
+      margin: 44px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.45;
+      margin: 26px 0 10px;
+      color: var(--accent);
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .summary-box {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 20px 0 28px;
+    }
+
+    .summary-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .callout-note {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 16px 0 22px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    figure {
+      margin: 24px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <script src="/nav.js"></script>
+
+  <main class="container">
+    <article>
+      <h1>輪盤怎麼玩？新手規則、下注方式與賠率</h1>
+
+      <figure>
+        <img src="/image/歐式輪盤與下注桌面，綠色 0 位於號碼 1–36 旁.webp" alt="歐式輪盤與下注桌面，綠色 0 位於號碼 1–36 旁" />
+        <figcaption>歐式輪盤與下注桌面，綠色 0 位於號碼 1–36 旁</figcaption>
+      </figure>
+
+      <p>輪盤的玩法很簡單：在荷官轉輪前，把籌碼放在桌面上，猜小球會停在哪一格。押中單一號碼賠 35 倍，押紅黑、單雙、大小賠 1 倍。不管押哪裡，歐式輪盤的莊家優勢都是 2.70%，美式是 5.26%。</p>
+
+      <div class="summary-box">
+        <div class="summary-title">重點整理</div>
+        <ul>
+          <li>一局只有 5 個步驟：換籌碼 → 下注 → 轉輪 → 停止下注 → 派彩。</li>
+          <li>下注分兩大類：內圍注（押號碼，賠率高）和外圍注（押範圍，中獎率高）。</li>
+          <li>歐式輪盤只有一個 0，每押 100 元長期平均輸 2.70 元；美式多一個 00，平均輸 5.26 元。</li>
+          <li>押哪一種注都改變不了莊家優勢，能控制的只有選桌、單注金額和停損。</li>
+        </ul>
+      </div>
+
+      <h2>輪盤是什麼？3 種輪盤一次看</h2>
+      <p>輪盤是一個有 37 或 38 格的轉盤，荷官轉動輪盤並投入小球，球停在哪一格，那個號碼就是這局的結果。</p>
+      <p>號碼 1–36 分成紅色 18 個、黑色 18 個，另外的 0（美式還有 00）是綠色。多出來的綠色格，就是賭場長期佔優的來源。</p>
+
+      <figure>
+        <img src="/image/歐式輪盤只有 0，美式輪盤多了 00.webp" alt="歐式輪盤只有 0，美式輪盤多了 00 的對照圖" />
+        <figcaption>歐式輪盤只有 0，美式輪盤多了 00 的對照圖</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>類型</th>
+              <th>總格數</th>
+              <th>綠色格</th>
+              <th>莊家優勢</th>
+              <th>特別規則</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>歐式輪盤</td>
+              <td>37</td>
+              <td>0</td>
+              <td>2.70%</td>
+              <td>無</td>
+            </tr>
+            <tr>
+              <td>美式輪盤</td>
+              <td>38</td>
+              <td>0、00</td>
+              <td>5.26%</td>
+              <td>多一種「五號注」，莊家優勢 7.89%</td>
+            </tr>
+            <tr>
+              <td>法式輪盤</td>
+              <td>37</td>
+              <td>0</td>
+              <td>2.70%（平注 1.35%）</td>
+              <td>開 0 時，紅黑等平注退回一半（La Partage）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>新手只要記一件事：看到桌上有「00」就是美式，同樣的錢會多輸將近一倍。想看兩種輪盤實際差多少錢，可以參考「歐式輪盤和美式輪盤的差別」。</p>
+
+      <h2>一局輪盤怎麼進行？5 個步驟看懂</h2>
+      <p>一局輪盤從下注到派彩，在實體桌大約 1.5–2 分鐘，流程每局都一樣。</p>
+
+      <div class="callout-note">
+        （上架時可把這張流程圖做成圖片，檔名 roulette-round-flow.webp。）
+      </div>
+
+      <h3>① 換籌碼</h3>
+      <p>在桌邊把現金換成籌碼。很多實體賭場會給每位玩家一種專屬顏色的輪盤籌碼，避免桌上籌碼混在一起。</p>
+
+      <h3>② 下注</h3>
+      <p>把籌碼放在桌面的號碼或區域上，位置決定你押的是什麼。下注前先看桌邊牌子上的最低與最高下注。</p>
+
+      <h3>③ 荷官轉輪、投球</h3>
+      <p>荷官轉動輪盤，並把小球往反方向投出。球還在轉的時候，通常仍可以繼續下注。</p>
+
+      <h3>④ 停止下注</h3>
+      <p>球快要落格時，荷官會揮手或喊「停止下注」，這之後放上去的籌碼都不算。</p>
+
+      <h3>⑤ 開獎、派彩</h3>
+      <p>球停下後，荷官在中獎號碼上放標記，先收走沒中的籌碼，再依賠率賠給中獎的人。標記移開後，下一局開始。</p>
+
+      <h2>輪盤下注方式：內圍注與外圍注</h2>
+      <p>輪盤的下注方式只有兩大類：押在號碼格內的「內圍注」，和押在號碼格外側區域的「外圍注」。</p>
+      <p>內圍注涵蓋的號碼少、賠率高、很難中；外圍注涵蓋的號碼多、賠率低、比較常中。兩者的莊家優勢一樣，差別只在輸贏起伏的大小。</p>
+
+      <h3>內圍注：押特定號碼</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>注型</th>
+              <th>怎麼放籌碼</th>
+              <th>涵蓋號碼</th>
+              <th>例子</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>單號（直注）</td>
+              <td>放在單一號碼正中間</td>
+              <td>1 個</td>
+              <td>只押 17</td>
+            </tr>
+            <tr>
+              <td>分注</td>
+              <td>放在兩個相鄰號碼的交界線上</td>
+              <td>2 個</td>
+              <td>17、18</td>
+            </tr>
+            <tr>
+              <td>街注</td>
+              <td>放在一橫排的外側邊線上</td>
+              <td>3 個</td>
+              <td>16、17、18</td>
+            </tr>
+            <tr>
+              <td>角注</td>
+              <td>放在四個號碼交會的十字點上</td>
+              <td>4 個</td>
+              <td>17、18、20、21</td>
+            </tr>
+            <tr>
+              <td>線注</td>
+              <td>放在兩橫排交界的外側邊線上</td>
+              <td>6 個</td>
+              <td>16–21</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>0 也可以單獨押，賠率和其他單號一樣是 35 賠 1。</p>
+
+      <h3>外圍注：押一個範圍</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>注型</th>
+              <th>涵蓋範圍</th>
+              <th>涵蓋號碼</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>紅／黑</td>
+              <td>所有紅色或所有黑色號碼</td>
+              <td>18 個</td>
+            </tr>
+            <tr>
+              <td>單／雙</td>
+              <td>所有單數或所有雙數</td>
+              <td>18 個</td>
+            </tr>
+            <tr>
+              <td>小／大</td>
+              <td>1–18 或 19–36</td>
+              <td>18 個</td>
+            </tr>
+            <tr>
+              <td>打</td>
+              <td>第 1 打（1–12）、第 2 打（13–24）、第 3 打（25–36）</td>
+              <td>12 個</td>
+            </tr>
+            <tr>
+              <td>欄</td>
+              <td>桌面上三條直欄中的一欄</td>
+              <td>12 個</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>要特別注意：<strong>開出 0（或 00）時，所有外圍注都算輸</strong>。0 不是紅也不是黑，也不算單雙。</p>
+      <p>紅黑看起來像五五波，實際上在歐式輪盤只有 48.65%。完整拆解可以看押紅黑的真實勝率。</p>
+
+      <h2>輪盤賠率速查表</h2>
+      <p>賠率的意思是「押 1 元、中了贏幾元」，本金另外退回。例如押 100 元單號中了，你會拿回 3,500 元彩金加上 100 元本金，共 3,600 元。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>注型</th>
+              <th>涵蓋號碼</th>
+              <th>賠率</th>
+              <th>歐式中獎機率</th>
+              <th>美式中獎機率</th>
+              <th>每押 100 元中獎時拿回</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>單號</td>
+              <td>1</td>
+              <td>35 賠 1</td>
+              <td>2.70%</td>
+              <td>2.63%</td>
+              <td>3,600 元</td>
+            </tr>
+            <tr>
+              <td>分注</td>
+              <td>2</td>
+              <td>17 賠 1</td>
+              <td>5.41%</td>
+              <td>5.26%</td>
+              <td>1,800 元</td>
+            </tr>
+            <tr>
+              <td>街注</td>
+              <td>3</td>
+              <td>11 賠 1</td>
+              <td>8.11%</td>
+              <td>7.89%</td>
+              <td>1,200 元</td>
+            </tr>
+            <tr>
+              <td>角注</td>
+              <td>4</td>
+              <td>8 賠 1</td>
+              <td>10.81%</td>
+              <td>10.53%</td>
+              <td>900 元</td>
+            </tr>
+            <tr>
+              <td>線注</td>
+              <td>6</td>
+              <td>5 賠 1</td>
+              <td>16.22%</td>
+              <td>15.79%</td>
+              <td>600 元</td>
+            </tr>
+            <tr>
+              <td>打、欄</td>
+              <td>12</td>
+              <td>2 賠 1</td>
+              <td>32.43%</td>
+              <td>31.58%</td>
+              <td>300 元</td>
+            </tr>
+            <tr>
+              <td>紅黑、單雙、大小</td>
+              <td>18</td>
+              <td>1 賠 1</td>
+              <td>48.65%</td>
+              <td>47.37%</td>
+              <td>200 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>這張是新手精簡版。想看每種注型的莊家優勢、美式五號注和法式規則的完整對照，請看完整輪盤賠率表。</p>
+
+      <h2>莊家優勢：為什麼長期一定是賭場佔優？</h2>
+      <p>因為賠率是照「沒有 0」的情況設計的，但輪盤上多了 0，這一格就是賭場的固定抽成。</p>
+      <p>以單號為例：歐式有 37 格，公平的賠率應該是 36 賠 1，實際只賠 35 賠 1。算下來，每押 100 元，長期平均會被拿走 2.70 元（1 ÷ 37）。美式有 38 格，則是 5.26 元（2 ÷ 38）。</p>
+      <p><strong>莊家優勢</strong>＝每下注 100 元，長期平均被賭場拿走的金額。它跟你押哪一種注無關，只跟輪盤種類有關。</p>
+
+      <h3>試算：每注 100 元押紅黑，玩 1 小時會怎樣？</h3>
+      <p>實體輪盤桌一小時大約轉 30–40 局，以下用 40 局計算：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>歐式輪盤</th>
+              <th>美式輪盤</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>總下注金額</td>
+              <td>4,000 元</td>
+              <td>4,000 元</td>
+            </tr>
+            <tr>
+              <td>平均期望損失</td>
+              <td>108 元</td>
+              <td>211 元</td>
+            </tr>
+            <tr>
+              <td>結束時領先的機率</td>
+              <td>37.1%</td>
+              <td>31.1%</td>
+            </tr>
+            <tr>
+              <td>剛好打平的機率</td>
+              <td>12.4%</td>
+              <td>11.9%</td>
+            </tr>
+            <tr>
+              <td>結束時落後的機率</td>
+              <td>50.5%</td>
+              <td>57.0%</td>
+            </tr>
+            <tr>
+              <td>途中曾經輸到 1,000 元的機率</td>
+              <td>15.2%</td>
+              <td>19.1%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>一小時內有三成多的人會贏錢，所以「我上次贏了」很常見。但局數拉長到 100 局，期望損失就是 270 元（歐式）、526 元（美式），玩越久越貼近這個數字。</p>
+      <p>如果改押單號 40 局，領先的機率約 29.4%，但有 33.4% 的機率一次都沒中。中獎率和長期損失是兩回事，想自己算任何下注，可以看輪盤機率怎麼算。</p>
+
+      <h2>新手最常踩的 3 個坑</h2>
+      <p>新手輸錢最快的原因，通常不是押錯位置，而是下面這三個習慣。</p>
+
+      <h3>坑 1：相信網路上的必勝法</h3>
+      <p>看路、追冷熱號、固定公式下注，都改變不了每一局 2.70% 的莊家優勢。每局都是獨立事件，前面開過什麼不影響下一局。各種說法的數學檢驗在輪盤必勝法存在嗎。</p>
+
+      <h3>坑 2：輸了就加倍追回來</h3>
+      <p>「輸了下一把押兩倍」短期常常贏回 100 元，但只要連輸 8 次（100 → 25,600 元），累計就投入 25,500 元。玩 200 局遇到至少一次連輸 8 次的機率是 37.2%，細節請看倍投法（馬丁格爾）的連輸風險。</p>
+
+      <h3>坑 3：沒有先設停損</h3>
+      <p>上桌時沒決定「最多輸多少就走」，輸錢時就容易一直加碼。停損要在第一局之前定好，不是輸了之後才想。</p>
+
+      <h2>上桌前的 5 個準備</h2>
+      <p>這 5 件事不會讓你長期贏錢，但能讓你少輸、輸得在預期內。可以截圖存在手機，上桌前逐項確認。</p>
+
+      <p><strong>新手上桌檢查表</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>檢查項目</th>
+              <th>建議做法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>選對桌</td>
+              <td>優先選歐式（只有 0），有法式規則更好；避開有 00 的美式桌</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>決定本金</td>
+              <td>只帶今天輸光也不影響生活的錢，例如 2,000 元</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>固定單注金額</td>
+              <td>單注約本金的 1%–5%，例如本金 2,000 元、每注 100 元</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>設停損與時間上限</td>
+              <td>例如輸掉 1,000 元或玩滿 1 小時就離桌，兩個先到就停</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>記錄每一局</td>
+              <td>記下押什麼、輸贏、餘額，結束後看實際結果和期望值差多少</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>本金、單注和停損的完整設定方法，請看輪盤資金控管；更多實際可以執行的做法，請看能降低損失的輪盤技巧。</p>
+
+      <h2>本文的數字怎麼算</h2>
+      <p>本文的機率、莊家優勢和期望損失都以程式計算：歐式輪盤 37 格、美式 38 格，每注 100 元。</p>
+      <p>「玩 1 小時」試算假設 40 局、每局押紅黑 100 元，用逐局機率分布計算領先、打平與途中輸到 1,000 元的機率。每小時局數取實體桌常見的 30–40 局上限，實際速度依人數和賭場而不同。</p>
+
+      <h2>常見問題</h2>
+
+      <h3>輪盤的 0 算紅色還是黑色？</h3>
+      <p>都不算，0 是綠色。開出 0 時，押紅、黑、單、雙、大、小、打、欄的外圍注全部算輸；只有法式規則會退回平注的一半。</p>
+
+      <h3>輪盤最好押什麼？</h3>
+      <p>在歐式輪盤上，所有注型的莊家優勢都是 2.70%，沒有哪一種長期比較划算。差別只在波動：外圍注常中但贏得少，內圍注難中但一次贏得多。唯一要避開的是美式輪盤的五號注（0、00、1、2、3），莊家優勢 7.89%。</p>
+
+      <h3>輪盤一局大概多久？</h3>
+      <p>實體桌一局大約 1.5–2 分鐘，一小時約 30–40 局。線上電子輪盤快很多，一小時可能超過 100 局，同樣的單注金額，期望損失也會跟著局數倍增。</p>
+
+      <h3>線上輪盤和實體輪盤的規則一樣嗎？</h3>
+      <p>下注方式和賠率基本一樣，莊家優勢也沒有因為上網而消失。差別在結果由亂數程式或直播轉輪產生，你無法查核平台是否公正，而且在台灣有法律風險。完整說明請看線上輪盤是真的嗎。</p>
+
+      <h3>輪盤有最低下注金額嗎？</h3>
+      <p>有，每張桌子都會在桌邊牌子標示最低和最高下注。有些桌子內圍注和外圍注的最低金額分開計算，上桌前先看清楚，再依本金選桌。</p>
+
+      <h2>理性遊戲與法律提醒</h2>
+      <ul>
+        <li>輪盤每一局都是獨立事件，任何下注方式都無法改變莊家優勢；長期下注的期望值是負的。</li>
+        <li>只用輸得起的閒錢娛樂，事先設定停損並嚴格執行；輸錢時不要加碼追回。</li>
+        <li>依中華民國刑法第 266 條，在公共場所、公眾得出入場所，或透過網際網路、電子通訊等方式賭博財物，可處新臺幣 5 萬元以下罰金。本站內容僅供規則與機率教育，不鼓勵、也不推薦任何博弈平台。</li>
+        <li>如果賭博已影響你的生活、工作或家庭，可撥打衛福部 24 小時安心專線 1925，或向各縣市心理衛生中心求助。</li>
+      </ul>
+    </article>
+  </main>
+</body>
+</html>
