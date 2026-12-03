@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>輪盤必勝法存在嗎？用數學檢驗 5 種常見打法｜playlogtw-玩局誌</title>
+  <meta name="description" content="輪盤必勝法不存在：歐式輪盤每押 100 元長期平均輸 2.70 元，任何下注順序都改變不了。用 20 萬場模擬檢驗馬丁格爾、帕羅利、達朗貝爾、費波納契與追冷熱號，看實際會發生什麼。" />
+  <link rel="canonical" href="https://playlogtw.com/game/roulette/winning-system-myth" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="輪盤必勝法存在嗎？用數學檢驗 5 種常見打法｜playlogtw-玩局誌" />
+  <meta property="og:description" content="輪盤必勝法不存在：歐式輪盤每押 100 元長期平均輸 2.70 元，任何下注順序都改變不了。用 20 萬場模擬檢驗馬丁格爾、帕羅利、達朗貝爾、費波納契與追冷熱號，看實際會發生什麼。" />
+  <meta property="og:url" content="https://playlogtw.com/game/roulette/winning-system-myth" />
+  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "輪盤必勝法存在嗎？用數學檢驗 5 種常見打法",
+        "description": "輪盤必勝法不存在：歐式輪盤每押 100 元長期平均輸 2.70 元，任何下注順序都改變不了。用 20 萬場模擬檢驗馬丁格爾、帕羅利、達朗貝爾、費波納契與追冷熱號，看實際會發生什麼。",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://playlogtw.com/game/roulette/winning-system-myth"
+        },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "有沒有人靠輪盤長期賺錢？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "靠下注系統長期賺錢的人，在數學上不可能存在。歷史上少數長期贏錢的案例，靠的是有物理缺陷、某些號碼特別容易開出的偏差輪盤，或用儀器預測球的落點，都不是下注順序。現代賭場會定期檢查與更換輪盤，多數地方也禁止在桌邊使用預測裝置。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "輪盤預測軟體可以用嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不能。宣稱能從過去開獎預測下一局的軟體，在公正的輪盤上沒有作用，因為每一局每個號碼的機率都是 1/37，和過去的結果無關。我們模擬約 200 萬局，依「最冷號」或「最熱號」下注，命中率都約 2.7%，和隨便押一樣。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "荷官有辦法控制落點嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "目前沒有可靠證據顯示荷官能穩定把球打進指定區域。球在落格前會撞擊輪盤上的擋片、隨機彈跳。就算真的存在微小偏差，玩家也無法確認或利用它。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "覆蓋大部分號碼是不是比較穩？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "比較常中，但長期一樣輸。例如每局在兩個「打」各押 100 元（覆蓋 24 個號碼），中獎率 64.86%，中了淨贏 100 元、沒中輸 200 元；平均每局輸 5.41 元，正好是總下注 200 元的 2.70%。而且連玩 10 局至少輸一次的機率是 98.68%。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "把幾種打法混著用，或自己調整參數，會不會有用？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不會。不管怎麼組合，每一注的期望值都是押注金額的 -2.70%，加總起來還是負的。調整參數只會改變輸贏的分布形狀，例如常小贏偶爾大輸，或常小輸偶爾大贏，改變不了平均值。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      line-height: 1.28;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+      line-height: 1.35;
+      margin: 42px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin: 26px 0 10px;
+      color: var(--gold);
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    ul, ol {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    blockquote {
+      margin: 22px 0 28px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+    }
+    blockquote p:first-child {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    blockquote ul {
+      margin-bottom: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲總覽</a> / <a href="/game/roulette/">輪盤專區</a> / 輪盤必勝法存在嗎
+    </div>
+
+    <article>
+      <span class="tag">輪盤 · 策略與風控</span>
+      <h1>輪盤必勝法存在嗎？用數學檢驗 5 種常見打法</h1>
+
+      <p>輪盤必勝法不存在。歐式輪盤每一注的莊家優勢都是 2.70%，也就是每押 100 元長期平均輸 2.70 元，不管你怎麼加碼、減碼或挑號碼，這個數字都不會變。</p>
+      <p>我們用程式把 5 種最常見的打法各跑了 20 萬場、每場 200 局，結果每一種的長期損失率都落在 2.70%；差別只在「怎麼輸」：有的常贏小錢、偶爾一次輸光，有的慢慢輸。</p>
+
+      <blockquote>
+        <p>重點整理</p>
+        <ul>
+          <li>每一注的期望值都是負的，負數加總起來還是負數；下注順序改變不了這件事。</li>
+          <li>加碼型打法（馬丁格爾、達朗貝爾、費波納契）會讓你押更多錢，總下注越多，期望損失越大。</li>
+          <li>本金 1 萬元、底注 100 元玩 200 局：馬丁格爾有 69.06% 的人中途撐不住，費波納契有 57% 的人贏錢，但平均仍輸 1,032 元。</li>
+          <li>追冷號或熱號：模擬約 200 萬局，命中率 2.68%～2.69%，和隨便押的 2.70% 一樣。</li>
+          <li>有人靠必勝法贏錢是真的，但那是短期運氣加上倖存者偏差，不是方法有效。</li>
+        </ul>
+      </blockquote>
+
+      <h2>為什麼下注系統改變不了結果？</h2>
+      <p>因為輪盤每一局都是獨立事件，而每一注的期望值都是負的。</p>
+      <p><strong>期望值</strong>＝如果同樣的下注重複很多次，平均每次會贏或輸多少。歐式輪盤押 100 元紅色：贏的機率 18/37，輸的機率 19/37，平均每次輸 100 × 1/37＝2.70 元。</p>
+      <p>下注系統做的事只有一件：決定「下一注押多少」。但不管押 100 元還是 6,400 元，那一注的期望值都是押注金額的 -2.70%。</p>
+      <p>所以整段遊戲的期望損失＝<strong>總下注金額 × 2.70%</strong>。這個公式對任何打法都成立，系統唯一能改變的是總下注金額，而加碼型系統只會讓它變大。</p>
+      <p>輪盤上多出來的 0 為什麼會讓賭場長期佔優，可以先看<a href="/game/roulette/how-to-play">輪盤規則與莊家優勢</a>。</p>
+
+      <h3>過去的結果不會影響下一局</h3>
+      <p>輪盤沒有記憶。剛連開 5 次紅，下一局開紅的機率仍是 18/37。</p>
+      <p>很多必勝法背後的假設是「輸久了就該贏了」，這就是<strong>賭徒謬誤</strong>。只要這個假設是錯的，建立在它上面的所有加碼規則都不會有效。</p>
+
+      <h2>5 種常見打法對照表</h2>
+      <p>先看結論，下面再逐一檢驗。期望值以歐式輪盤計算。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>打法</th>
+              <th>怎麼押</th>
+              <th>看起來的優點</th>
+              <th>致命缺點</th>
+              <th>期望值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>馬丁格爾</td>
+              <td>輸了加倍，贏了回到底注</td>
+              <td>只要贏一次就回本再賺 1 注</td>
+              <td>連輸幾次就押不起，一次虧掉之前所有獲利</td>
+              <td>總下注 × -2.70%</td>
+            </tr>
+            <tr>
+              <td>帕羅利（反馬丁格爾）</td>
+              <td>贏了加倍，連贏 3 次或輸了就回到底注</td>
+              <td>用贏來的錢加碼，本金損失有限</td>
+              <td>連贏 3 次只有 11.51% 機率，平均每輪仍輸</td>
+              <td>總下注 × -2.70%</td>
+            </tr>
+            <tr>
+              <td>達朗貝爾</td>
+              <td>輸了加 1 注，贏了減 1 注</td>
+              <td>加碼比倍投溫和</td>
+              <td>輸的次數本來就比贏多，注額慢慢墊高</td>
+              <td>總下注 × -2.70%</td>
+            </tr>
+            <tr>
+              <td>費波納契</td>
+              <td>輸了往數列下一格，贏了退兩格</td>
+              <td>一次贏就能抵掉兩次輸</td>
+              <td>數列增長很快，連輸時一樣爆掉</td>
+              <td>總下注 × -2.70%</td>
+            </tr>
+            <tr>
+              <td>追冷熱號</td>
+              <td>押很久沒開或常開的號碼</td>
+              <td>看起來有根據、有紀錄</td>
+              <td>每個號碼每局機率都是 1/37</td>
+              <td>總下注 × -2.70%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>本金 1 萬元實測：5 種打法玩 200 局會怎樣？</h2>
+      <p>這是本文的模擬結果：歐式輪盤、本金 10,000 元、底注 100 元、押紅色（追冷熱號另外計算），每種打法跑 20 萬場，每場最多 200 局。「撐不住」指下一注超過剩下的本金，被迫收手。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>打法</th>
+              <th>200 局後領先</th>
+              <th>中途撐不住</th>
+              <th>平均總下注</th>
+              <th>平均淨輸贏</th>
+              <th>中位數</th>
+              <th>實際損失率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>平注（對照組，每局 100 元）</td>
+              <td>32.45%</td>
+              <td>0%</td>
+              <td>20,000 元</td>
+              <td>-540 元</td>
+              <td>-600 元</td>
+              <td>2.70%</td>
+            </tr>
+            <tr>
+              <td>馬丁格爾</td>
+              <td>30.79%</td>
+              <td>69.06%</td>
+              <td>38,108 元</td>
+              <td>-1,044 元</td>
+              <td>-4,700 元</td>
+              <td>2.74%</td>
+            </tr>
+            <tr>
+              <td>帕羅利</td>
+              <td>35.56%</td>
+              <td>0.03%</td>
+              <td>33,814 元</td>
+              <td>-913 元</td>
+              <td>-1,000 元</td>
+              <td>2.70%</td>
+            </tr>
+            <tr>
+              <td>達朗貝爾</td>
+              <td>39.16%</td>
+              <td>55.77%</td>
+              <td>87,509 元</td>
+              <td>-2,366 元</td>
+              <td>-8,600 元</td>
+              <td>2.70%</td>
+            </tr>
+            <tr>
+              <td>費波納契</td>
+              <td>56.95%</td>
+              <td>42.25%</td>
+              <td>38,281 元</td>
+              <td>-1,032 元</td>
+              <td>+2,500 元</td>
+              <td>2.70%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>最右欄就是答案：每種打法的損失率都在 2.70% 附近（馬丁格爾的 2.74% 是模擬的隨機誤差）。</p>
+      <p><strong>中位數</strong>＝把所有人的結果排隊，站在正中間那個人的成績。費波納契的中位數是賺 2,500 元，平均卻是輸 1,032 元，代表多數人小賺、少數人大輸，這正是必勝法最容易騙過人的地方。</p>
+
+      <h3>馬丁格爾：常贏小錢，一次輸大錢</h3>
+      <p>馬丁格爾是押紅黑、輸了就加倍：100 → 200 → 400 → 800……只要贏一次，就把之前輸的全部贏回來，再多賺 100 元。</p>
+      <p>問題在於連輸。本金 1 萬元大約只撐得過連輸 6 次（累計已投入 6,300 元，第 7 注要押 6,400 元）。單看一次連輸 6 次的機率只有 1.83%，但玩 200 局至少遇到一次的機率是 84.4%。</p>
+      <p>模擬裡，30.79% 的人玩完 200 局平均贏 9,790 元，但 69.06% 的人中途撐不住，平均輸 5,870 元。就算本金夠多，賭桌也有單注上限，加到某一步就押不上去。</p>
+      <p>完整的連輸機率與所需本金，請看「馬丁格爾倍投法完整試算」。</p>
+
+      <h3>帕羅利（反馬丁格爾）：輸得慢，但一樣在輸</h3>
+      <p>帕羅利反過來，贏了才加倍：100 → 200 → 400，連贏 3 次就收下 700 元回到底注；中間任何一次輸了，也回到底注。</p>
+      <p>它的優點是每一輪最多只輸 100 元，所以幾乎不會一下子輸光（撐不住的機率只有 0.03%）。</p>
+      <p>但連贏 3 次的機率只有 11.51%，其餘 88.49% 的輪次都會輸掉 100 元。算下來每一輪平均輸 7.89 元，剛好是每輪平均下注 291.97 元的 2.70%。</p>
+
+      <h3>達朗貝爾：「輸贏終究會平衡」是錯覺</h3>
+      <p>達朗貝爾每輸一次加 100 元、每贏一次減 100 元（最低回到 100 元），理由是「長期來看輸贏次數會差不多，到時就能賺回來」。</p>
+      <p>但押紅色的勝率是 48.65%，不是 50%，輸的次數本來就會比贏的多。注額因此被慢慢墊高，模擬中平均總下注高達 87,509 元，是平注的 4.4 倍。</p>
+      <p>總下注越大，期望損失就越大：平均輸 2,366 元，是 5 種打法裡最多的，而且 55.77% 的人中途撐不住。</p>
+
+      <h3>費波納契數列：多數人贏，平均還是輸</h3>
+      <p>費波納契照數列下注：100、100、200、300、500、800、1,300、2,100、3,400……輸了往下一格，贏了退兩格。</p>
+      <p>因為贏一次能抵兩次輸，200 局後有 56.95% 的人是贏錢的，看起來非常有效。</p>
+      <p>但另外 42.25% 的人在連輸時撐不住，平均輸 7,230 元。把所有人加起來，平均仍是輸 1,032 元，損失率 2.70%。它只是把「常常小贏、偶爾大輸」的分布調得更好看。</p>
+
+      <h3>看路追冷熱號：輪盤沒有記憶</h3>
+      <p>追冷號的人押很久沒開的號碼，認為「該輪到它了」；追熱號的人押最近常開的號碼，認為「它正旺」。兩種想法剛好相反，但都不成立。</p>
+      <p>我們模擬約 200 萬局，每局押「最久沒開的號碼」和「開最多次的號碼」，命中率分別是 2.68% 和 2.69%，和隨便押一個號碼的理論值 2.70% 一樣。</p>
+      <p>冷號看起來很冷，其實很正常：37 局裡平均約有 13 個號碼一次都沒出現，某個號碼連續 100 局沒開的機率也有 6.5%。更多冷熱號的數據，請看「冷熱號的機率真相」。</p>
+
+      <h2>那為什麼有人說他靠必勝法贏錢？</h2>
+      <p>因為短期內本來就有很多人會贏，而贏的人比輸的人更愛分享。</p>
+
+      <h3>短期運氣：玩得越少，越容易看起來有效</h3>
+      <p>就算完全不用任何系統、每局押同樣金額的紅黑，結束時領先的機率是：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>局數</th>
+              <th>歐式領先機率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>10 局</td>
+              <td>34.4%</td>
+            </tr>
+            <tr>
+              <td>100 局</td>
+              <td>35.5%</td>
+            </tr>
+            <tr>
+              <td>1,000 局</td>
+              <td>18.8%</td>
+            </tr>
+            <tr>
+              <td>10,000 局</td>
+              <td>0.33%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>玩 100 局，大約每 3 個人就有 1 個贏錢。玩越久，結果越接近期望值，贏錢的人越來越少。</p>
+
+      <h3>倖存者偏差：你只聽得到贏家的故事</h3>
+      <p>假設 1,000 個人用費波納契玩 200 局：約 570 人贏錢，平均贏 3,585 元；約 420 人中途撐不住，平均輸 7,230 元。</p>
+      <p>贏錢的 570 人會說「這方法真的有用」，輸掉的 420 人多半不會出來講。你在網路上看到的，就只剩下贏的那一半。</p>
+
+      <h2>真正有用的是什麼？</h2>
+      <p>能做的不是贏，而是少輸、輸得慢、輸得有上限。</p>
+      <ul>
+        <li><strong>選對桌</strong>：歐式（2.70%）比美式（5.26%）少輸將近一半；有法式規則時押紅黑、單雙、大小，莊家優勢降到 1.35%。</li>
+        <li><strong>固定單注、不加碼</strong>：從上面的模擬可以看到，平注的總下注最少，期望損失也最少。</li>
+        <li><strong>事先設停損與時間上限</strong>：期望損失跟總下注成正比，少玩幾局就少輸一點。</li>
+      </ul>
+      <p>這些做法的完整清單，請看「真正能降低損失的輪盤技巧」；本金、單注金額和停損比例怎麼設，請看「輪盤資金控管」。</p>
+
+      <h2>本文的數字怎麼算</h2>
+      <p>所有數字都用程式計算。期望值以歐式輪盤 37 格計算：押紅色贏的機率 18/37、輸的機率 19/37。</p>
+      <p>5 種打法的對照數據為蒙地卡羅模擬：每種打法 20 萬場、每場最多 200 局，本金 10,000 元、底注 100 元，所有打法使用同一組隨機開獎結果；下一注超過剩餘本金即停止。帕羅利設定為連贏 3 次後回到底注；費波納契為輸了前進一格、贏了退兩格。</p>
+      <p>冷熱號模擬約 200 萬局，前 370 局只累積紀錄不下注。連輸機率與領先機率表取自本站輪盤集群共用數據（同樣以程式計算）。模擬結果會有小幅隨機誤差。</p>
+
+      <h2>常見問題</h2>
+
+      <h3>有沒有人靠輪盤長期賺錢？</h3>
+      <p>靠下注系統長期賺錢的人，在數學上不可能存在。歷史上少數長期贏錢的案例，靠的是有物理缺陷、某些號碼特別容易開出的偏差輪盤，或用儀器預測球的落點，都不是下注順序。現代賭場會定期檢查與更換輪盤，多數地方也禁止在桌邊使用預測裝置。</p>
+
+      <h3>輪盤預測軟體可以用嗎？</h3>
+      <p>不能。宣稱能從過去開獎預測下一局的軟體，在公正的輪盤上沒有作用，因為每一局每個號碼的機率都是 1/37，和過去的結果無關。我們模擬約 200 萬局，依「最冷號」或「最熱號」下注，命中率都約 2.7%，和隨便押一樣。</p>
+
+      <h3>荷官有辦法控制落點嗎？</h3>
+      <p>目前沒有可靠證據顯示荷官能穩定把球打進指定區域。球在落格前會撞擊輪盤上的擋片、隨機彈跳。就算真的存在微小偏差，玩家也無法確認或利用它。</p>
+
+      <h3>覆蓋大部分號碼是不是比較穩？</h3>
+      <p>比較常中，但長期一樣輸。例如每局在兩個「打」各押 100 元（覆蓋 24 個號碼），中獎率 64.86%，中了淨贏 100 元、沒中輸 200 元；平均每局輸 5.41 元，正好是總下注 200 元的 2.70%。而且連玩 10 局至少輸一次的機率是 98.68%。</p>
+
+      <h3>把幾種打法混著用，或自己調整參數，會不會有用？</h3>
+      <p>不會。不管怎麼組合，每一注的期望值都是押注金額的 -2.70%，加總起來還是負的。調整參數只會改變輸贏的分布形狀，例如常小贏偶爾大輸，或常小輸偶爾大贏，改變不了平均值。</p>
+
+      <h2>延伸閱讀</h2>
+      <ul>
+        <li>押紅黑的真實勝率：紅黑不是 50%，玩 10、100、1,000 局會發生什麼。</li>
+        <li><a href="/game/roulette/payouts">完整輪盤賠率表</a>：每種下注的賠率、真實中獎機率與莊家優勢對照。</li>
+      </ul>
+
+      <h2>理性遊戲與法律提醒</h2>
+      <ul>
+        <li>輪盤每一局都是獨立事件，任何下注方式都無法改變莊家優勢；長期下注的期望值是負的。</li>
+        <li>只用輸得起的閒錢娛樂，事先設定停損並嚴格執行；輸錢時不要加碼追回。</li>
+        <li>依中華民國刑法第 266 條，在公共場所、公眾得出入場所，或透過網際網路、電子通訊等方式賭博財物，可處新臺幣 5 萬元以下罰金。本站內容僅供規則與機率教育，不鼓勵、也不推薦任何博弈平台。</li>
+        <li>如果賭博已影響你的生活、工作或家庭，可撥打衛福部 24 小時安心專線 1925，或向各縣市心理衛生中心求助。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
