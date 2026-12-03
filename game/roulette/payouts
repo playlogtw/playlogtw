@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照｜playlogtw-玩局誌</title>
+  <meta name="description" content="輪盤單號 35 賠 1、紅黑 1 賠 1，但歐式輪盤每種下注的莊家優勢都是 2.70%，美式是 5.26%。一張表對照所有注型的賠率、真實中獎機率與莊家優勢，附派彩實例與波動比較。" />
+  <link rel="canonical" href="https://playlogtw.com/game/roulette/payouts" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照｜playlogtw-玩局誌" />
+  <meta property="og:description" content="輪盤單號 35 賠 1、紅黑 1 賠 1，但歐式輪盤每種下注的莊家優勢都是 2.70%，美式是 5.26%。一張表對照所有注型的賠率、真實中獎機率與莊家優勢，附派彩實例與波動比較。" />
+  <meta property="og:url" content="https://playlogtw.com/game/roulette/payouts" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照",
+        "description": "輪盤單號 35 賠 1、紅黑 1 賠 1，但歐式輪盤每種下注的莊家優勢都是 2.70%，美式是 5.26%。一張表對照所有注型的賠率、真實中獎機率與莊家優勢，附派彩實例與波動比較。",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://playlogtw.com/game/roulette/payouts"
+        },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "輪盤賠率 35 倍，押 100 元是拿回 3,500 還是 3,600？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "拿回 3,600 元。「35 賠 1」指的是淨贏 3,500 元，原本押的 100 元會一起退回。有些地方說「賠 36 倍」，是把本金算進去的說法，結果相同。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "輪盤押 0 賠多少？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "押 0 單號一樣是 35 賠 1，押 100 元中了拿回 3,600 元。歐式桌也可以押前四注（0-1-2-3）賠 8 賠 1；美式桌的五號注（0-00-1-2-3）賠 6 賠 1，莊家優勢 7.89%，不建議押。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "輪盤哪種下注中獎率最高？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "紅黑、單雙、大小中獎率最高，歐式 48.65%、美式 47.37%。不過中獎率高不代表比較划算，它們的莊家優勢和其他注型一樣，只是起伏比較小。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "賠率高的注型比較好嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不會比較好，也不會比較差。在歐式輪盤上，所有注型的長期損失都是每 100 元 2.70 元；賠率高只代表很少中、一中贏很多，短期起伏更大。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "同時押很多號碼，會比較容易贏嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "會比較常中，但不會比較容易長期贏。每一注各自都有 2.70% 的莊家優勢，押越多注，總下注越大，期望損失也跟著變大。覆蓋 36 個號碼也一樣，開出 0 時全部輸掉。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      line-height: 1.28;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+      line-height: 1.35;
+      margin: 42px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin: 26px 0 10px;
+      color: var(--gold);
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    ul, ol {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    blockquote {
+      margin: 22px 0 28px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+    }
+    blockquote p:first-child {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    blockquote ul {
+      margin-bottom: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲總覽</a> / <a href="/game/roulette/">輪盤專區</a> / 輪盤賠率表
+    </div>
+
+    <article>
+      <span class="tag">輪盤 · 賠率與機率</span>
+      <h1>輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照</h1>
+
+      <p>輪盤押單號賠 35 賠 1，押紅黑、單雙、大小賠 1 賠 1，中間還有 17、11、8、5、2 賠 1 五種。賠率看起來差很多，但在歐式輪盤上，每一種下注的莊家優勢都是 2.70%，美式都是 5.26%（五號注例外，是 7.89%）。</p>
+
+      <blockquote>
+        <p>重點整理</p>
+        <ul>
+          <li>「35 賠 1」是押 1 元中了贏 35 元、本金另外退回：押 100 元單號中獎，拿回 3,600 元。</li>
+          <li>賠率都比「公平賠率」少一點，例如單號公平應該賠 36，實際只賠 35，差的就是莊家優勢。</li>
+          <li>歐式輪盤所有注型的長期損失一樣，每押 100 元平均輸 2.70 元；差別只在輸贏起伏大小。</li>
+          <li>美式輪盤每押 100 元平均輸 5.26 元，五號注（0-00-1-2-3）更是 7.89 元，是全桌最差的下注。</li>
+        </ul>
+      </blockquote>
+
+      <h2>輪盤賠率總表：賠率、中獎機率與莊家優勢</h2>
+      <p>下面這張表就是全部答案：左邊看賠率，右邊看真實中獎機率和莊家優勢。</p>
+      <p><strong>莊家優勢</strong>＝每下注 100 元，長期平均被賭場拿走的金額。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>下注方式</th>
+              <th>涵蓋號碼</th>
+              <th>賠率</th>
+              <th>歐式中獎機率</th>
+              <th>美式中獎機率</th>
+              <th>歐式莊家優勢</th>
+              <th>美式莊家優勢</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>單號（直注）</td>
+              <td>1</td>
+              <td>35 賠 1</td>
+              <td>2.70%</td>
+              <td>2.63%</td>
+              <td>2.70%</td>
+              <td>5.26%</td>
+            </tr>
+            <tr>
+              <td>分注</td>
+              <td>2</td>
+              <td>17 賠 1</td>
+              <td>5.41%</td>
+              <td>5.26%</td>
+              <td>2.70%</td>
+              <td>5.26%</td>
+            </tr>
+            <tr>
+              <td>街注</td>
+              <td>3</td>
+              <td>11 賠 1</td>
+              <td>8.11%</td>
+              <td>7.89%</td>
+              <td>2.70%</td>
+              <td>5.26%</td>
+            </tr>
+            <tr>
+              <td>角注</td>
+              <td>4</td>
+              <td>8 賠 1</td>
+              <td>10.81%</td>
+              <td>10.53%</td>
+              <td>2.70%</td>
+              <td>5.26%</td>
+            </tr>
+            <tr>
+              <td>線注</td>
+              <td>6</td>
+              <td>5 賠 1</td>
+              <td>16.22%</td>
+              <td>15.79%</td>
+              <td>2.70%</td>
+              <td>5.26%</td>
+            </tr>
+            <tr>
+              <td>打、欄</td>
+              <td>12</td>
+              <td>2 賠 1</td>
+              <td>32.43%</td>
+              <td>31.58%</td>
+              <td>2.70%</td>
+              <td>5.26%</td>
+            </tr>
+            <tr>
+              <td>紅黑、單雙、大小</td>
+              <td>18</td>
+              <td>1 賠 1</td>
+              <td>48.65%</td>
+              <td>47.37%</td>
+              <td>2.70%</td>
+              <td>5.26%</td>
+            </tr>
+            <tr>
+              <td>前四注（0-1-2-3，歐式）</td>
+              <td>4</td>
+              <td>8 賠 1</td>
+              <td>10.81%</td>
+              <td>—</td>
+              <td>2.70%</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>五號注（0-00-1-2-3，美式）</td>
+              <td>5</td>
+              <td>6 賠 1</td>
+              <td>—</td>
+              <td>13.16%</td>
+              <td>—</td>
+              <td><strong>7.89%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>如果你玩的是法式規則（La Partage／En Prison），開出 0 時紅黑、單雙、大小會退回一半或保留，這三種平注的莊家優勢降到 1.35%，其他注型仍是 2.70%。</p>
+      <p>剛接觸輪盤、還不清楚各注型籌碼放哪裡，可以先看<a href="/game/roulette/how-to-play">輪盤新手規則</a>。</p>
+
+      <h2>賠率 vs 真實機率：差距就是莊家優勢</h2>
+      <p>輪盤的賠率是照「沒有 0」的情況設計，但輪盤上多了 0（美式還有 00），這一點差距就是賭場的利潤來源。</p>
+      <p>以單號為例：歐式有 37 格，要做到公平，押中應該賠 36 賠 1。實際只賠 35 賠 1，每 37 局少賠你 1 個單位，1 ÷ 37＝2.70%。</p>
+      <p>換成金額更好懂：每押 100 元單號，中獎機率 1/37，中了拿回 3,600 元。平均每局拿回 3,600 ÷ 37＝97.30 元，等於每局被拿走 2.70 元。</p>
+
+      <h3>每種下注的實際賠率 vs 公平賠率</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>下注方式</th>
+              <th>實際賠率</th>
+              <th>歐式公平賠率</th>
+              <th>美式公平賠率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>單號</td>
+              <td>35 賠 1</td>
+              <td>36 賠 1</td>
+              <td>37 賠 1</td>
+            </tr>
+            <tr>
+              <td>分注</td>
+              <td>17 賠 1</td>
+              <td>17.5 賠 1</td>
+              <td>18 賠 1</td>
+            </tr>
+            <tr>
+              <td>街注</td>
+              <td>11 賠 1</td>
+              <td>11.33 賠 1</td>
+              <td>11.67 賠 1</td>
+            </tr>
+            <tr>
+              <td>角注</td>
+              <td>8 賠 1</td>
+              <td>8.25 賠 1</td>
+              <td>8.5 賠 1</td>
+            </tr>
+            <tr>
+              <td>線注</td>
+              <td>5 賠 1</td>
+              <td>5.17 賠 1</td>
+              <td>5.33 賠 1</td>
+            </tr>
+            <tr>
+              <td>打、欄</td>
+              <td>2 賠 1</td>
+              <td>2.08 賠 1</td>
+              <td>2.17 賠 1</td>
+            </tr>
+            <tr>
+              <td>紅黑、單雙、大小</td>
+              <td>1 賠 1</td>
+              <td>1.06 賠 1</td>
+              <td>1.11 賠 1</td>
+            </tr>
+            <tr>
+              <td>五號注（美式）</td>
+              <td>6 賠 1</td>
+              <td>—</td>
+              <td>6.6 賠 1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>公平賠率＝（總格數－涵蓋號碼數）÷ 涵蓋號碼數。每一種注型都被「少賠一點」，而且少賠的比例剛好一樣，所以莊家優勢全部相同。</p>
+      <p>想用這個方法自己算任何下注，請看「自己算任何下注的機率與期望值」。</p>
+
+      <h2>內圍注賠率詳解</h2>
+      <p>內圍注押的是特定號碼，涵蓋 1–6 個號碼，賠率從 35 賠 1 到 5 賠 1。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>注型</th>
+              <th>籌碼放哪裡</th>
+              <th>例子</th>
+              <th>賠率</th>
+              <th>歐式中獎機率</th>
+              <th>平均幾局中一次</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>單號</td>
+              <td>單一號碼正中間（含 0）</td>
+              <td>17</td>
+              <td>35 賠 1</td>
+              <td>2.70%</td>
+              <td>37 局</td>
+            </tr>
+            <tr>
+              <td>分注</td>
+              <td>兩個相鄰號碼的交界線</td>
+              <td>17、18</td>
+              <td>17 賠 1</td>
+              <td>5.41%</td>
+              <td>18.5 局</td>
+            </tr>
+            <tr>
+              <td>街注</td>
+              <td>一橫排外側邊線</td>
+              <td>16、17、18</td>
+              <td>11 賠 1</td>
+              <td>8.11%</td>
+              <td>12.3 局</td>
+            </tr>
+            <tr>
+              <td>角注</td>
+              <td>四個號碼交會的十字點</td>
+              <td>17、18、20、21</td>
+              <td>8 賠 1</td>
+              <td>10.81%</td>
+              <td>9.2 局</td>
+            </tr>
+            <tr>
+              <td>線注</td>
+              <td>兩橫排交界的外側邊線</td>
+              <td>16–21</td>
+              <td>5 賠 1</td>
+              <td>16.22%</td>
+              <td>6.2 局</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>押 0 也算單號</h3>
+      <p>0 可以單獨押，賠率和其他號碼一樣是 35 賠 1，莊家優勢也一樣。歐式桌另有「前四注」（0-1-2-3），賠 8 賠 1，和角注相同。</p>
+
+      <h3>美式輪盤的五號注要避開</h3>
+      <p>美式桌可以押 0、00、1、2、3 五個號碼，賠 6 賠 1。公平賠率應該是 6.6 賠 1，莊家優勢因此高達 7.89%，比美式其他注型的 5.26% 還差。</p>
+
+      <h2>外圍注賠率詳解</h2>
+      <p>外圍注押的是一個範圍，涵蓋 12 或 18 個號碼，賠率只有 2 賠 1 或 1 賠 1，但中獎率高很多。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>注型</th>
+              <th>涵蓋範圍</th>
+              <th>賠率</th>
+              <th>歐式中獎機率</th>
+              <th>美式中獎機率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>紅／黑</td>
+              <td>18 個紅色或黑色號碼</td>
+              <td>1 賠 1</td>
+              <td>48.65%</td>
+              <td>47.37%</td>
+            </tr>
+            <tr>
+              <td>單／雙</td>
+              <td>18 個單數或雙數</td>
+              <td>1 賠 1</td>
+              <td>48.65%</td>
+              <td>47.37%</td>
+            </tr>
+            <tr>
+              <td>小／大</td>
+              <td>1–18 或 19–36</td>
+              <td>1 賠 1</td>
+              <td>48.65%</td>
+              <td>47.37%</td>
+            </tr>
+            <tr>
+              <td>打</td>
+              <td>1–12、13–24、25–36</td>
+              <td>2 賠 1</td>
+              <td>32.43%</td>
+              <td>31.58%</td>
+            </tr>
+            <tr>
+              <td>欄</td>
+              <td>桌面三條直欄其中一欄</td>
+              <td>2 賠 1</td>
+              <td>32.43%</td>
+              <td>31.58%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>開出 0（或 00）時，所有外圍注都算輸，這就是紅黑不到 50% 的原因。紅黑在 10 局、100 局後實際會發生什麼，可以看「押紅黑的真實勝率」。</p>
+
+      <h2>哪種下注最划算？</h2>
+      <p>在歐式輪盤上，沒有哪一種下注比較划算，所有注型每押 100 元長期都平均輸 2.70 元。</p>
+      <p>真正會影響你輸多少的，是下面三件事：</p>
+      <ol>
+        <li><strong>選對輪盤</strong>：同樣押紅黑，美式每 100 元平均輸 5.26 元，將近歐式的 2 倍。實際差多少錢，請看「歐式比美式少輸多少」。</li>
+        <li><strong>有法式規則就押平注</strong>：紅黑、單雙、大小的莊家優勢降到 1.35%，是輪盤上最低的。</li>
+        <li><strong>避開五號注</strong>：7.89% 是全桌最差，美式桌上唯一明顯比較吃虧的下注。</li>
+      </ol>
+      <p>除此之外，選注型其實是在選「波動」：你想要常常小贏小輸，還是很少中但一中就贏很多。</p>
+
+      <h2>同樣押 100 元，不同注型的輸贏起伏差多少？</h2>
+      <p>賠率高的注型不是比較划算，只是起伏比較大。下表是歐式輪盤、每局押 100 元的對照：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>注型</th>
+              <th>中獎機率</th>
+              <th>中獎時淨贏</th>
+              <th>平均幾局中一次</th>
+              <th>連續 20 局都沒中</th>
+              <th>玩 100 局後領先的機率</th>
+              <th>100 局輸贏的典型起伏</th>
+              <th>100 局期望損失</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>單號</td>
+              <td>2.70%</td>
+              <td>3,500 元</td>
+              <td>37 局</td>
+              <td>57.81%</td>
+              <td>50.94%</td>
+              <td>±5,838 元</td>
+              <td>270 元</td>
+            </tr>
+            <tr>
+              <td>分注</td>
+              <td>5.41%</td>
+              <td>1,700 元</td>
+              <td>18.5 局</td>
+              <td>32.91%</td>
+              <td>45.67%</td>
+              <td>±4,070 元</td>
+              <td>270 元</td>
+            </tr>
+            <tr>
+              <td>街注</td>
+              <td>8.11%</td>
+              <td>1,100 元</td>
+              <td>12.3 局</td>
+              <td>18.43%</td>
+              <td>42.31%</td>
+              <td>±3,276 元</td>
+              <td>270 元</td>
+            </tr>
+            <tr>
+              <td>角注</td>
+              <td>10.81%</td>
+              <td>800 元</td>
+              <td>9.2 局</td>
+              <td>10.14%</td>
+              <td>39.67%</td>
+              <td>±2,795 元</td>
+              <td>270 元</td>
+            </tr>
+            <tr>
+              <td>線注</td>
+              <td>16.22%</td>
+              <td>500 元</td>
+              <td>6.2 局</td>
+              <td>2.91%</td>
+              <td>45.72%</td>
+              <td>±2,212 元</td>
+              <td>270 元</td>
+            </tr>
+            <tr>
+              <td>打、欄</td>
+              <td>32.43%</td>
+              <td>200 元</td>
+              <td>3.1 局</td>
+              <td>0.04%</td>
+              <td>40.53%</td>
+              <td>±1,404 元</td>
+              <td>270 元</td>
+            </tr>
+            <tr>
+              <td>紅黑等平注</td>
+              <td>48.65%</td>
+              <td>100 元</td>
+              <td>2.1 局</td>
+              <td>幾乎 0</td>
+              <td>35.53%（另 7.67% 打平）</td>
+              <td>±1,000 元</td>
+              <td>270 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>「典型起伏」是 100 局結束時輸贏的標準差，可以理解成：多數人的結果會落在「平均輸 270 元」上下這個範圍內。</p>
+      <p>從表裡可以看出三件事：</p>
+      <ul>
+        <li><strong>最右欄全部一樣</strong>：不管押哪裡，玩 100 局平均都輸 270 元。</li>
+        <li><strong>單號領先機率最高，但也最容易一路空手</strong>：100 局後有 50.94% 機率領先（只要中 3 次以上），但有 57.81% 的機率連續 20 局都沒中。</li>
+        <li><strong>平注最平穩</strong>：起伏只有單號的約 1/6，比較不會一下子輸光，但要靠它大贏也很難。</li>
+      </ul>
+      <p>所以選注型的依據應該是你的本金和能承受的起伏，而不是賠率高低。本金少的人押單號，很可能還沒等到中獎就先輸完。</p>
+
+      <h2>派彩怎麼算？3 個實例</h2>
+      <p>派彩公式：<strong>中獎時拿回＝下注金額 ×（賠率＋1）</strong>，其中「＋1」是退回的本金。</p>
+
+      <h3>實例 1：押 100 元單號 17，開出 17</h3>
+      <p>彩金 100 × 35＝3,500 元，加上本金 100 元，拿回 3,600 元，淨贏 3,500 元。</p>
+
+      <h3>實例 2：押 100 元角注（17、18、20、21），開出 20</h3>
+      <p>彩金 100 × 8＝800 元，加上本金，拿回 900 元，淨贏 800 元。</p>
+
+      <h3>實例 3：同時押 100 元紅色＋100 元第 2 打（13–24）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>開出號碼</th>
+              <th>紅色（1 賠 1）</th>
+              <th>第 2 打（2 賠 1）</th>
+              <th>拿回合計</th>
+              <th>淨輸贏</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>19（紅、第 2 打）</td>
+              <td>200 元</td>
+              <td>300 元</td>
+              <td>500 元</td>
+              <td>＋300 元</td>
+            </tr>
+            <tr>
+              <td>3（紅、第 1 打）</td>
+              <td>200 元</td>
+              <td>0 元</td>
+              <td>200 元</td>
+              <td>0 元</td>
+            </tr>
+            <tr>
+              <td>20（黑、第 2 打）</td>
+              <td>0 元</td>
+              <td>300 元</td>
+              <td>300 元</td>
+              <td>＋100 元</td>
+            </tr>
+            <tr>
+              <td>0</td>
+              <td>0 元</td>
+              <td>0 元</td>
+              <td>0 元</td>
+              <td>－200 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>同時押很多注，只是把幾個 2.70% 加在一起。總下注 200 元，長期平均一樣輸 5.40 元（200 × 2.70%）。</p>
+
+      <h2>本文的數字怎麼算</h2>
+      <p>本文的中獎機率、公平賠率、莊家優勢、期望損失都以程式計算：歐式輪盤 37 格、美式 38 格，每注 100 元。</p>
+      <p>「輸贏起伏」對照表以二項分布逐一計算 100 局內各種中獎次數的機率，得出領先、打平的機率；「典型起伏」為 100 局淨輸贏的標準差。法式規則 1.35% 為歐式 2.70% 的一半（開 0 時平注退回一半）。</p>
+
+      <h2>常見問題</h2>
+
+      <h3>輪盤賠率 35 倍，押 100 元是拿回 3,500 還是 3,600？</h3>
+      <p>拿回 3,600 元。「35 賠 1」指的是淨贏 3,500 元，原本押的 100 元會一起退回。有些地方說「賠 36 倍」，是把本金算進去的說法，結果相同。</p>
+
+      <h3>輪盤押 0 賠多少？</h3>
+      <p>押 0 單號一樣是 35 賠 1，押 100 元中了拿回 3,600 元。歐式桌也可以押前四注（0-1-2-3）賠 8 賠 1；美式桌的五號注（0-00-1-2-3）賠 6 賠 1，莊家優勢 7.89%，不建議押。</p>
+
+      <h3>輪盤哪種下注中獎率最高？</h3>
+      <p>紅黑、單雙、大小中獎率最高，歐式 48.65%、美式 47.37%。不過中獎率高不代表比較划算，它們的莊家優勢和其他注型一樣，只是起伏比較小。</p>
+
+      <h3>賠率高的注型比較好嗎？</h3>
+      <p>不會比較好，也不會比較差。在歐式輪盤上，所有注型的長期損失都是每 100 元 2.70 元；賠率高只代表很少中、一中贏很多，短期起伏更大。</p>
+
+      <h3>同時押很多號碼，會比較容易贏嗎？</h3>
+      <p>會比較常中，但不會比較容易長期贏。每一注各自都有 2.70% 的莊家優勢，押越多注，總下注越大，期望損失也跟著變大。覆蓋 36 個號碼也一樣，開出 0 時全部輸掉。</p>
+
+      <h2>延伸閱讀</h2>
+      <ul>
+        <li>輪盤必勝法存在嗎：用數學檢驗 5 種常見打法，為什麼都改變不了莊家優勢。</li>
+        <li>能降低損失的輪盤技巧：依本金選注型、固定單注金額等實際可執行的做法。</li>
+      </ul>
+
+      <h2>理性遊戲與法律提醒</h2>
+      <ul>
+        <li>輪盤每一局都是獨立事件，任何下注方式都無法改變莊家優勢；長期下注的期望值是負的。</li>
+        <li>只用輸得起的閒錢娛樂，事先設定停損並嚴格執行；輸錢時不要加碼追回。</li>
+        <li>依中華民國刑法第 266 條，在公共場所、公眾得出入場所，或透過網際網路、電子通訊等方式賭博財物，可處新臺幣 5 萬元以下罰金。本站內容僅供規則與機率教育，不鼓勵、也不推薦任何博弈平台。</li>
+        <li>如果賭博已影響你的生活、工作或家庭，可撥打衛福部 24 小時安心專線 1925，或向各縣市心理衛生中心求助。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
