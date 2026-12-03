@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>歐式輪盤和美式輪盤差別：莊家優勢 2.70% vs 5.26%｜playlogtw-玩局誌</title>
+  <meta name="description" content="歐式輪盤只有 1 個 0，美式多了 00，莊家優勢從 2.70% 變成 5.26%，將近 2 倍。每注 100 元玩 1,000 局，美式平均多輸 2,560 元。附法式規則 1.35% 與 1 萬元本金三種輪盤實算。" />
+  <link rel="canonical" href="https://playlogtw.com/game/roulette/european-vs-american" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="歐式輪盤和美式輪盤差別：莊家優勢 2.70% vs 5.26%｜playlogtw-玩局誌" />
+  <meta property="og:description" content="歐式輪盤只有 1 個 0，美式多了 00，莊家優勢從 2.70% 變成 5.26%，將近 2 倍。每注 100 元玩 1,000 局，美式平均多輸 2,560 元。附法式規則 1.35% 與 1 萬元本金三種輪盤實算。" />
+  <meta property="og:url" content="https://playlogtw.com/game/roulette/european-vs-american" />
+  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "歐式輪盤和美式輪盤差別：莊家優勢 2.70% vs 5.26%",
+        "description": "歐式輪盤只有 1 個 0，美式多了 00，莊家優勢從 2.70% 變成 5.26%，將近 2 倍。每注 100 元玩 1,000 局，美式平均多輸 2,560 元。附法式規則 1.35% 與 1 萬元本金三種輪盤實算。",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://playlogtw.com/game/roulette/european-vs-american"
+        },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "法式輪盤和歐式輪盤一樣嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "輪盤一樣，規則不完全一樣。兩者都是 37 格、只有 1 個 0，號碼排列也相同；差別在法式通常有 La Partage 或 En Prison，讓紅黑、單雙、大小的莊家優勢從 2.70% 降到約 1.35%，桌面也改用法文標示。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "美式輪盤賠率比較高嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不會，賠率和歐式完全一樣。單號一樣是 35 賠 1、紅黑一樣是 1 賠 1，但美式多了 00，中獎機率變低，所以莊家優勢從 2.70% 變成 5.26%。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "為什麼還有人玩美式輪盤？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "主要是因為美國的賭場以雙零輪盤為主，很多人沒得選，或根本不知道兩種有差。玩法和賠率看起來完全一樣，差距只有算過才看得出來；有得選時，歐式或法式長期損失都比較少。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "線上輪盤多半是哪一種？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "常見歐式、美式、法式都有，不能只看遊戲名稱，要看輪盤和桌面上有沒有 00。另外，線上輪盤的公正性和台灣的法律風險是另一個問題。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "00 算哪一種顏色？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "00 和 0 一樣是綠色，不算紅也不算黑，也不算單雙或大小。開出 00 時，押紅黑、單雙、大小、打、欄全部算輸，只有押中 00 本身（或包含 00 的分注、五號注）才會贏。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      line-height: 1.28;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+      line-height: 1.35;
+      margin: 42px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin: 26px 0 10px;
+      color: var(--gold);
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    ul, ol {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    blockquote {
+      margin: 22px 0 28px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+    }
+    blockquote p:first-child {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    blockquote ul {
+      margin-bottom: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲總覽</a> / <a href="/game/roulette/">輪盤專區</a> / 歐式輪盤和美式輪盤差別
+    </div>
+
+    <article>
+      <span class="tag">輪盤 · 認識輪盤</span>
+      <h1>歐式輪盤和美式輪盤差別：莊家優勢 2.70% vs 5.26%</h1>
+
+      <p>歐式輪盤只有 1 個 0（共 37 格），美式輪盤多了一個 00（共 38 格），但兩邊的賠率完全一樣。多出來的那一格，讓莊家優勢從 2.70% 變成 5.26%，將近 2 倍：每注 100 元玩 1,000 局，美式平均比歐式多輸 2,560 元。</p>
+
+      <blockquote>
+        <p>重點整理</p>
+        <ul>
+          <li>歐式每押 100 元，長期平均輸 2.70 元；美式平均輸 5.26 元。</li>
+          <li>賠率相同、格子變多，所以美式每一種下注都比較吃虧。</li>
+          <li>法式規則（La Partage／En Prison）把紅黑、單雙、大小的莊家優勢再降到 1.35%，是輪盤上最低的。</li>
+          <li>美式桌的五號注（0-00-1-2-3）莊家優勢 7.89%，是全桌最差的下注。</li>
+          <li>分辨方法很簡單：輪盤和桌面上有沒有 00。</li>
+        </ul>
+      </blockquote>
+
+      <h2>一句話結論：多一個 00，莊家優勢差將近 2 倍</h2>
+      <p>歐式和美式輪盤的玩法、下注方式、賠率都一樣，唯一關鍵差別是美式多了 00。</p>
+      <p><strong>莊家優勢</strong>＝每下注 100 元，長期平均被賭場拿走的金額。它的來源就是 0：輪盤賠率是照 36 個號碼設計的，0 和 00 是「賭場的格子」。</p>
+      <ul>
+        <li>歐式：37 格裡有 1 格是賭場的，1 ÷ 37＝<strong>2.70%</strong></li>
+        <li>美式：38 格裡有 2 格是賭場的，2 ÷ 38＝<strong>5.26%</strong></li>
+      </ul>
+      <p>5.26% ÷ 2.70%＝1.95 倍。同樣的錢、同樣的押法，換到美式桌，長期損失幾乎翻倍。</p>
+      <p>還不熟悉輪盤基本規則的話，可以先看<a href="/game/roulette/how-to-play">輪盤怎麼玩</a>。</p>
+
+      <h2>歐式 vs 美式 vs 法式輪盤比較表</h2>
+      <p>三種輪盤裡，法式和歐式用的是同一種單零輪盤，差別在桌面語言和「開 0 時平注怎麼處理」。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>歐式輪盤</th>
+              <th>美式輪盤</th>
+              <th>法式輪盤</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>總格數</td>
+              <td>37 格</td>
+              <td>38 格</td>
+              <td>37 格</td>
+            </tr>
+            <tr>
+              <td>0 的數量</td>
+              <td>1 個（0）</td>
+              <td>2 個（0、00）</td>
+              <td>1 個（0）</td>
+            </tr>
+            <tr>
+              <td>賠率</td>
+              <td>單號 35 賠 1、紅黑 1 賠 1…</td>
+              <td>和歐式相同</td>
+              <td>和歐式相同</td>
+            </tr>
+            <tr>
+              <td>單號中獎機率</td>
+              <td>2.70%</td>
+              <td>2.63%</td>
+              <td>2.70%</td>
+            </tr>
+            <tr>
+              <td>紅黑中獎機率</td>
+              <td>48.65%</td>
+              <td>47.37%</td>
+              <td>48.65%</td>
+            </tr>
+            <tr>
+              <td>莊家優勢（一般注型）</td>
+              <td>2.70%</td>
+              <td>5.26%</td>
+              <td>2.70%</td>
+            </tr>
+            <tr>
+              <td>莊家優勢（紅黑、單雙、大小）</td>
+              <td>2.70%</td>
+              <td>5.26%</td>
+              <td><strong>1.35%</strong></td>
+            </tr>
+            <tr>
+              <td>特殊下注</td>
+              <td>前四注 0-1-2-3（2.70%）</td>
+              <td>五號注 0-00-1-2-3（<strong>7.89%</strong>）</td>
+              <td>法式區域注（Voisins 等）</td>
+            </tr>
+            <tr>
+              <td>開 0 時的平注</td>
+              <td>全輸</td>
+              <td>全輸（開 00 也全輸）</td>
+              <td>退回一半或保留到下一局</td>
+            </tr>
+            <tr>
+              <td>輪盤號碼排列</td>
+              <td>0 兩側是 32 和 26</td>
+              <td>0 和 00 在輪盤正對面</td>
+              <td>與歐式相同</td>
+            </tr>
+            <tr>
+              <td>桌面標示</td>
+              <td>英文或中文</td>
+              <td>英文，0 上方分成 0、00 兩格</td>
+              <td>法文（Rouge／Noir、Pair／Impair、Manque／Passe）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>號碼排列順序不會影響機率，每一格開出的機會都一樣，只是方便你辨認輪盤種類。</p>
+      <p>想看每一種注型在兩種輪盤上的完整機率，請看<a href="/game/roulette/payouts">各種下注的完整賠率表</a>。</p>
+
+      <h2>多一個 00 會多輸多少？每注 100 元玩 100／1,000 局實算</h2>
+      <p>結論：局數越多，差距越大；每 100 局美式就多輸約 256 元。</p>
+      <p>下表是每局押 100 元（任何注型都一樣，五號注除外）的長期平均損失：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>局數</th>
+              <th>法式平注（1.35%）</th>
+              <th>歐式（2.70%）</th>
+              <th>美式（5.26%）</th>
+              <th>美式比歐式多輸</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 局</td>
+              <td>1.35 元</td>
+              <td>2.70 元</td>
+              <td>5.26 元</td>
+              <td>2.56 元</td>
+            </tr>
+            <tr>
+              <td>100 局</td>
+              <td>135 元</td>
+              <td>270 元</td>
+              <td>526 元</td>
+              <td>256 元</td>
+            </tr>
+            <tr>
+              <td>1,000 局</td>
+              <td>1,351 元</td>
+              <td>2,703 元</td>
+              <td>5,263 元</td>
+              <td>2,560 元</td>
+            </tr>
+            <tr>
+              <td>3,000 局</td>
+              <td>4,054 元</td>
+              <td>8,108 元</td>
+              <td>15,789 元</td>
+              <td>7,681 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>這是「平均」，不代表每個人都剛好輸這麼多。短期有人贏、有人輸得更多，但玩越久，結果越接近這張表。</p>
+
+      <h3>同樣 1 萬元本金，三種輪盤能撐多久？</h3>
+      <p>我們用 1 萬元本金、每局固定押 100 元紅色，一直玩到時間到或輸光，逐局計算三種輪盤的結果：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>1 萬元本金、每局押 100 元紅色</th>
+              <th>法式（La Partage）</th>
+              <th>歐式</th>
+              <th>美式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>每局平均輸</td>
+              <td>1.35 元</td>
+              <td>2.70 元</td>
+              <td>5.26 元</td>
+            </tr>
+            <tr>
+              <td>平均輸光 1 萬元要幾局</td>
+              <td>約 7,400 局</td>
+              <td>約 3,700 局</td>
+              <td>約 1,900 局</td>
+            </tr>
+            <tr>
+              <td>玩 100 局後還領先的機率</td>
+              <td>43.73%</td>
+              <td>35.53%</td>
+              <td>26.50%</td>
+            </tr>
+            <tr>
+              <td>玩 1,000 局後還領先的機率</td>
+              <td>33.00%</td>
+              <td>18.76%</td>
+              <td>4.48%</td>
+            </tr>
+            <tr>
+              <td>2,000 局內就輸光的機率</td>
+              <td>8.30%</td>
+              <td>21.58%</td>
+              <td>63.01%</td>
+            </tr>
+            <tr>
+              <td>3,000 局內就輸光的機率</td>
+              <td>21.32%</td>
+              <td>47.04%</td>
+              <td>90.16%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>從這張表可以看出三件事：</p>
+      <ul>
+        <li><strong>美式本金消耗速度是歐式的將近 2 倍</strong>：同樣 1 萬元，平均 1,900 局就輸完，歐式是 3,700 局。</li>
+        <li><strong>玩 1,000 局後，美式只剩 4.48% 的人還領先</strong>，歐式還有 18.76%，法式有 33.00%。</li>
+        <li><strong>選桌不會讓你長期贏錢</strong>：三種輪盤的期望值都是負的，差別只在輸得快或慢。</li>
+      </ul>
+
+      <h2>法式規則 La Partage／En Prison：平注優勢降到 1.35%</h2>
+      <p>法式規則只影響紅黑、單雙、大小這三種平注：開出 0 時，你不會整注輸掉。</p>
+      <ul>
+        <li><strong>La Partage（分半）</strong>：開 0 時，平注退回一半。押 100 元紅色開出 0，拿回 50 元。</li>
+        <li><strong>En Prison（入獄）</strong>：開 0 時，平注先「關起來」留到下一局。下一局押中就原數退回（不賺），沒中才輸掉。</li>
+      </ul>
+      <p>兩種規則都讓平注的莊家優勢從 2.70% 降到約 1.35%，剛好減半。單號、分注、打、欄等其他注型不受影響，仍是 2.70%。</p>
+      <p>如果你只押紅黑、單雙、大小，有法式規則的桌子是最划算的選擇。更多實際可以做的事，請看「能降低損失的輪盤技巧」。</p>
+
+      <h2>美式輪盤最該避開的下注：五號注 7.89%</h2>
+      <p>美式桌上有一種歐式沒有的下注：同時押 0、00、1、2、3 五個號碼，稱為五號注（Top Line／Basket）。</p>
+      <p>它賠 6 賠 1，但公平賠率應該是 6.6 賠 1。算下來莊家優勢是 7.89%，比美式其他注型的 5.26% 還高，也是歐式的將近 3 倍。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>下注</th>
+              <th>每押 100 元長期平均輸</th>
+              <th>玩 100 局平均輸</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>歐式任何注型</td>
+              <td>2.70 元</td>
+              <td>270 元</td>
+            </tr>
+            <tr>
+              <td>美式一般注型</td>
+              <td>5.26 元</td>
+              <td>526 元</td>
+            </tr>
+            <tr>
+              <td>美式五號注</td>
+              <td>7.89 元</td>
+              <td>789 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>如果只能玩美式，至少避開五號注。想押 0 附近的號碼，用單號或分注一樣是 5.26%。</p>
+
+      <h2>怎麼一眼分辨你在玩哪一種輪盤？</h2>
+      <p>最快的方法：找 00。看到 00 就是美式，沒有就是歐式或法式。</p>
+      <ol>
+        <li><strong>看輪盤</strong>：美式輪盤上有綠色的 0 和 00 兩格，位在輪盤正對面。歐式只有一格綠色的 0。</li>
+        <li><strong>看桌面</strong>：美式桌面最上方的綠色區域分成「0」和「00」兩格；歐式只有一格「0」。</li>
+        <li><strong>看標示文字</strong>：法式桌面用法文標示，例如 Rouge（紅）、Noir（黑）、Pair（雙）、Impair（單）、Manque（小）、Passe（大）。</li>
+        <li><strong>看規則說明</strong>：有沒有 La Partage 或 En Prison，要看桌邊告示或遊戲規則說明。有些歐式桌也會加上 La Partage，不一定叫「法式」。</li>
+      </ol>
+      <p>只看名稱不夠準，以輪盤上實際有幾個 0 為準。</p>
+
+      <h2>本文的數字怎麼算</h2>
+      <p>本文所有機率、莊家優勢與期望損失都以程式計算：歐式、法式輪盤 37 格，美式輪盤 38 格，紅、黑各 18 格，每注 100 元。</p>
+      <p>「1 萬元本金能撐多久」表格以逐局機率分布計算（不是隨機模擬）：每局固定押 100 元紅色，餘額不足 100 元時視為輸光；法式採 La Partage（開 0 退回一半）。「平均輸光要幾局」＝本金 ÷ 每局期望損失。En Prison 的莊家優勢會因「連續入獄」的細部規則略有不同，本文以常見的約 1.35% 表示。</p>
+
+      <h2>常見問題</h2>
+
+      <h3>法式輪盤和歐式輪盤一樣嗎？</h3>
+      <p>輪盤一樣，規則不完全一樣。兩者都是 37 格、只有 1 個 0，號碼排列也相同；差別在法式通常有 La Partage 或 En Prison，讓紅黑、單雙、大小的莊家優勢從 2.70% 降到約 1.35%，桌面也改用法文標示。</p>
+
+      <h3>美式輪盤賠率比較高嗎？</h3>
+      <p>不會，賠率和歐式完全一樣。單號一樣是 35 賠 1、紅黑一樣是 1 賠 1，但美式多了 00，中獎機率變低，所以莊家優勢從 2.70% 變成 5.26%。</p>
+
+      <h3>為什麼還有人玩美式輪盤？</h3>
+      <p>主要是因為美國的賭場以雙零輪盤為主，很多人沒得選，或根本不知道兩種有差。玩法和賠率看起來完全一樣，差距只有算過才看得出來；有得選時，歐式或法式長期損失都比較少。</p>
+
+      <h3>線上輪盤多半是哪一種？</h3>
+      <p>常見歐式、美式、法式都有，不能只看遊戲名稱，要看輪盤和桌面上有沒有 00。另外，線上輪盤的公正性和台灣的法律風險是另一個問題，請看「線上輪盤是真的嗎」。</p>
+
+      <h3>00 算哪一種顏色？</h3>
+      <p>00 和 0 一樣是綠色，不算紅也不算黑，也不算單雙或大小。開出 00 時，押紅黑、單雙、大小、打、欄全部算輸，只有押中 00 本身（或包含 00 的分注、五號注）才會贏。</p>
+
+      <h2>延伸閱讀</h2>
+      <ul>
+        <li>輪盤押紅黑的真實勝率：歐式 48.65%、美式 47.37%，玩 10／100／1,000 局實際會發生什麼。</li>
+        <li>輪盤資金控管：本金、單注金額、停損停利怎麼設，控制你最多輸多少。</li>
+      </ul>
+
+      <h2>理性遊戲與法律提醒</h2>
+      <ul>
+        <li>輪盤每一局都是獨立事件，任何下注方式都無法改變莊家優勢；長期下注的期望值是負的。</li>
+        <li>只用輸得起的閒錢娛樂，事先設定停損並嚴格執行；輸錢時不要加碼追回。</li>
+        <li>依中華民國刑法第 266 條，在公共場所、公眾得出入場所，或透過網際網路、電子通訊等方式賭博財物，可處新臺幣 5 萬元以下罰金。本站內容僅供規則與機率教育，不鼓勵、也不推薦任何博弈平台。</li>
+        <li>如果賭博已影響你的生活、工作或家庭，可撥打衛福部 24 小時安心專線 1925，或向各縣市心理衛生中心求助。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
