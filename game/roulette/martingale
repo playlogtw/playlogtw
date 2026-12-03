@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>輪盤倍投法（馬丁格爾）會贏嗎？連輸機率與本金試算｜playlogtw-玩局誌</title>
+  <meta name="description" content="輪盤倍投法短期常贏小錢，長期不會贏：每押 100 元平均仍輸 2.70 元。1 萬元本金玩 200 局，69.06% 的人中途撐不住。附連輸機率表、本金需求表、桌限試算與 20 萬場模擬。" />
+  <link rel="canonical" href="https://playlogtw.com/game/roulette/martingale" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="輪盤倍投法（馬丁格爾）會贏嗎？連輸機率與本金試算｜playlogtw-玩局誌" />
+  <meta property="og:description" content="輪盤倍投法短期常贏小錢，長期不會贏：每押 100 元平均仍輸 2.70 元。1 萬元本金玩 200 局，69.06% 的人中途撐不住。附連輸機率表、本金需求表、桌限試算與 20 萬場模擬。" />
+  <meta property="og:url" content="https://playlogtw.com/game/roulette/martingale" />
+  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "輪盤倍投法（馬丁格爾）會贏嗎？連輸機率與本金試算",
+        "description": "輪盤倍投法短期常贏小錢，長期不會贏：每押 100 元平均仍輸 2.70 元。1 萬元本金玩 200 局，69.06% 的人中途撐不住。附連輸機率表、本金需求表、桌限試算與 20 萬場模擬。",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://playlogtw.com/game/roulette/martingale"
+        },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "倍投法押紅黑是不是最穩？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不是。紅黑是倍投最常用的注型，因為 1 賠 1 才能每輪剛好贏回 1 注；但它的勝率只有 48.65%（歐式），每押 100 元平均輸 2.70 元，和其他注型一樣。「穩」只是常贏小錢的感覺，連輸 6 次的機率在 200 局內就有 84.4%。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "改成輸了加 1.5 倍會比較好嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不會，而且贏一次還補不回來。例如 100、150、225 連輸 3 次共輸 475 元，第 4 注押 337.5 元贏了，這一輪仍然虧 137.5 元。我們用 1 萬元本金模擬 200 局：撐不住的機率降到 19.05%，但平均仍輸 931 元，損失率一樣約 2.70%。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "贏一輪就停可以嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以，但平均還是輸。本金 1 萬元時，贏一輪就走有 98.17% 的機率贏 100 元，1.83% 的機率輸 6,300 元，平均每次輸 17.35 元。你只是把損失集中在少數幾次，沒有讓它消失。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "倍投法在線上輪盤有用嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "沒有用。線上輪盤的規則和機率跟實體輪盤一樣，倍投法的數學問題完全相同，也一樣有單注上限。此外，依中華民國刑法第 266 條，透過網路賭博財物在台灣屬於違法行為。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "反過來，贏了才加倍（反馬丁格爾）會比較好嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "輸得比較慢，但一樣在輸。反馬丁格爾每輪最多只輸 1 個底注，比較不會一次輸光；但連贏 3 次的機率只有 11.51%，其餘輪次都會輸掉底注，長期損失率一樣是 2.70%。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      line-height: 1.28;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+      line-height: 1.35;
+      margin: 42px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin: 26px 0 10px;
+      color: var(--gold);
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    ul, ol {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    blockquote {
+      margin: 22px 0 28px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+    }
+    blockquote p:first-child {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    blockquote ul {
+      margin-bottom: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲總覽</a> / <a href="/game/roulette/">輪盤專區</a> / 輪盤倍投法（馬丁格爾）會贏嗎
+    </div>
+
+    <article>
+      <span class="tag">輪盤 · 策略與風控</span>
+      <h1>輪盤倍投法（馬丁格爾）會贏嗎？連輸機率與本金試算</h1>
+
+      <p>輪盤倍投法長期不會贏。它的確常常贏到小錢，但只要遇到一次連輸，就會一口氣虧掉之前所有獲利；算下來每押 100 元，平均還是輸 2.70 元。</p>
+      <p>我們模擬 20 萬場「本金 1 萬元、底注 100 元、押紅色」的倍投：玩 200 局，有 69.06% 的人中途撐不住，平均輸 1,044 元。</p>
+      <p>還不熟悉輪盤規則的話，可以先看<a href="/game/roulette/how-to-play">輪盤怎麼玩</a>。</p>
+
+      <blockquote>
+        <p>重點整理</p>
+        <ul>
+          <li>倍投法每成功一輪只贏 100 元；本金 1 萬元時，連輸 6 次就押不起下一注，一次虧 6,300 元。</li>
+          <li>單看「連輸 6 次」只有 1.83%，但玩 200 局至少遇到一次的機率是 84.4%，玩 500 局是 99.1%。</li>
+          <li>本金越多，爆掉越少見，但每次爆掉輸得越多；每押 100 元平均輸 2.70 元這件事不會變。</li>
+          <li>就算有錢，桌限也會擋住你：單注上限 1 萬元的桌子，最多只能連押 7 注。</li>
+          <li>把 1 萬元一直倍投下去，模擬中 100% 的人最後都會撐不住，中位數只撐 100 局。</li>
+        </ul>
+      </blockquote>
+
+      <h2>一句話結論：短期常贏小錢，長期一定會遇到連輸</h2>
+      <p>倍投法改變的是「輸贏的樣子」，不是「輸贏的平均」。</p>
+      <p>它把結果變成「很高的機率贏一點點，很低的機率輸一大筆」。因為每一注的期望值都是負的（歐式輪盤 -2.70%），不管怎麼加碼，總期望損失＝總下注金額 × 2.70%。</p>
+      <p><strong>期望值</strong>＝同樣的下注重複很多次，平均每次會贏或輸多少。</p>
+      <p>帕羅利、達朗貝爾、費波納契等加碼方式也是同樣的道理，可以看<a href="/game/roulette/winning-system-myth">其他輪盤必勝法的檢驗</a>。</p>
+
+      <h2>倍投法怎麼操作？</h2>
+      <p>規則很簡單：押 1 賠 1 的注（紅黑、單雙、大小），輸了下一注加倍，贏了回到底注。</p>
+      <p>以底注 100 元押紅色為例：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>第幾注</th>
+              <th>押注金額</th>
+              <th>如果這注才贏，總共贏</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>100 元</td>
+              <td>+100 元</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>200 元</td>
+              <td>+100 元（200 − 100）</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>400 元</td>
+              <td>+100 元（400 − 300）</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>800 元</td>
+              <td>+100 元（800 − 700）</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>1,600 元</td>
+              <td>+100 元（1,600 − 1,500）</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>3,200 元</td>
+              <td>+100 元（3,200 − 3,100）</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>6,400 元</td>
+              <td>+100 元（6,400 − 6,300）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>不管在第幾注贏，一輪結束都只淨賺 1 個底注（100 元）。押到第 7 注時，你是冒 6,400 元的風險去贏 100 元。</p>
+      <p>押紅色的勝率不是 50%：歐式輪盤是 48.65%，美式是 47.37%，因為開出 0（或 00）時紅黑都輸。詳細可以看「押紅黑的真實勝率」。</p>
+
+      <h2>連輸幾次就撐不住？本金需求表</h2>
+      <p>連輸次數一多，需要的錢就以 2 的次方暴增。</p>
+
+      <h3>連輸次數與累計投入（底注 100 元）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>連輸次數</th>
+              <th>歐式發生機率（單一輪）</th>
+              <th>美式發生機率</th>
+              <th>累計已輸</th>
+              <th>下一注要押</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>5 次</td>
+              <td>3.57%</td>
+              <td>4.04%</td>
+              <td>3,100 元</td>
+              <td>3,200 元</td>
+            </tr>
+            <tr>
+              <td>6 次</td>
+              <td>1.83%</td>
+              <td>2.13%</td>
+              <td>6,300 元</td>
+              <td>6,400 元</td>
+            </tr>
+            <tr>
+              <td>7 次</td>
+              <td>0.94%</td>
+              <td>1.12%</td>
+              <td>12,700 元</td>
+              <td>12,800 元</td>
+            </tr>
+            <tr>
+              <td>8 次</td>
+              <td>0.48%</td>
+              <td>0.59%</td>
+              <td>25,500 元</td>
+              <td>25,600 元</td>
+            </tr>
+            <tr>
+              <td>10 次</td>
+              <td>0.13%</td>
+              <td>0.16%</td>
+              <td>102,300 元</td>
+              <td>102,400 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>連輸 10 次之後，為了贏 100 元，你下一注要押 102,400 元。</p>
+
+      <h3>不同本金能撐多久？</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>本金</th>
+              <th>最多連押幾注</th>
+              <th>一輪爆掉的機率（歐式）</th>
+              <th>爆掉一次輸</th>
+              <th>平均幾輪會遇到一次</th>
+              <th>每輪平均損失</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 萬元</td>
+              <td>6 注（最後一注 3,200）</td>
+              <td>1.83%</td>
+              <td>6,300 元</td>
+              <td>約 55 輪</td>
+              <td>17.35 元</td>
+            </tr>
+            <tr>
+              <td>5 萬元</td>
+              <td>8 注（最後一注 12,800）</td>
+              <td>0.48%</td>
+              <td>25,500 元</td>
+              <td>約 207 輪</td>
+              <td>23.78 元</td>
+            </tr>
+            <tr>
+              <td>10 萬元</td>
+              <td>9 注（最後一注 25,600）</td>
+              <td>0.25%</td>
+              <td>51,100 元</td>
+              <td>約 403 輪</td>
+              <td>27.13 元</td>
+            </tr>
+            <tr>
+              <td>100 萬元</td>
+              <td>13 注（最後一注 409,600）</td>
+              <td>0.02%</td>
+              <td>819,100 元</td>
+              <td>約 5,792 輪</td>
+              <td>41.44 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>一輪平均約 2 局，所以 1 萬元本金平均大約 110 局就會遇到一次爆掉。</p>
+      <p>最右欄是重點：本金越多，每輪平均損失反而越大。因為你押得越多，而每押 100 元平均都輸 2.70 元，這個比例一點都沒變。</p>
+
+      <h2>「很少連輸」是錯覺：玩 100／200／500 局遇到連輸的機率</h2>
+      <p>單一輪連輸 6 次只有 1.83%，看起來很少見；但你不會只玩一輪。</p>
+      <p>下表是歐式輪盤每局都押紅黑時，整段過程中「至少出現一次連輸 k 次」的機率：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>總局數</th>
+              <th>連輸 6 次</th>
+              <th>連輸 7 次</th>
+              <th>連輸 8 次</th>
+              <th>連輸 10 次</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100 局</td>
+              <td>59.7%</td>
+              <td>36.3%</td>
+              <td>20.2%</td>
+              <td>5.6%</td>
+            </tr>
+            <tr>
+              <td>200 局</td>
+              <td>84.4%</td>
+              <td>60.4%</td>
+              <td>37.2%</td>
+              <td>11.3%</td>
+            </tr>
+            <tr>
+              <td>500 局</td>
+              <td>99.1%</td>
+              <td>90.5%</td>
+              <td>69.5%</td>
+              <td>26.4%</td>
+            </tr>
+            <tr>
+              <td>1,000 局</td>
+              <td>超過 99.9%</td>
+              <td>99.1%</td>
+              <td>90.8%</td>
+              <td>46.2%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>玩 200 局，有 84.4% 的機率會遇到一次連輸 6 次，正好是 1 萬元本金撐不住的那一刻。美式輪盤更高：200 局遇到連輸 6 次的機率是 87.9%。</p>
+      <p>連輸是怎麼算出來的、自己要怎麼算，可以看本文末的延伸閱讀「輪盤機率怎麼算」。</p>
+
+      <h2>本金 1 萬元實測：倍投會贏多少次小錢、哪一刻爆掉？</h2>
+      <p>這是本文的模擬：歐式輪盤、本金 10,000 元、底注 100 元、押紅色。「撐不住」是指手上的錢不夠押下一注，只能被迫停止。</p>
+
+      <h3>一場真實模擬的走勢</h3>
+      <p>先看其中一場，這是很典型的過程：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>時間點</th>
+              <th>手上金額</th>
+              <th>發生什麼事</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>第 25 局</td>
+              <td>11,500 元</td>
+              <td>穩定小贏</td>
+            </tr>
+            <tr>
+              <td>第 50 局</td>
+              <td>12,800 元</td>
+              <td>繼續小贏</td>
+            </tr>
+            <tr>
+              <td>第 75 局</td>
+              <td>13,900 元</td>
+              <td>看起來「這方法真的有用」</td>
+            </tr>
+            <tr>
+              <td>第 87–93 局</td>
+              <td>14,600 元</td>
+              <td>連輸 6 次，第 7 注押 6,400 元贏回來，鬆一口氣</td>
+            </tr>
+            <tr>
+              <td>第 94 局</td>
+              <td><strong>14,700 元（最高點）</strong></td>
+              <td>已經成功 47 輪，帳面賺 4,700 元</td>
+            </tr>
+            <tr>
+              <td>第 95–101 局</td>
+              <td>2,000 元</td>
+              <td>連輸 7 次：100、200、400、800、1,600、3,200、6,400</td>
+            </tr>
+            <tr>
+              <td>第 102 局</td>
+              <td>—</td>
+              <td>下一注要押 12,800 元，手上只剩 2,000 元，結束</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>47 次成功、每次贏 100 元，花了 94 局慢慢累積；7 局就全部吐回去，最後還倒輸 8,000 元。</p>
+
+      <h3>20 萬場模擬：玩越久，撐不住的人越多</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>局數</th>
+              <th>結束時領先</th>
+              <th>中途撐不住</th>
+              <th>平均淨輸贏</th>
+              <th>中位數</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100 局</td>
+              <td>49.12%</td>
+              <td>50.17%</td>
+              <td>-632 元</td>
+              <td>-3,700 元</td>
+            </tr>
+            <tr>
+              <td>200 局</td>
+              <td>30.79%</td>
+              <td>69.06%</td>
+              <td>-1,044 元</td>
+              <td>-4,700 元</td>
+            </tr>
+            <tr>
+              <td>500 局</td>
+              <td>16.83%</td>
+              <td>88.43%</td>
+              <td>-1,622 元</td>
+              <td>-4,900 元</td>
+            </tr>
+            <tr>
+              <td>1,000 局</td>
+              <td>15.50%</td>
+              <td>95.65%</td>
+              <td>-1,991 元</td>
+              <td>-5,000 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>中位數</strong>＝把所有人的結果排隊，站在正中間那個人的成績。</p>
+      <p>有些人在爆掉之前已經贏了很多，被迫停止時仍然領先，所以「領先」和「撐不住」加起來可能超過 100%。</p>
+      <p>同樣條件改成美式輪盤玩 200 局：74.39% 撐不住，平均輸 1,956 元，是歐式的將近 2 倍。</p>
+
+      <h3>如果一直玩下去呢？</h3>
+      <p>我們讓 5 萬個人用 1 萬元本金一直倍投，直到撐不住為止：</p>
+      <ul>
+        <li><strong>100% 的人最後都撐不住</strong>。</li>
+        <li>撐的局數中位數是 100 局，四分之一的人在 35 局內就結束。</li>
+        <li>爆掉之前的最高帳面獲利，中位數是 4,700 元。</li>
+      </ul>
+      <p>也就是說，多數人都曾經「贏了將近 5 千元」，但沒有人能帶著這筆錢一直玩下去。</p>
+
+      <h2>桌限：就算有錢也加不上去</h2>
+      <p>賭桌都有單注上限，倍投法加到一定程度就押不上去。</p>
+      <p>假設某張桌子底注 100 元、單注上限 10,000 元（實際桌限依場地而不同，這裡只是舉例）：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>單注上限</th>
+              <th>最多連押幾注</th>
+              <th>一輪失敗機率（歐式）</th>
+              <th>失敗一次輸</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>5,000 元</td>
+              <td>6 注</td>
+              <td>1.83%</td>
+              <td>6,300 元</td>
+            </tr>
+            <tr>
+              <td>10,000 元</td>
+              <td>7 注</td>
+              <td>0.94%</td>
+              <td>12,700 元</td>
+            </tr>
+            <tr>
+              <td>20,000 元</td>
+              <td>8 注</td>
+              <td>0.48%</td>
+              <td>25,500 元</td>
+            </tr>
+            <tr>
+              <td>50,000 元</td>
+              <td>9 注</td>
+              <td>0.25%</td>
+              <td>51,100 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>單注上限 1 萬元時，連輸 7 次就算你有 100 萬元也救不回來。而玩 500 局至少遇到一次連輸 7 次的機率是 90.5%。</p>
+      <p>賭場設桌限，就是讓倍投法無法靠「錢夠多」撐過去。</p>
+
+      <h2>倍投法和情緒追單的關係</h2>
+      <p>倍投法其實就是把「輸了想贏回來」寫成規則。</p>
+      <p>它背後的想法是「已經連輸 5 次，下一把總該贏了」，這是<strong>賭徒謬誤</strong>：輪盤沒有記憶，剛連開 5 次黑，下一局開紅的機率仍是 18/37。</p>
+      <p>倍投最危險的時刻，通常也是情緒最差的時刻：連輸之後押注最大、壓力最大，很容易在爆掉後再補錢、想把剛剛輸的「一次贏回來」。</p>
+      <p>如果你發現自己有這些狀況，就是在追單了：</p>
+      <ul>
+        <li>輸了之後押注比原本計畫的大。</li>
+        <li>爆掉後從口袋或帳戶再拿錢補本金。</li>
+        <li>腦中想的是「贏回來」，而不是「這局要押多少」。</li>
+      </ul>
+
+      <h2>如果你還是想用，至少要設的 3 個上限</h2>
+      <p>這些上限不會讓倍投法變成會贏的方法，但能把最壞情況控制在你承受得起的範圍。</p>
+      <ol>
+        <li><strong>最多加碼幾次</strong>：例如最多連押 5 注（100 → 1,600）。連輸 5 次就認賠 3,100 元、回到底注或離桌。每輪遇到的機率是 3.57%。</li>
+        <li><strong>單日停損金額</strong>：例如輸掉本金的一半就離桌，當天不再補錢。</li>
+        <li><strong>停利後離桌</strong>：贏到預定金額就收手，不要「再玩一下」。</li>
+      </ol>
+      <p>停利能提高「帶著獲利離開」的機率，但不能改變平均值。以 1 萬元本金為例，倍投到達目標就離桌、否則玩到撐不住：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>停利目標</th>
+              <th>達標離桌</th>
+              <th>撐不住</th>
+              <th>平均淨輸贏</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>+1,000 元</td>
+              <td>83.18%</td>
+              <td>16.82%</td>
+              <td>-154 元</td>
+            </tr>
+            <tr>
+              <td>+2,000 元</td>
+              <td>69.15%</td>
+              <td>30.85%</td>
+              <td>-286 元</td>
+            </tr>
+            <tr>
+              <td>+5,000 元</td>
+              <td>48.54%</td>
+              <td>51.46%</td>
+              <td>-661 元</td>
+            </tr>
+            <tr>
+              <td>+10,000 元</td>
+              <td>30.39%</td>
+              <td>69.61%</td>
+              <td>-1,037 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>目標設越高，越可能先撐不住；撐不住的那一群平均輸 5,400～6,000 元。</p>
+      <p>本金該帶多少、單注佔本金幾成、停損比例怎麼抓，請看「停損與單注金額怎麼設」。</p>
+
+      <h2>本文的數字怎麼算</h2>
+      <p>所有數字都用程式計算。歐式輪盤 37 格，押紅色贏的機率 18/37、輸的機率 19/37；美式 38 格，贏 18/38、輸 20/38。</p>
+      <p>連輸 k 次的單輪機率＝（輸的機率）的 k 次方；「N 局內至少出現一次連輸 k 次」用動態規劃逐局計算。本金需求表與桌限表以底注 100 元、每次加倍計算。</p>
+      <p>模擬為蒙地卡羅方法：本金 10,000 元、底注 100 元、押紅色、輸了加倍、贏了回到底注；下一注超過手上金額即停止。固定局數每種情境 20 萬場，200 局的數字與本站〈輪盤必勝法存在嗎？〉一文使用同一組模擬結果；「一直玩下去」為 5 萬場；停利表每種目標 20 萬場。「一場真實模擬的走勢」是從模擬中挑出的一場，用來說明典型過程。模擬結果會有小幅隨機誤差。</p>
+
+      <h2>常見問題</h2>
+
+      <h3>倍投法押紅黑是不是最穩？</h3>
+      <p>不是。紅黑是倍投最常用的注型，因為 1 賠 1 才能每輪剛好贏回 1 注；但它的勝率只有 48.65%（歐式），每押 100 元平均輸 2.70 元，和其他注型一樣。「穩」只是常贏小錢的感覺，連輸 6 次的機率在 200 局內就有 84.4%。</p>
+
+      <h3>改成輸了加 1.5 倍會比較好嗎？</h3>
+      <p>不會，而且贏一次還補不回來。例如 100、150、225 連輸 3 次共輸 475 元，第 4 注押 337.5 元贏了，這一輪仍然虧 137.5 元。我們用 1 萬元本金模擬 200 局：撐不住的機率降到 19.05%，但平均仍輸 931 元，損失率一樣約 2.70%。</p>
+
+      <h3>贏一輪就停可以嗎？</h3>
+      <p>可以，但平均還是輸。本金 1 萬元時，贏一輪就走有 98.17% 的機率贏 100 元，1.83% 的機率輸 6,300 元，平均每次輸 17.35 元。你只是把損失集中在少數幾次，沒有讓它消失。</p>
+
+      <h3>倍投法在線上輪盤有用嗎？</h3>
+      <p>沒有用。線上輪盤的規則和機率跟實體輪盤一樣，倍投法的數學問題完全相同，也一樣有單注上限。此外，依中華民國刑法第 266 條，透過網路賭博財物在台灣屬於違法行為。</p>
+
+      <h3>反過來，贏了才加倍（反馬丁格爾）會比較好嗎？</h3>
+      <p>輸得比較慢，但一樣在輸。反馬丁格爾每輪最多只輸 1 個底注，比較不會一次輸光；但連贏 3 次的機率只有 11.51%，其餘輪次都會輸掉底注，長期損失率一樣是 2.70%。</p>
+
+      <h2>延伸閱讀</h2>
+      <ul>
+        <li>輪盤機率怎麼算：3 個公式自己算勝率、期望值與連輸機率。</li>
+        <li>能降低損失的輪盤技巧：不靠下注系統，上桌前真正能做的 7 件事。</li>
+      </ul>
+
+      <h2>理性遊戲與法律提醒</h2>
+      <ul>
+        <li>輪盤每一局都是獨立事件，任何下注方式都無法改變莊家優勢；長期下注的期望值是負的。</li>
+        <li>只用輸得起的閒錢娛樂，事先設定停損並嚴格執行；輸錢時不要加碼追回。</li>
+        <li>依中華民國刑法第 266 條，在公共場所、公眾得出入場所，或透過網際網路、電子通訊等方式賭博財物，可處新臺幣 5 萬元以下罰金。本站內容僅供規則與機率教育，不鼓勵、也不推薦任何博弈平台。</li>
+        <li>如果賭博已影響你的生活、工作或家庭，可撥打衛福部 24 小時安心專線 1925，或向各縣市心理衛生中心求助。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
