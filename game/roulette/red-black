@@ -19,7 +19,7 @@
   <meta property="og:title" content="輪盤押紅黑勝率多少？不是 50%，玩 100 局會發生什麼｜playlogtw-玩局誌" />
   <meta property="og:description" content="輪盤押紅黑勝率是歐式 48.65%、美式 47.37%，不是 50%，差的就是 0。每注 100 元玩 100 局平均輸 270 元，只有 35.53% 的人結束時領先。附 100 局走勢、連開同色機率與看路打法模擬。" />
   <meta property="og:url" content="https://playlogtw.com/game/roulette/red-black" />
-  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
 
   <script type="application/ld+json">
   {
@@ -689,7 +689,7 @@
       </div>
 
       <p>單看某一個時間點，連開 8 次只有 0.31%，看起來很稀有。但一張桌子一天轉幾百局，連開 8 次同色出現的機率是 80% 以上。</p>
-      <p>所以在賭場看到電子看板上「連開 9 次紅」，並不代表輪盤有問題，也不代表接下來要「反轉」。這些機率怎麼自己算，可以看「輪盤機率怎麼算」。</p>
+      <p>所以在賭場看到電子看板上「連開 9 次紅」，並不代表輪盤有問題，也不代表接下來要「反轉」。這些機率怎麼自己算，可以看<a href="/game/roulette/probability">輪盤機率怎麼算</a>。</p>
 
       <h2>看路、追色有用嗎？</h2>
       <p>沒有用。輪盤沒有記憶，每一局開紅的機率都是 18/37，不會因為前面開了什麼而改變。</p>
@@ -862,7 +862,7 @@
       </div>
 
       <p>每注 1,000 元，100 局裡有 4 成的機率會輸光 1 萬元本金。每注 100 元，玩 100 局幾乎不可能輸光。</p>
-      <p>本金要帶多少、單注佔幾成、停損怎麼設，可以看「單注金額與停損怎麼設」。</p>
+      <p>本金要帶多少、單注佔幾成、停損怎麼設，可以看<a href="/game/roulette/bankroll-management">單注金額與停損怎麼設</a>。</p>
 
       <h3>3. 不要因為輸了就加碼</h3>
       <p>連開 8 次黑在 100 局裡有 26.7% 的機率會遇到。這時候想「下一局一定開紅，押大一點」，就是情緒追單。</p>
