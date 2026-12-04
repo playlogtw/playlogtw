@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>輪盤押紅黑勝率多少？不是 50%，玩 100 局會發生什麼｜playlogtw-玩局誌</title>
+  <meta name="description" content="輪盤押紅黑勝率是歐式 48.65%、美式 47.37%，不是 50%，差的就是 0。每注 100 元玩 100 局平均輸 270 元，只有 35.53% 的人結束時領先。附 100 局走勢、連開同色機率與看路打法模擬。" />
+  <link rel="canonical" href="https://playlogtw.com/game/roulette/red-black" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="輪盤押紅黑勝率多少？不是 50%，玩 100 局會發生什麼｜playlogtw-玩局誌" />
+  <meta property="og:description" content="輪盤押紅黑勝率是歐式 48.65%、美式 47.37%，不是 50%，差的就是 0。每注 100 元玩 100 局平均輸 270 元，只有 35.53% 的人結束時領先。附 100 局走勢、連開同色機率與看路打法模擬。" />
+  <meta property="og:url" content="https://playlogtw.com/game/roulette/red-black" />
+  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "輪盤押紅黑勝率多少？不是 50%，玩 100 局會發生什麼",
+        "description": "輪盤押紅黑勝率是歐式 48.65%、美式 47.37%，不是 50%，差的就是 0。每注 100 元玩 100 局平均輸 270 元，只有 35.53% 的人結束時領先。附 100 局走勢、連開同色機率與看路打法模擬。",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://playlogtw.com/game/roulette/red-black"
+        },
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "輪盤連開 10 次紅的機率多少？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "從現在起連開 10 次紅的機率是 0.074%（歐式），大約 1,347 次才會遇到 1 次。但如果看的是一整段時間，玩 1,000 局至少出現一次連開 10 次紅的機率有 31.6%；紅或黑都算的話是 53.3%。看到連開 10 次紅，下一局開紅的機率仍然是 48.65%。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "押紅黑輸了就加倍，會不會穩贏？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不會。輸了加倍（倍投法、馬丁格爾）常常贏到小錢，但遇到連輸就會一次虧掉之前的獲利；本金 1 萬元、底注 100 元玩 200 局，有 69.06% 的人中途押不起下一注。每押 100 元平均輸 2.70 元這件事不會改變。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "開出 0 的時候，押紅黑會怎樣？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一般規則下直接輸掉，押紅、押黑都一樣。如果桌子採用法式規則，La Partage 會退回一半本金，En Prison 則把本金保留到下一局。玩 100 局，至少開出一次 0 的機率是 93.54%，平均會開 2.7 次。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "單雙、大小和紅黑的機率一樣嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一樣。單雙、大小和紅黑都各涵蓋 18 個號碼、賠率都是 1 賠 1，0 不算單也不算雙、不算大也不算小。所以勝率同樣是歐式 48.65%、美式 47.37%，莊家優勢也同樣是 2.70% 和 5.26%。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "同時押紅和押黑，是不是就不會輸？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不會贏，而且一定會慢慢輸。開出紅或黑時，一邊贏 100 元、一邊輸 100 元，剛好打平；開出 0 時兩邊都輸，一次輸 200 元。歐式輪盤平均每 37 局開一次 0，這樣押等於只是在付錢給賭場。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      line-height: 1.28;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+      line-height: 1.35;
+      margin: 42px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin: 26px 0 10px;
+      color: var(--gold);
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    ul, ol {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    blockquote {
+      margin: 22px 0 28px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+    }
+    blockquote p:first-child {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    blockquote ul {
+      margin-bottom: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲總覽</a> / <a href="/game/roulette/">輪盤專區</a> / 輪盤押紅黑勝率多少
+    </div>
+
+    <article>
+      <span class="tag">輪盤 · 賠率與機率</span>
+      <h1>輪盤押紅黑勝率多少？不是 50%，玩 100 局會發生什麼</h1>
+
+      <p>輪盤押紅黑的勝率不是 50%：歐式輪盤是 48.65%，美式輪盤是 47.37%。差的那一點，就是開出 0（或 00）時紅黑都算輸。</p>
+      <p>換成錢來看，每注 100 元押紅黑玩 100 局，平均會輸 270 元；結束時還領先的人只有 35.53%。</p>
+
+      <blockquote>
+        <p>重點整理</p>
+        <ul>
+          <li>押紅黑賠率 1 賠 1，勝率歐式 48.65%、美式 47.37%；每押 100 元，長期平均輸 2.70 元（美式 5.26 元）。</li>
+          <li>短期誰都可能贏：玩 10 局有 34.42% 的人領先，玩 1,000 局只剩 18.76%，玩 10,000 局只剩 0.33%。</li>
+          <li>連開同色很常見：100 局裡出現連開 5 次以上同色的機率是 95.6%，連開 8 次以上是 26.7%。</li>
+          <li>看路、追色沒有用：我們在 1,000 萬局模擬中，連開 5 次紅之後，下一局開紅 48.57%、開黑 48.76%，和平常一樣。</li>
+          <li>想玩紅黑，最實際的做法是選有法式規則或歐式的桌子、固定小注額；這些能減少損失和輸光機率，但不會讓你長期贏。</li>
+        </ul>
+      </blockquote>
+
+      <h2>一句話結論：歐式 48.65%、美式 47.37%，差的那一點就是 0</h2>
+      <p>輪盤上紅色 18 格、黑色 18 格，看起來是五五波，但還有綠色的 0。</p>
+      <p>歐式輪盤有 37 格（0、1–36），美式輪盤有 38 格（0、00、1–36）。0 和 00 不算紅也不算黑，所以押紅黑的勝率一定低於 50%。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>開出結果</th>
+              <th>歐式輪盤（37 格）</th>
+              <th>美式輪盤（38 格）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>紅色</td>
+              <td>18/37＝48.65%</td>
+              <td>18/38＝47.37%</td>
+            </tr>
+            <tr>
+              <td>黑色</td>
+              <td>18/37＝48.65%</td>
+              <td>18/38＝47.37%</td>
+            </tr>
+            <tr>
+              <td>綠色（0／00）</td>
+              <td>1/37＝2.70%</td>
+              <td>2/38＝5.26%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>莊家優勢</strong>＝每下注 100 元，長期平均被賭場拿走的金額。押紅黑的莊家優勢，歐式是 2.70%，美式是 5.26%。</p>
+
+      <h2>押紅黑規則與賠率：1 賠 1，開 0 全輸</h2>
+      <p>押紅黑是外圍注（下注在號碼區外面的大格子），押中贏 1 倍，沒中輸掉本金。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>情況</th>
+              <th>押 100 元的結果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>開出你押的顏色</td>
+              <td>贏 100 元（拿回 200 元）</td>
+            </tr>
+            <tr>
+              <td>開出另一個顏色</td>
+              <td>輸 100 元</td>
+            </tr>
+            <tr>
+              <td>開出 0 或 00</td>
+              <td>輸 100 元（一般規則）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>這個 1 賠 1 和真實勝率之間的落差，就是賭場的利潤來源。其他注型怎麼下、一局怎麼進行，可以先看<a href="/game/roulette/how-to-play">輪盤玩法規則</a>。</p>
+
+      <h3>例外：法式規則讓開 0 只輸一半</h3>
+      <p>有些歐式桌會採用法式規則，開出 0 時，紅黑這類平注不會直接全輸：</p>
+      <ul>
+        <li><strong>La Partage</strong>：退回一半本金，押 100 元只輸 50 元。</li>
+        <li><strong>En Prison</strong>：本金先「關起來」留到下一局，下一局押中才拿回本金。</li>
+      </ul>
+      <p>在這兩種規則下，押紅黑的莊家優勢從 2.70% 降到 1.35%。每注 100 元玩 100 局，期望損失從 270 元降到 135 元。</p>
+
+      <h2>玩 10／100／1,000 局會發生什麼？</h2>
+      <p>短期有人會贏，玩越久越接近期望值，這就是<strong>大數法則</strong>（重複的次數越多，平均結果越接近理論值）。</p>
+      <p>下表是每局押紅黑同樣金額，結束時的輸贏狀況：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>局數</th>
+              <th>歐式：領先</th>
+              <th>歐式：剛好打平</th>
+              <th>歐式：落後</th>
+              <th>美式：領先</th>
+              <th>每注 100 元的期望損失（歐式）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>10 局</td>
+              <td>34.42%</td>
+              <td>24.52%</td>
+              <td>41.06%</td>
+              <td>31.41%</td>
+              <td>27 元</td>
+            </tr>
+            <tr>
+              <td>100 局</td>
+              <td>35.53%</td>
+              <td>7.67%</td>
+              <td>56.79%</td>
+              <td>26.50%</td>
+              <td>270 元</td>
+            </tr>
+            <tr>
+              <td>1,000 局</td>
+              <td>18.76%</td>
+              <td>1.75%</td>
+              <td>79.49%</td>
+              <td>4.48%</td>
+              <td>2,703 元</td>
+            </tr>
+            <tr>
+              <td>10,000 局</td>
+              <td>0.33%</td>
+              <td>0.02%</td>
+              <td>99.65%</td>
+              <td>低於 0.01%</td>
+              <td>27,027 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>玩 100 局，大約每 3 個人就有 1 個人領先。但玩 1,000 局，歐式只剩不到 2 成，美式不到 5%。</p>
+
+      <h3>一場 100 局的真實模擬走勢</h3>
+      <p>這是我們用程式模擬的一場：歐式輪盤、每局押紅色 100 元、連續 100 局。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>局數</th>
+              <th>這 10 局開出（紅 R／黑 B／0 G）</th>
+              <th>累計輸贏</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1–10</td>
+              <td>R R B R R R B B B R</td>
+              <td>+200 元</td>
+            </tr>
+            <tr>
+              <td>11–20</td>
+              <td>B R R R B <strong>G</strong> B R R R</td>
+              <td>+400 元</td>
+            </tr>
+            <tr>
+              <td>21–30</td>
+              <td>B R B R B R B B R R</td>
+              <td>+400 元</td>
+            </tr>
+            <tr>
+              <td>31–40</td>
+              <td>R R B R B R B B B B</td>
+              <td>+200 元</td>
+            </tr>
+            <tr>
+              <td>41–50</td>
+              <td>B R B R R B B B R R</td>
+              <td>+200 元</td>
+            </tr>
+            <tr>
+              <td>51–60</td>
+              <td>B R B R B R B B B R</td>
+              <td>0 元</td>
+            </tr>
+            <tr>
+              <td>61–70</td>
+              <td>B R R B B R B B <strong>G</strong> R</td>
+              <td>-200 元</td>
+            </tr>
+            <tr>
+              <td>71–80</td>
+              <td>B R R B B R B B R B</td>
+              <td>-400 元</td>
+            </tr>
+            <tr>
+              <td>81–90</td>
+              <td>R R <strong>B B B B B B B B</strong></td>
+              <td>-1,000 元</td>
+            </tr>
+            <tr>
+              <td>91–100</td>
+              <td>R R B R R B B R R B</td>
+              <td>-800 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>這 100 局開出紅 46 次、黑 52 次、0 兩次。幾個值得注意的地方：</p>
+      <ul>
+        <li><strong>第 32 局一度領先 600 元</strong>，很容易覺得「今天手氣不錯」。</li>
+        <li><strong>0 只開了 2 次</strong>，就直接吃掉 200 元，剛好接近期望損失 270 元。</li>
+        <li><strong>第 83–90 局連開 8 次黑</strong>，一口氣輸 800 元。</li>
+        <li>最後輸 800 元，比平均 270 元多，但完全在正常範圍內。</li>
+      </ul>
+
+      <h3>100 局的輸贏大概落在哪裡？</h3>
+      <p>每注 100 元玩 100 局，結果有 71.14% 的機率落在「輸 1,000 元到贏 1,000 元」之間。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>100 局結束時</th>
+              <th>機率（歐式）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>贏 1,000 元以上</td>
+              <td>12.09%</td>
+            </tr>
+            <tr>
+              <td>贏 2,000 元以上</td>
+              <td>1.48%</td>
+            </tr>
+            <tr>
+              <td>輸 1,000 元以上</td>
+              <td>26.46%</td>
+            </tr>
+            <tr>
+              <td>輸 2,000 元以上</td>
+              <td>5.11%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>輸 1,000 元以上的機率是贏 1,000 元以上的 2 倍多。這就是 0 長期累積下來的效果。</p>
+
+      <h2>連開同色常見嗎？</h2>
+      <p>很常見。連開 5 次同色在 100 局裡幾乎一定會出現，連開 8 次也有約 4 分之 1 的機率。</p>
+
+      <h3>從現在起，指定顏色連開 k 次的機率</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>連開次數</th>
+              <th>歐式：指定顏色（例：紅）</th>
+              <th>美式：指定顏色</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>3 次</td>
+              <td>11.51%</td>
+              <td>10.63%</td>
+            </tr>
+            <tr>
+              <td>5 次</td>
+              <td>2.72%</td>
+              <td>2.38%</td>
+            </tr>
+            <tr>
+              <td>6 次</td>
+              <td>1.33%</td>
+              <td>1.13%</td>
+            </tr>
+            <tr>
+              <td>8 次</td>
+              <td>0.31%</td>
+              <td>0.25%</td>
+            </tr>
+            <tr>
+              <td>10 次</td>
+              <td>0.074%（約 1,347 分之 1）</td>
+              <td>0.057%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>玩一段時間，至少出現一次「連開同色」的機率（歐式，紅或黑都算）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>總局數</th>
+              <th>連開 5 次以上</th>
+              <th>連開 6 次以上</th>
+              <th>連開 8 次以上</th>
+              <th>連開 10 次以上</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>37 局</td>
+              <td>66.4%</td>
+              <td>38.3%</td>
+              <td>9.7%</td>
+              <td>2.2%</td>
+            </tr>
+            <tr>
+              <td>100 局</td>
+              <td>95.6%</td>
+              <td>75.7%</td>
+              <td>26.7%</td>
+              <td>6.8%</td>
+            </tr>
+            <tr>
+              <td>500 局</td>
+              <td>超過 99.9%</td>
+              <td>99.9%</td>
+              <td>80.4%</td>
+              <td>31.5%</td>
+            </tr>
+            <tr>
+              <td>1,000 局</td>
+              <td>超過 99.9%</td>
+              <td>超過 99.9%</td>
+              <td>96.2%</td>
+              <td>53.3%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>單看某一個時間點，連開 8 次只有 0.31%，看起來很稀有。但一張桌子一天轉幾百局，連開 8 次同色出現的機率是 80% 以上。</p>
+      <p>所以在賭場看到電子看板上「連開 9 次紅」，並不代表輪盤有問題，也不代表接下來要「反轉」。這些機率怎麼自己算，可以看「輪盤機率怎麼算」。</p>
+
+      <h2>看路、追色有用嗎？</h2>
+      <p>沒有用。輪盤沒有記憶，每一局開紅的機率都是 18/37，不會因為前面開了什麼而改變。</p>
+      <p>以為「連開好幾次紅，下一局該開黑了」，叫做<strong>賭徒謬誤</strong>。</p>
+
+      <h3>實測：連開 5 次紅之後，下一局開什麼？</h3>
+      <p>我們用程式轉了 1,000 萬局歐式輪盤，挑出所有「已經連開 5 次以上紅色」的時間點，共 270,985 次，看下一局開什麼：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>下一局開出</th>
+              <th>實際比例</th>
+              <th>理論機率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>紅</td>
+              <td>48.57%</td>
+              <td>48.65%</td>
+            </tr>
+            <tr>
+              <td>黑</td>
+              <td>48.76%</td>
+              <td>48.65%</td>
+            </tr>
+            <tr>
+              <td>0</td>
+              <td>2.68%</td>
+              <td>2.70%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>和理論值幾乎一樣，差距只是隨機誤差。連開之後，下一局沒有比較容易開黑，也沒有比較容易繼續開紅。</p>
+
+      <h3>4 種常見押法比一比</h3>
+      <p>我們模擬 20 萬場，每場 100 局、每注 100 元，比較 4 種押法：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>押法</th>
+              <th>平均下注次數</th>
+              <th>結束時領先</th>
+              <th>平均輸贏</th>
+              <th>每押 100 元平均輸</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>每局固定押紅</td>
+              <td>100 次</td>
+              <td>35.54%</td>
+              <td>-270 元</td>
+              <td>2.70 元</td>
+            </tr>
+            <tr>
+              <td>跟著上一局的顏色押（順勢）</td>
+              <td>100 次</td>
+              <td>35.61%</td>
+              <td>-268 元</td>
+              <td>2.68 元</td>
+            </tr>
+            <tr>
+              <td>押上一局相反的顏色（反轉）</td>
+              <td>100 次</td>
+              <td>35.72%</td>
+              <td>-268 元</td>
+              <td>2.68 元</td>
+            </tr>
+            <tr>
+              <td>連開 3 次同色才反押，其他時間不押</td>
+              <td>約 22 次</td>
+              <td>43.79%</td>
+              <td>-59 元</td>
+              <td>2.63 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>前 3 種押法結果幾乎一樣，差距只是隨機誤差。</p>
+      <p>最後一種看起來「比較好」，其實只是因為押得少：100 局只押了約 22 次，總下注少，輸得自然少。每押 100 元平均輸的錢，還是在 2.70 元左右。</p>
+
+      <h2>想押紅黑，怎麼玩比較不容易一下輸光？</h2>
+      <p>紅黑是輪盤波動最小的注型之一，但能不能撐久，主要看注額和桌子，而不是看路。</p>
+
+      <h3>1. 先選桌：法式規則 > 歐式 > 美式</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>桌子</th>
+              <th>押紅黑的莊家優勢</th>
+              <th>每注 100 元玩 100 局的期望損失</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>歐式＋法式規則（La Partage／En Prison）</td>
+              <td>1.35%</td>
+              <td>135 元</td>
+            </tr>
+            <tr>
+              <td>歐式（單零）</td>
+              <td>2.70%</td>
+              <td>270 元</td>
+            </tr>
+            <tr>
+              <td>美式（雙零）</td>
+              <td>5.26%</td>
+              <td>526 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>同樣玩紅黑，選錯桌子，期望損失就差到將近 4 倍。</p>
+
+      <h3>2. 固定注額，而且注額要小</h3>
+      <p>注額佔本金越大，越容易在幾次壞運氣裡輸光。我們模擬 20 萬場「本金 1 萬元、押紅黑 100 局、固定注額」，手上的錢不夠押下一注就算輸光：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>每注金額</th>
+              <th>佔本金</th>
+              <th>中途輸光的機率</th>
+              <th>結束時領先</th>
+              <th>平均輸贏</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100 元</td>
+              <td>1%</td>
+              <td>0%</td>
+              <td>35.56%</td>
+              <td>-270 元</td>
+            </tr>
+            <tr>
+              <td>500 元</td>
+              <td>5%</td>
+              <td>7.31%</td>
+              <td>35.76%</td>
+              <td>-1,309 元</td>
+            </tr>
+            <tr>
+              <td>1,000 元</td>
+              <td>10%</td>
+              <td>40.46%</td>
+              <td>33.93%</td>
+              <td>-2,178 元</td>
+            </tr>
+            <tr>
+              <td>2,000 元</td>
+              <td>20%</td>
+              <td>69.83%</td>
+              <td>24.33%</td>
+              <td>-2,846 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>每注 1,000 元，100 局裡有 4 成的機率會輸光 1 萬元本金。每注 100 元，玩 100 局幾乎不可能輸光。</p>
+      <p>本金要帶多少、單注佔幾成、停損怎麼設，可以看「單注金額與停損怎麼設」。</p>
+
+      <h3>3. 不要因為輸了就加碼</h3>
+      <p>連開 8 次黑在 100 局裡有 26.7% 的機率會遇到。這時候想「下一局一定開紅，押大一點」，就是情緒追單。</p>
+      <p>輸了就加倍的倍投法，本質也是這樣，下面的常見問題有說明。</p>
+
+      <h2>本文的數字怎麼算</h2>
+      <p>所有數字都用程式計算。歐式輪盤 37 格，押紅色贏的機率 18/37、輸的機率 19/37；美式 38 格，贏 18/38、輸 20/38。每注金額統一為 100 元。</p>
+      <p>「領先／打平／落後」用二項分布精確計算；「至少出現一次連開 k 次同色」用動態規劃逐局計算，開出 0 會中斷連開；法式規則的 1.35% 是 1/37 的一半。</p>
+      <p>「一場 100 局的真實模擬走勢」是從程式模擬中取出的一場，用來說明典型過程；開出紅黑的位置依歐式輪盤真實號碼顏色判定。連開 5 次紅後的下一局為 1,000 萬局模擬；4 種押法比較與注額比較各為 20 萬場模擬，模擬結果會有小幅隨機誤差。</p>
+
+      <h2>常見問題</h2>
+
+      <h3>輪盤連開 10 次紅的機率多少？</h3>
+      <p>從現在起連開 10 次紅的機率是 0.074%（歐式），大約 1,347 次才會遇到 1 次。但如果看的是一整段時間，玩 1,000 局至少出現一次連開 10 次紅的機率有 31.6%；紅或黑都算的話是 53.3%。看到連開 10 次紅，下一局開紅的機率仍然是 48.65%。</p>
+
+      <h3>押紅黑輸了就加倍，會不會穩贏？</h3>
+      <p>不會。輸了加倍（倍投法、馬丁格爾）常常贏到小錢，但遇到連輸就會一次虧掉之前的獲利；本金 1 萬元、底注 100 元玩 200 局，有 69.06% 的人中途押不起下一注。每押 100 元平均輸 2.70 元這件事不會改變，完整試算可以看<a href="/game/roulette/martingale">輸了加倍的倍投法</a>。</p>
+
+      <h3>開出 0 的時候，押紅黑會怎樣？</h3>
+      <p>一般規則下直接輸掉，押紅、押黑都一樣。如果桌子採用法式規則，La Partage 會退回一半本金，En Prison 則把本金保留到下一局。玩 100 局，至少開出一次 0 的機率是 93.54%，平均會開 2.7 次。</p>
+
+      <h3>單雙、大小和紅黑的機率一樣嗎？</h3>
+      <p>一樣。單雙、大小和紅黑都各涵蓋 18 個號碼、賠率都是 1 賠 1，0 不算單也不算雙、不算大也不算小。所以勝率同樣是歐式 48.65%、美式 47.37%，莊家優勢也同樣是 2.70% 和 5.26%。</p>
+
+      <h3>同時押紅和押黑，是不是就不會輸？</h3>
+      <p>不會贏，而且一定會慢慢輸。開出紅或黑時，一邊贏 100 元、一邊輸 100 元，剛好打平；開出 0 時兩邊都輸，一次輸 200 元。歐式輪盤平均每 37 局開一次 0，這樣押等於只是在付錢給賭場。</p>
+
+      <h2>延伸閱讀</h2>
+      <ul>
+        <li><a href="/game/roulette/payouts">完整輪盤賠率表</a>：每種下注賠多少，和真實機率、莊家優勢一次對照。</li>
+        <li><a href="/game/roulette/winning-system-myth">輪盤必勝法存在嗎</a>：用數學檢驗 5 種常見「必勝」打法。</li>
+      </ul>
+
+      <h2>理性遊戲與法律提醒</h2>
+      <ul>
+        <li>輪盤每一局都是獨立事件，任何下注方式都無法改變莊家優勢；長期下注的期望值是負的。</li>
+        <li>只用輸得起的閒錢娛樂，事先設定停損並嚴格執行；輸錢時不要加碼追回。</li>
+        <li>依中華民國刑法第 266 條，在公共場所、公眾得出入場所，或透過網際網路、電子通訊等方式賭博財物，可處新臺幣 5 萬元以下罰金。本站內容僅供規則與機率教育，不鼓勵、也不推薦任何博弈平台。</li>
+        <li>如果賭博已影響你的生活、工作或家庭，可撥打衛福部 24 小時安心專線 1925，或向各縣市心理衛生中心求助。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
