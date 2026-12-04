@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>輪盤資金控管：本金、單注金額、停損停利怎麼設｜playlogtw-玩局誌</title>
+  <meta name="description" content="輪盤資金控管不會改變期望值，但能決定你最多輸多少、玩多久。本金 1 萬元時單注抓 1%–2%、輸掉一半就離桌，玩 200 局碰到停損的機率從 81% 降到 15% 以下。附單注比例對照表、停利模擬與紀錄表。" />
+  <link rel="canonical" href="https://playlogtw.com/game/roulette/bankroll-management" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="輪盤資金控管：本金、單注金額、停損停利怎麼設｜playlogtw-玩局誌" />
+  <meta property="og:description" content="輪盤資金控管不會改變期望值，但能決定你最多輸多少、玩多久。本金 1 萬元時單注抓 1%–2%、輸掉一半就離桌，玩 200 局碰到停損的機率從 81% 降到 15% 以下。附單注比例對照表、停利模擬與紀錄表。" />
+  <meta property="og:url" content="https://playlogtw.com/game/roulette/bankroll-management" />
+  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "輪盤資金控管：本金、單注金額、停損停利怎麼設",
+        "description": "輪盤資金控管不會改變期望值，但能決定你最多輸多少、玩多久。本金 1 萬元時單注抓 1%–2%、輸掉一半就離桌，玩 200 局碰到停損的機率從 81% 降到 15% 以下。附單注比例對照表、停利模擬與紀錄表。",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://playlogtw.com/game/roulette/bankroll-management"
+        },
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "玩輪盤要帶多少錢？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "帶你全部輸掉也不影響生活的金額，而且只帶這些。金額本身沒有標準答案，重點是單注要配合本金：單注 100 元，本金至少 5,000～10,000 元（單注佔 1%–2%）比較不容易一下子輸光。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "停損設多少比較好？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本站建議設在本金的 50%。輸到一半就離桌，可以把剩下的錢留給下次，也能避開最容易追單的時刻。比較保守的人可以設 30%，但不建議設到 100%（輸光才走）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "贏了要不要繼續？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "達到停利目標就離開比較好。繼續玩不會讓你更容易贏，只會讓總下注金額變大、平均損失跟著增加。以本金 1 萬元、單注 200 元為例，停利 +1,000 元時有 62.19% 的人能帶著獲利離開。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "怎麼知道自己在追單？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "只要「輸了之後押得比計畫大」或「碰到停損還想補錢」，就是在追單。另一個訊號是你開始想著「贏回來」，而不是照計畫下注。發現時先停下來離開桌子，不要在情緒裡做決定。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "本金變少之後，單注要跟著調整嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以照比例調小，但不要調大。例如本金從 1 萬元輸到 7,000 元，單注從 200 元降到 140 元左右，能撐得比較久；反過來輸了就加碼，就是倍投法和情緒追單的做法。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      line-height: 1.28;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+      line-height: 1.35;
+      margin: 42px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin: 26px 0 10px;
+      color: var(--gold);
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    ul, ol {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    blockquote {
+      margin: 22px 0 28px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+    }
+    blockquote p:first-child {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    blockquote ul {
+      margin-bottom: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲總覽</a> / <a href="/game/roulette/">輪盤專區</a> / 輪盤資金控管
+    </div>
+
+    <article>
+      <span class="tag">輪盤 · 資金與策略</span>
+      <h1>輪盤資金控管：本金、單注金額、停損停利怎麼設</h1>
+
+      <p>輪盤資金控管的基本設定是：本金只用輸掉也不影響生活的錢，單注抓本金的 1%–2%，輸掉一半就離桌，再加上停利和時間上限。</p>
+      <p>它不會讓你長期贏錢，但能控制你最多輸多少、能玩多久。以本金 1 萬元押紅黑、玩 200 局為例，單注 1,000 元有 81.49% 的機率中途碰到停損；改成單注 200 元，降到 14.31%。</p>
+      <p>還不熟悉規則的話，可以先看<a href="/game/roulette/how-to-play">輪盤怎麼玩</a>。</p>
+
+      <blockquote>
+        <p>重點整理</p>
+        <ul>
+          <li>每押 100 元，歐式輪盤長期平均輸 2.70 元；資金控管改變不了這個數字，只能控制輸的速度和上限。</li>
+          <li>單注佔本金的比例越大，波動越大：1 萬元本金單注 10%，輸到一半的局數中位數只有 41 局；單注 1% 是 1,357 局。</li>
+          <li>停損建議設在本金的 50%，碰到就離桌，當天不補錢。</li>
+          <li>停利能提高「帶著獲利離開」的機率：停利 +1,000 元時有 62.19% 的人先達標；但平均結果仍然是輸。</li>
+          <li>期望損失跟局數成正比，時間上限是最直接的減損方法。</li>
+        </ul>
+      </blockquote>
+
+      <h2>一句話結論：資金控管不會改變期望值，但能控制你最多輸多少</h2>
+      <p>資金控管管的是「輸的上限和速度」，不是「輸贏的平均」。</p>
+      <p>歐式輪盤每一注的莊家優勢都是 2.70%（<strong>莊家優勢</strong>＝每下注 100 元，長期平均被賭場拿走的金額）。不管你怎麼分配資金，總期望損失＝總下注金額 × 2.70%。</p>
+      <p>所以資金控管真正能做的只有三件事：</p>
+      <ol>
+        <li><strong>限制單次最多輸多少</strong>（本金＋停損）</li>
+        <li><strong>降低一下子輸光的機率</strong>（單注比例）</li>
+        <li><strong>減少總下注金額</strong>（停利＋時間上限）</li>
+      </ol>
+      <p>期望值怎麼算、為什麼加總永遠是負的，可以看<a href="/game/roulette/probability">輪盤期望值怎麼算</a>。</p>
+
+      <h2>步驟 1：決定娛樂預算（只用輸了也不影響生活的錢）</h2>
+      <p>本金就是你這次「最多願意輸掉」的錢，要在上桌前決定好。</p>
+      <p>判斷方式很簡單：把這筆錢當成看一場演唱會或吃一頓大餐的花費。全部輸掉，下個月的房租、生活費、還款都不受影響，才是合適的本金。</p>
+
+      <h3>本金的 3 個規則</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>規則</th>
+              <th>怎麼做</th>
+              <th>為什麼</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>上桌前決定</td>
+              <td>出門前就決定好金額，不在現場臨時加</td>
+              <td>現場情緒會讓你高估「再一點就贏回來」</td>
+            </tr>
+            <tr>
+              <td>只帶本金</td>
+              <td>只換本金的籌碼，信用卡、提款卡留在家</td>
+              <td>補錢的動作越麻煩，越不容易衝動追單</td>
+            </tr>
+            <tr>
+              <td>不借錢、不挪用</td>
+              <td>不用借款、生活費、存款當本金</td>
+              <td>用不能輸的錢下注，判斷會跟著走樣</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>本文以下的例子都以<strong>本金 1 萬元</strong>計算，你可以依自己的金額等比例換算。</p>
+
+      <h2>步驟 2：單注金額＝本金的 1%–5%</h2>
+      <p>單注越大，波動越大，越容易在幾十局內就碰到停損。</p>
+      <p>下表是本金 1 萬元、每局押紅黑（1 賠 1）、停損設在輸掉 5,000 元的模擬結果：</p>
+
+      <h3>不同單注比例的對照（本金 1 萬元、停損 5,000 元）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>單注</th>
+              <th>佔本金</th>
+              <th>每局平均輸</th>
+              <th>玩 200 局平均輸（理論值）</th>
+              <th>200 局內碰到停損</th>
+              <th>輸到停損的局數（中位數）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100 元</td>
+              <td>1%</td>
+              <td>2.70 元</td>
+              <td>541 元</td>
+              <td>0.14%</td>
+              <td>1,357 局</td>
+            </tr>
+            <tr>
+              <td>200 元</td>
+              <td>2%</td>
+              <td>5.41 元</td>
+              <td>1,081 元</td>
+              <td>14.31%</td>
+              <td>541 局</td>
+            </tr>
+            <tr>
+              <td>500 元</td>
+              <td>5%</td>
+              <td>13.51 元</td>
+              <td>2,703 元</td>
+              <td>61.06%</td>
+              <td>136 局</td>
+            </tr>
+            <tr>
+              <td>1,000 元</td>
+              <td>10%</td>
+              <td>27.03 元</td>
+              <td>5,405 元</td>
+              <td>81.49%</td>
+              <td>41 局</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>中位數</strong>＝把所有人的結果排隊，站在正中間那個人的數字。</p>
+      <p>「200 局平均輸」是不設停損時的理論值。單注 500 元以上，多數人會在 200 局內先碰到停損離桌，實際玩不到 200 局。</p>
+
+      <h3>單注越大，200 局後的落差越大</h3>
+      <p>同樣押紅黑、玩 200 局（不設停損），9 成的人結果會落在以下範圍：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>單注</th>
+              <th>200 局後的輸贏範圍（90% 的人）</th>
+              <th>結束時領先的機率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100 元</td>
+              <td>輸 2,800 元～贏 1,800 元</td>
+              <td>32.51%</td>
+            </tr>
+            <tr>
+              <td>200 元</td>
+              <td>輸 5,600 元～贏 3,600 元</td>
+              <td>32.51%</td>
+            </tr>
+            <tr>
+              <td>500 元</td>
+              <td>輸 14,000 元～贏 9,000 元</td>
+              <td>32.51%</td>
+            </tr>
+            <tr>
+              <td>1,000 元</td>
+              <td>輸 28,000 元～贏 18,000 元</td>
+              <td>32.51%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>注意最右欄：不管押多大，領先的機率都一樣是 32.51%。單注大小不會改變你贏的機率，只會放大輸贏的金額。</p>
+
+      <h3>怎麼選單注比例？</h3>
+      <ul>
+        <li><strong>想玩久一點、波動小</strong>：1%（1 萬元本金押 100 元）</li>
+        <li><strong>一般建議</strong>：1%–2%</li>
+        <li><strong>最多不超過 5%</strong>：超過 5%，玩一個晚上很可能就碰到停損</li>
+      </ul>
+      <p>注型也會影響波動。同樣每注 100 元、玩 200 局，押紅黑碰到停損的機率是 0.14%，改押單號（35 賠 1）卻有 56.83%，因為單號大多數時候都不中。各注型的賠率與波動差異，可以看<a href="/game/roulette/payouts">完整輪盤賠率表</a>。</p>
+
+      <h2>步驟 3：設停損（輸掉本金 50% 就離桌）</h2>
+      <p>停損是資金控管裡最重要的一條：碰到就走，沒有例外。</p>
+      <p>本站建議把停損設在本金的 50%。以 1 萬元本金為例，手上剩 5,000 元時就離桌。</p>
+
+      <h3>為什麼是 50%，而不是輸光再走？</h3>
+      <ul>
+        <li><strong>留一半給下次</strong>：同樣 1 萬元，可以分成兩次娛樂，而不是一晚輸光。</li>
+        <li><strong>輸到一半時最容易追單</strong>：這時候想「再押大一點就回本」的衝動最強，提早離場可以避開。</li>
+        <li><strong>把最壞情況說清楚</strong>：你知道今天最多輸 5,000 元，下注時比較不會被情緒帶走。</li>
+      </ul>
+
+      <h3>執行停損的 3 個做法</h3>
+      <ol>
+        <li><strong>上桌前寫下停損金額</strong>，例如手機備忘錄寫「剩 5,000 離開」。</li>
+        <li><strong>把停損那一半分開放</strong>：籌碼分兩堆，或只先換 5,000 元籌碼。</li>
+        <li><strong>碰到停損當天不再補錢</strong>，也不換別張桌子「換手氣」。</li>
+      </ol>
+
+      <h2>步驟 4：設停利與時間上限</h2>
+      <p>停利和時間上限的作用相同：讓你少玩幾局，總下注金額變小，平均損失就跟著變小。</p>
+
+      <h3>停利：贏到多少就走？</h3>
+      <p>停利目標越低，越容易達成。下表是本金 1 萬元、單注 200 元、停損 5,000 元、最多玩 200 局的模擬：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>停利目標</th>
+              <th>先達到停利離桌</th>
+              <th>碰到停損離桌</th>
+              <th>平均玩幾局</th>
+              <th>平均淨輸贏</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>+1,000 元（本金 10%）</td>
+              <td>62.19%</td>
+              <td>11.94%</td>
+              <td>98 局</td>
+              <td>-529 元</td>
+            </tr>
+            <tr>
+              <td>+2,000 元（本金 20%）</td>
+              <td>35.55%</td>
+              <td>14.05%</td>
+              <td>150 局</td>
+              <td>-816 元</td>
+            </tr>
+            <tr>
+              <td>+3,000 元（本金 30%）</td>
+              <td>18.56%</td>
+              <td>14.30%</td>
+              <td>175 局</td>
+              <td>-936 元</td>
+            </tr>
+            <tr>
+              <td>+5,000 元（本金 50%）</td>
+              <td>3.73%</td>
+              <td>14.33%</td>
+              <td>189 局</td>
+              <td>-1,016 元</td>
+            </tr>
+            <tr>
+              <td>不設停利</td>
+              <td>—</td>
+              <td>14.31%</td>
+              <td>192 局</td>
+              <td>-1,029 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>停利 +1,000 元時，平均輸的錢大約是不設停利的一半。原因不是停利「打敗」了莊家優勢，而是平均少玩了將近 100 局。</p>
+      <p>本站建議停利設在本金的 10%–20%。達標就離桌，不要「再玩幾局看看」。</p>
+
+      <h3>時間上限：期望損失跟局數成正比</h3>
+      <p>一樣是本金 1 萬元、單注 200 元、停損 5,000 元，只改變玩的局數：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>玩幾局</th>
+              <th>平均淨輸贏</th>
+              <th>結束時領先</th>
+              <th>碰到停損</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>50 局</td>
+              <td>-266 元</td>
+              <td>37.04%</td>
+              <td>0.06%</td>
+            </tr>
+            <tr>
+              <td>100 局</td>
+              <td>-525 元</td>
+              <td>35.83%</td>
+              <td>2.32%</td>
+            </tr>
+            <tr>
+              <td>200 局</td>
+              <td>-1,029 元</td>
+              <td>32.68%</td>
+              <td>14.31%</td>
+            </tr>
+            <tr>
+              <td>400 局</td>
+              <td>-1,834 元</td>
+              <td>27.29%</td>
+              <td>38.23%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>局數加倍，平均損失大約也加倍，領先的機率則越來越低。</p>
+      <p>假設你一小時大約玩 40 局（實際依桌況、人數和線上或實體而不同），玩 1 小時和玩 5 小時，平均損失就差了 5 倍。上桌前設好鬧鐘，時間到就離開。</p>
+
+      <h2>步驟 5：每局記錄，結束後檢討</h2>
+      <p>記錄不會讓你贏，但能讓你看清楚自己有沒有照計畫走。</p>
+
+      <h3>每局紀錄表範本</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>局數</th>
+              <th>下注位置</th>
+              <th>下注金額</th>
+              <th>開出號碼</th>
+              <th>輸贏</th>
+              <th>剩餘本金</th>
+              <th>備註（情緒、是否照計畫）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>紅</td>
+              <td>200</td>
+              <td>17 黑</td>
+              <td>-200</td>
+              <td>9,800</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>紅</td>
+              <td>200</td>
+              <td>3 紅</td>
+              <td>+200</td>
+              <td>10,000</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>紅</td>
+              <td>200</td>
+              <td>0</td>
+              <td>-200</td>
+              <td>9,800</td>
+              <td>開 0，紅黑都輸</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>結束後問自己 4 個問題</h3>
+      <ol>
+        <li>有沒有照計畫的單注金額下注？</li>
+        <li>有沒有在停損或停利時離開？</li>
+        <li>有沒有哪一注是因為「想贏回來」才押的？</li>
+        <li>實際玩了幾局？跟計畫差多少？</li>
+      </ol>
+      <p>只要有一題答「沒有」，下次就先把那一條做到，再談其他。</p>
+
+      <h2>情緒追單的警訊與應對</h2>
+      <p>資金控管最常失敗的地方不是計畫，而是輸錢之後沒照計畫走。</p>
+      <p><strong>情緒追單</strong>＝輸錢後為了贏回來，臨時加大押注或延長時間。這正是倍投法的想法，它的風險可以看<a href="/game/roulette/martingale">倍投法為什麼會爆掉</a>。</p>
+
+      <h3>你可能正在追單的 5 個警訊</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>警訊</th>
+              <th>應對方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>輸了之後，下一注比計畫的大</td>
+              <td>立刻回到原本的單注金額；做不到就離桌</td>
+            </tr>
+            <tr>
+              <td>腦中想的是「贏回來」，不是「這局押多少」</td>
+              <td>先暫停 10 分鐘，離開桌子</td>
+            </tr>
+            <tr>
+              <td>碰到停損後想補錢「再試一次」</td>
+              <td>照步驟 3 離桌，今天結束</td>
+            </tr>
+            <tr>
+              <td>覺得「連輸這麼多，下一局該贏了」</td>
+              <td>每局都是獨立的，紅色機率永遠是 18/37</td>
+            </tr>
+            <tr>
+              <td>超過預定時間還沒離開</td>
+              <td>時間一到就離開，不論輸贏</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>如果追單的情況反覆發生，代表這已經不只是資金控管的問題，可以參考文末的求助資源。</p>
+
+      <h2>本文的數字怎麼算</h2>
+      <p>所有數字都用程式計算。歐式輪盤 37 格，押紅黑贏的機率 18/37、輸的機率 19/37，贏了 1 賠 1；押單號贏的機率 1/37，贏了 35 賠 1。</p>
+      <p>「每局平均輸」「200 局平均輸」為理論期望值（單注 × 局數 × 1/37）；「200 局後的輸贏範圍」與「領先機率」用二項分布直接計算。</p>
+      <p>其他數字為蒙地卡羅模擬：本金 10,000 元，每局押同樣金額，累計輸到 5,000 元（停損）或贏到停利目標即停止。固定局數的情境每種 20 萬場；「輸到停損的局數」不設局數上限，每種 5 萬場。同一情境在不同表格中使用同一組模擬結果，模擬結果會有小幅隨機誤差。</p>
+
+      <h2>常見問題</h2>
+
+      <h3>玩輪盤要帶多少錢？</h3>
+      <p>帶你全部輸掉也不影響生活的金額，而且只帶這些。金額本身沒有標準答案，重點是單注要配合本金：單注 100 元，本金至少 5,000～10,000 元（單注佔 1%–2%）比較不容易一下子輸光。</p>
+
+      <h3>停損設多少比較好？</h3>
+      <p>本站建議設在本金的 50%。輸到一半就離桌，可以把剩下的錢留給下次，也能避開最容易追單的時刻。比較保守的人可以設 30%，但不建議設到 100%（輸光才走）。</p>
+
+      <h3>贏了要不要繼續？</h3>
+      <p>達到停利目標就離開比較好。繼續玩不會讓你更容易贏，只會讓總下注金額變大、平均損失跟著增加。以本金 1 萬元、單注 200 元為例，停利 +1,000 元時有 62.19% 的人能帶著獲利離開。</p>
+
+      <h3>怎麼知道自己在追單？</h3>
+      <p>只要「輸了之後押得比計畫大」或「碰到停損還想補錢」，就是在追單。另一個訊號是你開始想著「贏回來」，而不是照計畫下注。發現時先停下來離開桌子，不要在情緒裡做決定。</p>
+
+      <h3>本金變少之後，單注要跟著調整嗎？</h3>
+      <p>可以照比例調小，但不要調大。例如本金從 1 萬元輸到 7,000 元，單注從 200 元降到 140 元左右，能撐得比較久；反過來輸了就加碼，就是倍投法和情緒追單的做法。</p>
+
+      <h2>延伸閱讀</h2>
+      <ul>
+        <li>更多降低損失的輪盤技巧：選桌、注型、記錄等上桌前可以做的 7 件事。</li>
+        <li><a href="/game/roulette/red-black">押紅黑的真實勝率</a>：為什麼不是 50%，玩 100 局會發生什麼。</li>
+      </ul>
+
+      <h2>理性遊戲與法律提醒</h2>
+      <ul>
+        <li>輪盤每一局都是獨立事件，任何下注方式都無法改變莊家優勢；長期下注的期望值是負的。</li>
+        <li>只用輸得起的閒錢娛樂，事先設定停損並嚴格執行；輸錢時不要加碼追回。</li>
+        <li>依中華民國刑法第 266 條，在公共場所、公眾得出入場所，或透過網際網路、電子通訊等方式賭博財物，可處新臺幣 5 萬元以下罰金。本站內容僅供規則與機率教育，不鼓勵、也不推薦任何博弈平台。</li>
+        <li>如果賭博已影響你的生活、工作或家庭，可撥打衛福部 24 小時安心專線 1925，或向各縣市心理衛生中心求助。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
