@@ -19,7 +19,7 @@
   <meta property="og:title" content="輪盤機率怎麼算？3 個公式看懂勝率、期望值與連輸機率｜playlogtw-玩局誌" />
   <meta property="og:description" content="輪盤機率怎麼算？中獎機率＝涵蓋號碼數÷總格數，押紅黑歐式 48.65%；每押 100 元期望值是 -2.70 元；連輸 5 次機率 3.57%。附實算例、Excel 公式與 100 萬局模擬驗證。" />
   <meta property="og:url" content="https://playlogtw.com/game/roulette/probability" />
-  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
 
   <script type="application/ld+json">
   {
