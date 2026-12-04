@@ -19,7 +19,7 @@
   <meta property="og:title" content="輪盤倍投法（馬丁格爾）會贏嗎？連輸機率與本金試算｜playlogtw-玩局誌" />
   <meta property="og:description" content="輪盤倍投法短期常贏小錢，長期不會贏：每押 100 元平均仍輸 2.70 元。1 萬元本金玩 200 局，69.06% 的人中途撐不住。附連輸機率表、本金需求表、桌限試算與 20 萬場模擬。" />
   <meta property="og:url" content="https://playlogtw.com/game/roulette/martingale" />
-  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
 
   <script type="application/ld+json">
   {
@@ -34,7 +34,7 @@
           "@id": "https://playlogtw.com/game/roulette/martingale"
         },
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-03"
+        "dateModified": "2026-12-04"
       },
       {
         "@type": "FAQPage",
@@ -424,7 +424,7 @@
       </div>
 
       <p>不管在第幾注贏，一輪結束都只淨賺 1 個底注（100 元）。押到第 7 注時，你是冒 6,400 元的風險去贏 100 元。</p>
-      <p>押紅色的勝率不是 50%：歐式輪盤是 48.65%，美式是 47.37%，因為開出 0（或 00）時紅黑都輸。詳細可以看「押紅黑的真實勝率」。</p>
+      <p>押紅色的勝率不是 50%：歐式輪盤是 48.65%，美式是 47.37%，因為開出 0（或 00）時紅黑都輸。詳細可以看<a href="/game/roulette/red-black">押紅黑的真實勝率</a>。</p>
 
       <h2>連輸幾次就撐不住？本金需求表</h2>
       <p>連輸次數一多，需要的錢就以 2 的次方暴增。</p>
@@ -585,7 +585,7 @@
       </div>
 
       <p>玩 200 局，有 84.4% 的機率會遇到一次連輸 6 次，正好是 1 萬元本金撐不住的那一刻。美式輪盤更高：200 局遇到連輸 6 次的機率是 87.9%。</p>
-      <p>連輸是怎麼算出來的、自己要怎麼算，可以看本文末的延伸閱讀「輪盤機率怎麼算」。</p>
+      <p>連輸是怎麼算出來的、自己要怎麼算，可以看<a href="/game/roulette/probability">輪盤機率怎麼算</a>。</p>
 
       <h2>本金 1 萬元實測：倍投會贏多少次小錢、哪一刻爆掉？</h2>
       <p>這是本文的模擬：歐式輪盤、本金 10,000 元、底注 100 元、押紅色。「撐不住」是指手上的錢不夠押下一注，只能被迫停止。</p>
@@ -808,7 +808,7 @@
       </div>
 
       <p>目標設越高，越可能先撐不住；撐不住的那一群平均輸 5,400～6,000 元。</p>
-      <p>本金該帶多少、單注佔本金幾成、停損比例怎麼抓，請看「停損與單注金額怎麼設」。</p>
+      <p>本金該帶多少、單注佔本金幾成、停損比例怎麼抓，請看<a href="/game/roulette/bankroll-management">輪盤資金控管</a>。</p>
 
       <h2>本文的數字怎麼算</h2>
       <p>所有數字都用程式計算。歐式輪盤 37 格，押紅色贏的機率 18/37、輸的機率 19/37；美式 38 格，贏 18/38、輸 20/38。</p>
@@ -834,8 +834,8 @@
 
       <h2>延伸閱讀</h2>
       <ul>
-        <li>輪盤機率怎麼算：3 個公式自己算勝率、期望值與連輸機率。</li>
-        <li>能降低損失的輪盤技巧：不靠下注系統，上桌前真正能做的 7 件事。</li>
+        <li><a href="/game/roulette/probability">輪盤機率怎麼算</a>：3 個公式自己算勝率、期望值與連輸機率。</li>
+        <li><a href="/game/roulette/tips">能降低損失的輪盤技巧</a>：不靠下注系統，上桌前真正能做的 7 件事。</li>
       </ul>
 
       <h2>理性遊戲與法律提醒</h2>
