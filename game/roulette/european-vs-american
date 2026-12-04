@@ -19,7 +19,7 @@
   <meta property="og:title" content="歐式輪盤和美式輪盤差別：莊家優勢 2.70% vs 5.26%｜playlogtw-玩局誌" />
   <meta property="og:description" content="歐式輪盤只有 1 個 0，美式多了 00，莊家優勢從 2.70% 變成 5.26%，將近 2 倍。每注 100 元玩 1,000 局，美式平均多輸 2,560 元。附法式規則 1.35% 與 1 萬元本金三種輪盤實算。" />
   <meta property="og:url" content="https://playlogtw.com/game/roulette/european-vs-american" />
-  <meta property="og:image" content="https://playlogtw.com/playlogtw-favicon.png" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
 
   <script type="application/ld+json">
   {
@@ -34,7 +34,7 @@
           "@id": "https://playlogtw.com/game/roulette/european-vs-american"
         },
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-03"
+        "dateModified": "2026-12-04"
       },
       {
         "@type": "FAQPage",
@@ -577,7 +577,7 @@
         <li><strong>En Prison（入獄）</strong>：開 0 時，平注先「關起來」留到下一局。下一局押中就原數退回（不賺），沒中才輸掉。</li>
       </ul>
       <p>兩種規則都讓平注的莊家優勢從 2.70% 降到約 1.35%，剛好減半。單號、分注、打、欄等其他注型不受影響，仍是 2.70%。</p>
-      <p>如果你只押紅黑、單雙、大小，有法式規則的桌子是最划算的選擇。更多實際可以做的事，請看「能降低損失的輪盤技巧」。</p>
+      <p>如果你只押紅黑、單雙、大小，有法式規則的桌子是最划算的選擇。更多實際可以做的事，請看<a href="/game/roulette/tips">能降低損失的輪盤技巧</a>。</p>
 
       <h2>美式輪盤最該避開的下注：五號注 7.89%</h2>
       <p>美式桌上有一種歐式沒有的下注：同時押 0、00、1、2、3 五個號碼，稱為五號注（Top Line／Basket）。</p>
@@ -640,15 +640,15 @@
       <p>主要是因為美國的賭場以雙零輪盤為主，很多人沒得選，或根本不知道兩種有差。玩法和賠率看起來完全一樣，差距只有算過才看得出來；有得選時，歐式或法式長期損失都比較少。</p>
 
       <h3>線上輪盤多半是哪一種？</h3>
-      <p>常見歐式、美式、法式都有，不能只看遊戲名稱，要看輪盤和桌面上有沒有 00。另外，線上輪盤的公正性和台灣的法律風險是另一個問題，請看「線上輪盤是真的嗎」。</p>
+      <p>常見歐式、美式、法式都有，不能只看遊戲名稱，要看輪盤和桌面上有沒有 00。另外，線上輪盤的公正性和台灣的法律風險是另一個問題，請看<a href="/game/roulette/online-roulette">線上輪盤是真的嗎</a>。</p>
 
       <h3>00 算哪一種顏色？</h3>
       <p>00 和 0 一樣是綠色，不算紅也不算黑，也不算單雙或大小。開出 00 時，押紅黑、單雙、大小、打、欄全部算輸，只有押中 00 本身（或包含 00 的分注、五號注）才會贏。</p>
 
       <h2>延伸閱讀</h2>
       <ul>
-        <li>輪盤押紅黑的真實勝率：歐式 48.65%、美式 47.37%，玩 10／100／1,000 局實際會發生什麼。</li>
-        <li>輪盤資金控管：本金、單注金額、停損停利怎麼設，控制你最多輸多少。</li>
+        <li><a href="/game/roulette/red-black">輪盤押紅黑的真實勝率</a>：歐式 48.65%、美式 47.37%，玩 10／100／1,000 局實際會發生什麼。</li>
+        <li><a href="/game/roulette/bankroll-management">輪盤資金控管</a>：本金、單注金額、停損停利怎麼設，控制你最多輸多少。</li>
       </ul>
 
       <h2>理性遊戲與法律提醒</h2>
