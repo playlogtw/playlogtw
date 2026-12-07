@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照｜playlogtw-玩局誌</title>
-  <meta name="description" content="輪盤單號 35 賠 1、紅黑 1 賠 1，但歐式輪盤每種下注的莊家優勢都是 2.70%，美式是 5.26%。一張表對照所有注型的賠率、真實中獎機率與莊家優勢，附派彩實例與波動比較。" />
+  <meta name="description" content="輪盤單號 35 賠 1、紅黑 1 賠 1，歐式輪盤每種下注莊家優勢皆為 2.70%，美式為 5.26%（五號注 7.89%）。完整對照所有注型賠率、中獎機率、100 元派彩實例與輸贏起伏。" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://playlogtw.com/game/roulette/payouts" />
 
   <!-- Favicon 與品牌圖示 -->
@@ -14,27 +15,51 @@
   <meta name="theme-color" content="#0b1120" />
 
   <!-- Open Graph 社群預覽 -->
+  <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="playlogtw-玩局誌" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照｜playlogtw-玩局誌" />
-  <meta property="og:description" content="輪盤單號 35 賠 1、紅黑 1 賠 1，但歐式輪盤每種下注的莊家優勢都是 2.70%，美式是 5.26%。一張表對照所有注型的賠率、真實中獎機率與莊家優勢，附派彩實例與波動比較。" />
+  <meta property="og:description" content="輪盤單號 35 賠 1、紅黑 1 賠 1，歐式輪盤每種下注莊家優勢皆為 2.70%，美式為 5.26%（五號注 7.89%）。完整對照所有注型賠率、中獎機率、100 元派彩實例與輸贏起伏。" />
   <meta property="og:url" content="https://playlogtw.com/game/roulette/payouts" />
-  <meta property="og:image" content="https://playlogtw-favicon.png" />
+  <meta property="og:image" content="https://playlogtw-logo.png" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://playlogtw.com/" },
+          { "@type": "ListItem", "position": 2, "name": "遊戲總覽", "item": "https://playlogtw.com/game/" },
+          { "@type": "ListItem", "position": 3, "name": "輪盤專區", "item": "https://playlogtw.com/game/roulette/" },
+          { "@type": "ListItem", "position": 4, "name": "輪盤賠率表", "item": "https://playlogtw.com/game/roulette/payouts" }
+        ]
+      },
+      {
         "@type": "Article",
         "headline": "輪盤賠率表：每種下注賠多少？真實機率與莊家優勢一次對照",
-        "description": "輪盤單號 35 賠 1、紅黑 1 賠 1，但歐式輪盤每種下注的莊家優勢都是 2.70%，美式是 5.26%。一張表對照所有注型的賠率、真實中獎機率與莊家優勢，附派彩實例與波動比較。",
+        "description": "輪盤單號 35 賠 1、紅黑 1 賠 1，歐式輪盤每種下注莊家優勢皆為 2.70%，美式為 5.26%（五號注 7.89%）。完整對照所有注型賠率、中獎機率、100 元派彩實例與輸贏起伏。",
+        "image": "https://playlogtw.com/playlogtw-logo.png",
+        "author": {
+          "@type": "Organization",
+          "name": "playlogtw-玩局誌",
+          "url": "https://playlogtw.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "playlogtw-玩局誌",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://playlogtw.com/playlogtw-logo.png"
+          }
+        },
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": "https://playlogtw.com/game/roulette/payouts"
         },
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-04"
+        "dateModified": "2026-12-07"
       },
       {
         "@type": "FAQPage",
@@ -294,6 +319,7 @@
     .table-wrap {
       width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin: 18px 0 22px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -309,6 +335,7 @@
       padding: 11px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
     th {
       background: var(--surface-2);
@@ -316,6 +343,11 @@
     }
     tr:last-child td {
       border-bottom: none;
+    }
+    .table-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: -10px 0 18px;
     }
     footer {
       border-top: 1px solid var(--border);
@@ -463,6 +495,7 @@
           </tbody>
         </table>
       </div>
+      <p class="table-hint">手機瀏覽時表格可左右滑動查看完整欄位。</p>
 
       <p>如果你玩的是法式規則（La Partage／En Prison），開出 0 時紅黑、單雙、大小會退回一半或保留，這三種平注的莊家優勢降到 1.35%，其他注型仍是 2.70%。</p>
       <p>剛接觸輪盤、還不清楚各注型籌碼放哪裡，可以先看<a href="/game/roulette/how-to-play">輪盤新手規則</a>。</p>
@@ -679,94 +712,95 @@
           <thead>
             <tr>
               <th>注型</th>
+              <th>100 局期望損失</th>
+              <th>100 局輸贏的典型起伏</th>
+              <th>玩 100 局後領先的機率</th>
               <th>中獎機率</th>
               <th>中獎時淨贏</th>
               <th>平均幾局中一次</th>
               <th>連續 20 局都沒中</th>
-              <th>玩 100 局後領先的機率</th>
-              <th>100 局輸贏的典型起伏</th>
-              <th>100 局期望損失</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>單號</td>
+              <td>270 元</td>
+              <td>±5,838 元</td>
+              <td>50.94%</td>
               <td>2.70%</td>
               <td>3,500 元</td>
               <td>37 局</td>
               <td>57.81%</td>
-              <td>50.94%</td>
-              <td>±5,838 元</td>
-              <td>270 元</td>
             </tr>
             <tr>
               <td>分注</td>
+              <td>270 元</td>
+              <td>±4,070 元</td>
+              <td>45.67%</td>
               <td>5.41%</td>
               <td>1,700 元</td>
               <td>18.5 局</td>
               <td>32.91%</td>
-              <td>45.67%</td>
-              <td>±4,070 元</td>
-              <td>270 元</td>
             </tr>
             <tr>
               <td>街注</td>
+              <td>270 元</td>
+              <td>±3,276 元</td>
+              <td>42.31%</td>
               <td>8.11%</td>
               <td>1,100 元</td>
               <td>12.3 局</td>
               <td>18.43%</td>
-              <td>42.31%</td>
-              <td>±3,276 元</td>
-              <td>270 元</td>
             </tr>
             <tr>
               <td>角注</td>
+              <td>270 元</td>
+              <td>±2,795 元</td>
+              <td>39.67%</td>
               <td>10.81%</td>
               <td>800 元</td>
               <td>9.2 局</td>
               <td>10.14%</td>
-              <td>39.67%</td>
-              <td>±2,795 元</td>
-              <td>270 元</td>
             </tr>
             <tr>
               <td>線注</td>
+              <td>270 元</td>
+              <td>±2,212 元</td>
+              <td>45.72%</td>
               <td>16.22%</td>
               <td>500 元</td>
               <td>6.2 局</td>
               <td>2.91%</td>
-              <td>45.72%</td>
-              <td>±2,212 元</td>
-              <td>270 元</td>
             </tr>
             <tr>
               <td>打、欄</td>
+              <td>270 元</td>
+              <td>±1,404 元</td>
+              <td>40.53%</td>
               <td>32.43%</td>
               <td>200 元</td>
               <td>3.1 局</td>
               <td>0.04%</td>
-              <td>40.53%</td>
-              <td>±1,404 元</td>
-              <td>270 元</td>
             </tr>
             <tr>
               <td>紅黑等平注</td>
+              <td>270 元</td>
+              <td>±1,000 元</td>
+              <td>35.53%（另 7.67% 打平）</td>
               <td>48.65%</td>
               <td>100 元</td>
               <td>2.1 局</td>
               <td>幾乎 0</td>
-              <td>35.53%（另 7.67% 打平）</td>
-              <td>±1,000 元</td>
-              <td>270 元</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p class="table-hint">手機瀏覽時表格可左右滑動查看完整欄位。</p>
 
       <p>「典型起伏」是 100 局結束時輸贏的標準差，可以理解成：多數人的結果會落在「平均輸 270 元」上下這個範圍內。</p>
       <p>從表裡可以看出三件事：</p>
       <ul>
-        <li><strong>最右欄全部一樣</strong>：不管押哪裡，玩 100 局平均都輸 270 元。</li>
+        <li><strong>期望損失全部一樣</strong>：不管押哪裡，玩 100 局平均都輸 270 元。</li>
         <li><strong>單號領先機率最高，但也最容易一路空手</strong>：100 局後有 50.94% 機率領先（只要中 3 次以上），但有 57.81% 的機率連續 20 局都沒中。</li>
         <li><strong>平注最平穩</strong>：起伏只有單號的約 1/6，比較不會一下子輸光，但要靠它大贏也很難。</li>
       </ul>
