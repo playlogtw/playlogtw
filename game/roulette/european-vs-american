@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>歐式輪盤和美式輪盤差別：莊家優勢 2.70% vs 5.26%｜playlogtw-玩局誌</title>
   <meta name="description" content="歐式輪盤只有 1 個 0，美式多了 00，莊家優勢從 2.70% 變成 5.26%，將近 2 倍。每注 100 元玩 1,000 局，美式平均多輸 2,560 元。附法式規則 1.35% 與 1 萬元本金三種輪盤實算。" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://playlogtw.com/game/roulette/european-vs-american" />
 
   <!-- Favicon 與品牌圖示 -->
@@ -14,27 +15,51 @@
   <meta name="theme-color" content="#0b1120" />
 
   <!-- Open Graph 社群預覽 -->
+  <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="playlogtw-玩局誌" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="歐式輪盤和美式輪盤差別：莊家優勢 2.70% vs 5.26%｜playlogtw-玩局誌" />
   <meta property="og:description" content="歐式輪盤只有 1 個 0，美式多了 00，莊家優勢從 2.70% 變成 5.26%，將近 2 倍。每注 100 元玩 1,000 局，美式平均多輸 2,560 元。附法式規則 1.35% 與 1 萬元本金三種輪盤實算。" />
   <meta property="og:url" content="https://playlogtw.com/game/roulette/european-vs-american" />
-  <meta property="og:image" content="https://playlogtw-favicon.png" />
+  <meta property="og:image" content="https://playlogtw.com/playlogtw-logo.png" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://playlogtw.com/" },
+          { "@type": "ListItem", "position": 2, "name": "遊戲總覽", "item": "https://playlogtw.com/game/" },
+          { "@type": "ListItem", "position": 3, "name": "輪盤專區", "item": "https://playlogtw.com/game/roulette/" },
+          { "@type": "ListItem", "position": 4, "name": "歐式輪盤和美式輪盤差別", "item": "https://playlogtw.com/game/roulette/european-vs-american" }
+        ]
+      },
+      {
         "@type": "Article",
         "headline": "歐式輪盤和美式輪盤差別：莊家優勢 2.70% vs 5.26%",
         "description": "歐式輪盤只有 1 個 0，美式多了 00，莊家優勢從 2.70% 變成 5.26%，將近 2 倍。每注 100 元玩 1,000 局，美式平均多輸 2,560 元。附法式規則 1.35% 與 1 萬元本金三種輪盤實算。",
+        "image": "https://playlogtw.com/playlogtw-logo.png",
+        "author": {
+          "@type": "Organization",
+          "name": "playlogtw-玩局誌",
+          "url": "https://playlogtw.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "playlogtw-玩局誌",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://playlogtw.com/playlogtw-logo.png"
+          }
+        },
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": "https://playlogtw.com/game/roulette/european-vs-american"
         },
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-04"
+        "dateModified": "2026-12-07"
       },
       {
         "@type": "FAQPage",
@@ -294,6 +319,7 @@
     .table-wrap {
       width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin: 18px 0 22px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -309,6 +335,7 @@
       padding: 11px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
     th {
       background: var(--surface-2);
@@ -316,6 +343,11 @@
     }
     tr:last-child td {
       border-bottom: none;
+    }
+    .table-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: -10px 0 18px;
     }
     footer {
       border-top: 1px solid var(--border);
@@ -455,6 +487,7 @@
           </tbody>
         </table>
       </div>
+      <p class="table-hint">手機瀏覽時表格可左右滑動查看完整欄位。</p>
 
       <p>號碼排列順序不會影響機率，每一格開出的機會都一樣，只是方便你辨認輪盤種類。</p>
       <p>想看每一種注型在兩種輪盤上的完整機率，請看<a href="/game/roulette/payouts">各種下注的完整賠率表</a>。</p>
@@ -506,6 +539,7 @@
           </tbody>
         </table>
       </div>
+      <p class="table-hint">手機瀏覽時表格可左右滑動查看完整欄位。</p>
 
       <p>這是「平均」，不代表每個人都剛好輸這麼多。短期有人贏、有人輸得更多，但玩越久，結果越接近這張表。</p>
 
@@ -562,6 +596,7 @@
           </tbody>
         </table>
       </div>
+      <p class="table-hint">手機瀏覽時表格可左右滑動查看完整欄位。</p>
 
       <p>從這張表可以看出三件事：</p>
       <ul>
@@ -611,6 +646,7 @@
           </tbody>
         </table>
       </div>
+      <p class="table-hint">手機瀏覽時表格可左右滑動查看完整欄位。</p>
 
       <p>如果只能玩美式，至少避開五號注。想押 0 附近的號碼，用單號或分注一樣是 5.26%。</p>
 
