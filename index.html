@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>playlogtw-玩局誌｜實戰玩家數據與攻略筆記站</title>
-  <meta name="description" content="playlogtw-玩局誌專注於規則拆解、機率與期望值計算、資金風控與實戰紀錄，用數據看懂每一把的風險與成本。" />
+  <meta name="description" content="playlogtw-玩局誌整理百家樂、輪盤、炸金花等牌桌與棋牌遊戲規則、機率與期望值試算、資金風控、防詐提醒與實戰攻略，用數據看懂每一把的風險與成本。" />
   <link rel="canonical" href="https://playlogtw.com/" />
 
   <!-- Favicon 與品牌圖示 -->
@@ -223,7 +223,7 @@
       color: var(--muted);
       font-size: 1.05rem;
       margin: 0 0 28px;
-      max-width: 740px;
+      max-width: 760px;
     }
     .hero-actions {
       display: flex;
@@ -249,6 +249,9 @@
       display: inline-block;
     }
     .btn-secondary:hover { text-decoration: none; border-color: var(--accent); }
+    section + section {
+      margin-top: 44px;
+    }
     h2 {
       font-size: 1.32rem;
       margin: 0 0 16px;
@@ -316,17 +319,45 @@
     <span class="tag">數據拆解 · 規則說明 · 風險意識</span>
     <h1>把每一把的錢花在哪裡，先算清楚再上桌</h1>
     <p class="lead">
-      playlogtw-玩局誌整理各類牌桌與博弈遊戲的規則、算點與莊家優勢，搭配實際局數紀錄與資金控管邏輯，幫你跳開必勝話術與情緒追單。
+      playlogtw-玩局誌整理輪盤、百家樂、炸金花與各類遊戲的規則、機率與期望值試算，搭配資金控管、防詐提醒與實戰紀錄，幫你跳開必勝話術與情緒追單。
     </p>
 
     <div class="hero-actions">
-      <a class="btn-primary" href="/game/baccarat/baccarat-rules">開始學百家樂規則</a>
-      <a class="btn-secondary" href="/game/baccarat/">瀏覽百家樂教學總覽</a>
+      <a class="btn-primary" href="/game/">瀏覽全部遊戲總覽</a>
+      <a class="btn-secondary" href="/game/roulette/">前往輪盤專區（10 篇）</a>
+      <a class="btn-secondary" href="/risk-management/ev-and-bankroll">看資金與破產風險</a>
     </div>
 
     <section id="featured">
-      <h2>精選指南</h2>
+      <h2>精選與最新更新</h2>
       <div class="grid">
+        <article class="card">
+          <div>
+            <span class="card-badge">輪盤 · 機制與風險</span>
+            <h3><a href="/game/roulette/online-roulette">線上輪盤是真的嗎？RNG、真人荷官與台灣法律風險</a></h3>
+            <p>拆解電子亂數產生器與直播轉輪機制、連開同色與冷號實算，以及台灣刑法第 266 條法律提醒。</p>
+          </div>
+          <div><a href="/game/roulette/online-roulette">閱讀文章 →</a></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">輪盤 · 資金與策略</span>
+            <h3><a href="/game/roulette/tips">輪盤技巧：不靠必勝法，真正能降低損失的 7 個做法</a></h3>
+            <p>整理選歐式／法式桌、避開美式五號注、固定單注不追單、放慢節奏與可列印的上桌前檢查表。</p>
+          </div>
+          <div><a href="/game/roulette/tips">閱讀文章 →</a></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">棋牌遊戲 · 炸金花攻略</span>
+            <h3><a href="/game/board-games/gflower">炸金花怎麼玩？牌型大小、最大的牌與 3 個實用技巧</a></h3>
+            <p>看懂 6 種牌型與 235 吃豹子例外、22,100 種組合機率、不同人數勝率與過年家庭牌桌實戰。</p>
+          </div>
+          <div><a href="/game/board-games/gflower">閱讀文章 →</a></div>
+        </article>
+
         <article class="card">
           <div>
             <span class="card-badge">百家樂 · 新手入門</span>
@@ -340,7 +371,7 @@
           <div>
             <span class="card-badge">百家樂 · 路單圖解</span>
             <h3><a href="/game/baccarat/baccaratroad">百家樂牌路怎麼看？大路、珠盤路、下三路圖解教學</a></h3>
-            <p>用 12 局實例帶你畫珠盤路、大路、大眼仔、小路與曱甴路，看懂下三路紅藍規則、長龍單跳與問路功能。</p>
+            <p>用 12 局實例帶你畫珠盤路、大路、大眼仔、小路與曱甴路，看懂下三路紅藍規則與問路功能。</p>
           </div>
           <div><a href="/game/baccarat/baccaratroad">閱讀文章 →</a></div>
         </article>
@@ -352,6 +383,38 @@
             <p>把注碼比例、波動率與破產風險講透，理解為什麼短線手氣與注碼控管決定你能撐多久。</p>
           </div>
           <div><a href="/risk-management/ev-and-bankroll">閱讀文章 →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sections">
+      <h2>全站專區入口</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="card-badge">完整系列 · 10 篇</span>
+            <h3><a href="/game/roulette/">輪盤專區</a></h3>
+            <p>涵蓋新手規則、賠率表、歐式 vs 美式、必勝法檢驗、馬丁格爾倍投、紅黑勝率、機率公式、資金控管、減損技巧與線上風險。</p>
+          </div>
+          <div><a href="/game/roulette/">進入專區 →</a></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">規則與路單</span>
+            <h3><a href="/game/baccarat/">百家樂專區</a></h3>
+            <p>從基礎算點與補牌表到看路、實戰練習與算牌迷思，幫你把常見規則與誤區一次理清。</p>
+          </div>
+          <div><a href="/game/baccarat/">進入專區 →</a></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">防詐與熱門攻略</span>
+            <h3><a href="/guide/casino-guide">防詐指南與熱門攻略</a></h3>
+            <p>整理<a href="/guide/casino-guide">娛樂城詐騙防範與應對指南</a>，以及<a href="/trending/ro-survivors/guide-ro-survivors">RO 仙境傳說：曙光</a>攻略等站內延伸內容。</p>
+          </div>
+          <div><a href="/game/">查看全部總覽 →</a></div>
         </article>
       </div>
     </section>
