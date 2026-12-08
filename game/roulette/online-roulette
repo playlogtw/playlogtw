@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>線上輪盤是真的嗎？RNG、真人荷官與台灣法律風險｜playlogtw-玩局誌</title>
+  <meta name="description" content="線上輪盤的結果來自 RNG 亂數或真人轉輪，莊家優勢和實體一樣（歐式 2.70%），但你無法驗證平台公不公正，在台灣下注還可能被罰款、沒收贏的錢。附連開同色、冷號與抓異常的實算。" />
+  <link rel="canonical" href="https://playlogtw.com/game/roulette/online-roulette" />
+
+  <!-- Favicon 與品牌圖示 -->
+  <link rel="icon" type="image/png" href="/playlogtw-favicon.png" />
+  <link rel="shortcut icon" href="/playlogtw-favicon.png" />
+  <link rel="apple-touch-icon" href="/playlogtw-favicon.png" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph 社群預覽 -->
+  <meta property="og:site_name" content="playlogtw-玩局誌" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="線上輪盤是真的嗎？RNG、真人荷官與台灣法律風險｜playlogtw-玩局誌" />
+  <meta property="og:description" content="線上輪盤的結果來自 RNG 亂數或真人轉輪，莊家優勢和實體一樣（歐式 2.70%），但你無法驗證平台公不公正，在台灣下注還可能被罰款、沒收贏的錢。附連開同色、冷號與抓異常的實算。" />
+  <meta property="og:url" content="https://playlogtw.com/game/roulette/online-roulette" />
+  <meta property="og:image" content="https://playlogtw-favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "線上輪盤是真的嗎？RNG、真人荷官與台灣法律風險",
+        "description": "線上輪盤的結果來自 RNG 亂數或真人轉輪，莊家優勢和實體一樣（歐式 2.70%），但你無法驗證平台公不公正，在台灣下注還可能被罰款、沒收贏的錢。附連開同色、冷號與抓異常的實算。",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://playlogtw.com/game/roulette/online-roulette"
+        },
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "線上輪盤可以預測嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不行。電子輪盤每局的號碼由 RNG 獨立抽出，真人輪盤由實體輪盤與珠子決定，兩者都沒有可預測的規律。號稱能預測的軟體或「老師帶單」，多半是在賣東西或導流，要特別小心。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "連續開同色是不是被控制？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不一定，連開同色在公平輪盤上很常見。玩 100 局出現連開 10 次同色的機率是 6.8%，玩 1,000 局超過一半（53.3%）。單看連開，無法判斷輪盤有沒有被動手腳。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "在台灣玩線上輪盤違法嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "有真錢輸贏的話，可能違法。依刑法第 266 條第 2 項，以網際網路賭博財物可處 5 萬元以下罰金，贏的錢也可能被沒收。實際個案請諮詢律師。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "免費輪盤和真錢輪盤機率一樣嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不一定，而且你無法驗證。標準規則下，歐式輪盤每個號碼的機率是 1/37，但免費試玩的結果由誰產生、是否和真錢版相同，外人無從確認。想研究機率，自己用 Excel 或程式模擬最可靠。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "真人荷官輪盤比電子輪盤公平嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不一定。兩者的莊家優勢相同，差別只在隨機性來源：真人輪盤靠物理，電子輪盤靠 RNG。不論哪一種，你都看不到系統內的結算，所以公平與否仍然無法自行驗證。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #162033;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: var(--surface-2);
+      color: var(--gold);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      line-height: 1.6;
+    }
+    pre code {
+      background: transparent;
+      color: var(--text);
+      padding: 0;
+      font-size: 0.9rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--text); }
+    .nav-item { position: relative; }
+    .nav-row { display: inline-flex; align-items: center; gap: 4px; }
+    .sub-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .sub-toggle:hover,
+    .nav-item:hover .sub-toggle { color: var(--text); }
+    .sub-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 30;
+    }
+    .sub-menu li a {
+      display: block;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .sub-menu li a:hover {
+      background: var(--surface-2);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .nav-item:hover .sub-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-block; }
+      #site-nav { width: 100%; }
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav > a,
+      .nav-row { padding: 8px 4px; }
+      .nav-row { justify-content: space-between; }
+      .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--border);
+        border-radius: 0;
+        margin-left: 10px;
+        padding: 4px 0 4px 10px;
+        background: transparent;
+      }
+      .nav-item.open .sub-menu { display: block; }
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      line-height: 1.28;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+      line-height: 1.35;
+      margin: 42px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin: 26px 0 10px;
+      color: var(--gold);
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    ul, ol {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    blockquote {
+      margin: 22px 0 28px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+    }
+    blockquote p:first-child {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    blockquote ul {
+      margin-bottom: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/playlogtw-logo.png" alt="playlogtw-玩局誌 Logo" />
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="切換選單" aria-expanded="false">☰</button>
+
+      <!-- 共用選單容器（由根目錄 /nav.js 自動填入） -->
+      <div id="site-nav"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="/">首頁</a> / <a href="/game/">遊戲總覽</a> / <a href="/game/roulette/">輪盤專區</a> / 線上輪盤是真的嗎
+    </div>
+
+    <article>
+      <span class="tag">輪盤 · 機制與風險</span>
+      <h1>線上輪盤是真的嗎？RNG、真人荷官與台灣法律風險</h1>
+
+      <p>線上輪盤的結果只有兩種來源：電子輪盤由 RNG（亂數產生器）算出號碼，真人荷官輪盤由攝影棚裡的實體輪盤和珠子決定。兩種做法技術上都能做到隨機，但身為玩家，你沒有辦法自己驗證平台有沒有照規則跑。</p>
+      <p>而且在台灣，以網際網路賭博財物，依刑法第 266 條第 2 項可處 5 萬元以下罰金，贏到的錢還可能被沒收。</p>
+
+      <blockquote>
+        <p>重點整理</p>
+        <ul>
+          <li>電子輪盤是程式用 RNG 抽號碼，畫面上的轉動只是動畫；真人輪盤是實體輪盤，由影像辨識把號碼讀進系統。</li>
+          <li>上網不會改變莊家優勢：歐式 2.70%、美式 5.26%（回報率 97.30%、94.74%）。</li>
+          <li>你看得到的只有畫面和餘額，結果與派彩都在平台那端處理，無法稽核。</li>
+          <li>自己記錄幾百局抓不出小幅動手腳：某個號碼被調成 2 倍機率要約 354 局才抓得到，0 的機率提高 25% 要約 4,837 局。</li>
+          <li>在台灣，玩家可能面臨罰金，贏的錢也曾被法院宣告沒收；出金糾紛時，報案等於說明自己下注賭博。</li>
+        </ul>
+      </blockquote>
+
+      <h2>一句話結論：結果由 RNG 或真人轉輪產生，但你無法驗證，且在台灣有法律風險</h2>
+      <p>「線上輪盤是真的嗎」其實是三個問題：結果是不是隨機、平台公不公正、在台灣合不合法。</p>
+      <ul>
+        <li><strong>是不是隨機</strong>：技術上做得到，也有業界測試標準。</li>
+        <li><strong>公不公正</strong>：你無法自己驗證，只能相信平台。</li>
+        <li><strong>合不合法</strong>：在台灣用網路下注真錢，可能觸犯刑法第 266 條。</li>
+      </ul>
+
+      <p>先看線上輪盤有哪幾種：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>類型</th>
+              <th>結果怎麼產生</th>
+              <th>莊家優勢</th>
+              <th>玩家能驗證什麼</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>電子輪盤（RNG）</td>
+              <td>程式用亂數演算法抽號碼，動畫只是展示</td>
+              <td>規則同歐式／美式：2.70%／5.26%</td>
+              <td>無法驗證，只能看平台宣稱的認證</td>
+            </tr>
+            <tr>
+              <td>真人荷官輪盤</td>
+              <td>攝影棚實體輪盤與珠子，影像辨識讀出號碼</td>
+              <td>規則同歐式／美式：2.70%／5.26%</td>
+              <td>看得到影片，看不到系統內的結算</td>
+            </tr>
+            <tr>
+              <td>特色或遊戲節目式輪盤</td>
+              <td>真人輪盤加上隨機倍數等設計</td>
+              <td>賠率與一般輪盤不同，要看個別規則</td>
+              <td>同上</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>電子輪盤：RNG（亂數產生器）是什麼？</h2>
+      <p>電子輪盤沒有真的輪盤，號碼是程式用 RNG 算出來的，畫面上的轉動只是動畫。</p>
+      <p><strong>RNG</strong>（Random Number Generator）＝用演算法或硬體持續產生「無法預測的數字」的程式。歐式電子輪盤每局從 0–36 裡抽一個號碼，每個號碼的機率各是 1/37。</p>
+      <p>一個合格的 RNG 要做到兩件事：</p>
+      <ol>
+        <li><strong>每個選項機率相等</strong>：37 個號碼被抽中的機會一樣。</li>
+        <li><strong>前一局不影響後一局</strong>：知道上一局開什麼，無法推測下一局。</li>
+      </ol>
+      <p>業界常見的測試標準（例如 GLI-19）也是以這兩點為核心，由獨立實驗室測試後出具報告。</p>
+      <p>幾個容易誤會的地方：</p>
+      <ul>
+        <li><strong>動畫不決定結果</strong>：號碼在你按下確認時就已經抽好，珠子「差一格」不代表差一點就中。</li>
+        <li><strong>認證標章只是網頁上的圖</strong>：任何網站都能貼上去，你無法從畫面確認它當下跑的程式，就是實驗室測過的那一版。</li>
+        <li><strong>RNG 不會「補償」你</strong>：連輸之後不會比較容易贏，連贏之後也不會被調低。</li>
+      </ul>
+
+      <h2>真人荷官輪盤：直播轉輪的運作方式</h2>
+      <p>真人荷官輪盤是在攝影棚裡用實體輪盤和珠子，結果由物理決定，不是軟體。</p>
+      <p>一局大致是這樣進行：</p>
+      <ol>
+        <li><strong>開放下注</strong>：你在倒數時間內下注。</li>
+        <li><strong>荷官轉輪、放珠</strong>：棚內是真正的歐式或美式輪盤。</li>
+        <li><strong>多鏡頭直播</strong>：一台拍荷官與桌面，一台拍輪盤。</li>
+        <li><strong>影像辨識讀號</strong>：珠子停下後，OCR（光學字元辨識）或感測器讀出號碼，傳給系統。</li>
+        <li><strong>系統結算</strong>：中獎與否、派彩金額，由軟體計算後顯示在你的餘額。</li>
+      </ol>
+      <p>有些桌子連荷官都沒有，由機器自動發球，常稱為自動輪盤。</p>
+      <p>真人輪盤的隨機性來自物理，所以 RNG 認證對它的重要性較低，審核重點改成棚內作業流程與設備。</p>
+      <p>要注意的是，「真人」不等於「更公平」。它只是隨機性的來源不同，莊家優勢一樣是 2.70%（歐式）或 5.26%（美式）。</p>
+
+      <h2>為什麼你無法確認結果是否公平？</h2>
+      <p>因為你看得到的只有畫面和餘額，結果怎麼產生、怎麼結算，都在平台那一端，你沒有任何方式稽核。</p>
+      <p>你無法自己確認的事包括：</p>
+      <ul>
+        <li><strong>電子輪盤</strong>：程式碼是不是測試過的版本、號碼是不是真的等機率抽出。</li>
+        <li><strong>真人輪盤</strong>：影片是不是即時、號碼辨識與結算有沒有出錯。</li>
+        <li><strong>餘額與派彩</strong>：全都是平台軟體算出來給你看的數字。</li>
+      </ul>
+      <p>這不代表每個平台都在作弊，有些在海外受監管、做過測試。重點是：就算平台完全誠實，你也沒辦法確認；而且海外牌照在台灣不會讓下注變合法（見下方法律段落）。</p>
+      <p>另外，台灣沒有針對線上輪盤的許可與稽核制度。遇到不給出金、帳號被封，你沒有正常的申訴管道，報案又等於說明自己有賭博行為。</p>
+
+      <h3>連開同色與冷號：多數「異常」其實是正常</h3>
+      <p>最常見的懷疑是「怎麼又連開」「這個號碼太久沒開」，但公平的歐式輪盤本來就常出現這些現象。</p>
+      <p><strong>玩一段時間，至少出現一次連開同色（紅或黑都算，0 會中斷）的機率：</strong></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>總局數</th>
+              <th>連開 8 次以上</th>
+              <th>連開 10 次以上</th>
+              <th>連開 12 次以上</th>
+              <th>連開 15 次以上</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100 局</td>
+              <td>26.7%</td>
+              <td>6.8%</td>
+              <td>1.6%</td>
+              <td>0.2%</td>
+            </tr>
+            <tr>
+              <td>500 局</td>
+              <td>80.4%</td>
+              <td>31.5%</td>
+              <td>8.5%</td>
+              <td>1.0%</td>
+            </tr>
+            <tr>
+              <td>1,000 局</td>
+              <td>96.2%</td>
+              <td>53.3%</td>
+              <td>16.4%</td>
+              <td>2.0%</td>
+            </tr>
+            <tr>
+              <td>5,000 局</td>
+              <td>超過 99.9%</td>
+              <td>97.8%</td>
+              <td>59.4%</td>
+              <td>9.8%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>玩 1,000 局，看到連開 10 次同色的機率超過一半，這不代表輪盤被控制。連開之後，下一局的機率一樣沒變，詳細實測可以看<a href="/game/roulette/red-black">輪盤押紅黑勝率</a>。</p>
+
+      <p><strong>冷號與熱號：</strong></p>
+      <ul>
+        <li>某個號碼連續 37 局都沒開的機率是 36.3%，所以 37 局裡平均有約 13 個號碼一次都沒出現。</li>
+        <li>公平輪盤玩 370 局，每個號碼平均開 10 次，但最熱的號碼平均會開 17.3 次，最冷的只開 4.0 次。</li>
+        <li>玩 1,000 局，每個號碼平均 27.0 次，最熱平均 38.7 次，最冷平均 16.6 次。</li>
+      </ul>
+
+      <p><strong>0 出現的次數，正常範圍（95%）：</strong></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>總局數</th>
+              <th>平均開 0 的次數</th>
+              <th>正常範圍</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100 局</td>
+              <td>2.7 次</td>
+              <td>0–6 次</td>
+            </tr>
+            <tr>
+              <td>1,000 局</td>
+              <td>27.0 次</td>
+              <td>17–37 次</td>
+            </tr>
+            <tr>
+              <td>5,000 局</td>
+              <td>135.1 次</td>
+              <td>113–158 次</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>「很久沒開」不代表快開了，原因請看<a href="/game/roulette/probability">為什麼很久沒開不代表快開了</a>。</p>
+
+      <h3>要玩多少局，才抓得到「動手腳」？</h3>
+      <p>小幅動手腳，單靠你自己的紀錄幾乎抓不到。</p>
+      <p>下表是假設平台把機率偏掉，要用統計檢定（顯著水準 5%、有 80% 把握抓到）至少需要幾局的紀錄：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>假設平台這樣動手腳</th>
+              <th>偏掉後的機率</th>
+              <th>至少需要的局數</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>某個指定號碼的機率變成 2 倍</td>
+              <td>2.70% → 5.41%</td>
+              <td>約 354 局</td>
+            </tr>
+            <tr>
+              <td>某個指定號碼的機率變成 1.5 倍</td>
+              <td>2.70% → 4.05%</td>
+              <td>約 1,282 局</td>
+            </tr>
+            <tr>
+              <td>0 的機率提高 25%</td>
+              <td>2.70% → 3.38%</td>
+              <td>約 4,837 局</td>
+            </tr>
+            <tr>
+              <td>0 的機率提高 10%</td>
+              <td>2.70% → 2.97%</td>
+              <td>約 29,066 局</td>
+            </tr>
+            <tr>
+              <td>紅色機率降到 45.00%</td>
+              <td>48.65% → 45.00%</td>
+              <td>約 1,469 局</td>
+            </tr>
+            <tr>
+              <td>紅色機率降到 47.00%</td>
+              <td>48.65% → 47.00%</td>
+              <td>約 7,208 局</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>偏差越小，需要的紀錄越多，這就是你無法靠自己玩幾百局驗證公平的原因。</p>
+
+      <h3>自己檢查的方法：卡方檢定</h3>
+      <p>如果你有一份很長的開獎紀錄，可以用卡方檢定看看「各號碼的次數」是否偏離平均太多。</p>
+      <ol>
+        <li>整理至少 1,000 局的開獎號碼，用 Excel 的 <code>COUNTIF</code> 算出 0–36 每個號碼出現幾次。</li>
+        <li>算每個號碼的期望次數＝總局數 ÷ 37。</li>
+        <li>用 <code>=CHISQ.TEST(實際次數範圍, 期望次數範圍)</code> 算出 p 值（37 個號碼，自由度 36）。</li>
+        <li>p 值低於 0.05，才算「值得懷疑」。也可以用統計量判斷：超過 51.00 就低於 0.05。</li>
+      </ol>
+      <p>使用時要記得三件事：</p>
+      <ul>
+        <li><strong>公平的輪盤也會誤報</strong>：我們模擬 20,000 次公平輪盤，370 局有 5.35%、1,000 局有 4.88%、3,700 局有 4.90% 會被誤判成異常。</li>
+        <li><strong>不要一個號碼一個號碼測</strong>：37 個號碼各測一次，平均會誤報 1.85 個，至少誤報一個的機率是 85.0%。</li>
+        <li><strong>沒抓到不代表公平</strong>：如果有一個號碼被調成 2 倍機率，370 局只有 28.2% 抓得到，1,000 局有 70.6%，3,700 局才接近 100%。</li>
+      </ul>
+      <p>統計異常只代表「值得懷疑」，不是作弊的證據。</p>
+
+      <h2>規則一樣嗎？莊家優勢沒有因為上網而消失</h2>
+      <p>規則和莊家優勢都一樣，上網不會讓輪盤比較好贏，也不會比較難贏：歐式 2.70%、美式 5.26%。</p>
+      <p>標準的電子或真人輪盤，單號仍是 35 賠 1、紅黑仍是 1 賠 1，所以每押 100 元，長期平均輸 2.70 元（歐式）或 5.26 元（美式）。規則可以先看<a href="/game/roulette/how-to-play">輪盤玩法規則</a>，兩種輪盤的差別看<a href="/game/roulette/european-vs-american">歐式和美式輪盤差在哪</a>。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>輪盤</th>
+              <th>莊家優勢</th>
+              <th>回報率（RTP）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>歐式</td>
+              <td>2.70%</td>
+              <td>97.30%</td>
+            </tr>
+            <tr>
+              <td>美式</td>
+              <td>5.26%</td>
+              <td>94.74%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>遊戲說明頁如果標示的是「回報率」，就是莊家優勢換個說法。標示為歐式輪盤卻低於 97.30%，代表賠率或規則和標準不同，要讀清楚規則再決定。</p>
+      <p>特色或遊戲節目式輪盤的賠率、隨機倍數都和標準輪盤不同，不能直接套用 2.70%。</p>
+
+      <h2>台灣法律：網路賭博的罰則（刑法第 266 條第 2 項）</h2>
+      <p>在台灣用網際網路賭博財物，依刑法第 266 條第 2 項，可處新臺幣 5 萬元以下罰金。</p>
+      <p>第 266 條的內容大致是：</p>
+      <ul>
+        <li><strong>第 1 項</strong>：在公共場所或公眾得出入的場所賭博財物，處 5 萬元以下罰金。</li>
+        <li><strong>第 2 項</strong>：以電信設備、電子通訊、網際網路或其他類似方法賭博財物，同樣處罰。這一項是 2022 年 1 月修正時加入的。</li>
+        <li><strong>第 3 項</strong>：以供人暫時娛樂的物品為賭，不在此限。</li>
+        <li><strong>第 4 項</strong>：當場賭博的器具、彩券，以及賭檯或兌換籌碼處的財物，一律沒收。</li>
+      </ul>
+      <p>修法前，最高法院曾認為需要帳號密碼登入的賭博網站不算公共場所，玩家不成立賭博罪。修法後，這個空間就被補上了。</p>
+
+      <h3>玩家、拉人頭、提供帳戶，風險各不同</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>行為</th>
+              <th>可能適用的規定</th>
+              <th>可能的後果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>玩家儲值、下注</td>
+              <td>刑法第 266 條第 2 項</td>
+              <td>5 萬元以下罰金</td>
+            </tr>
+            <tr>
+              <td>提領贏到的錢</td>
+              <td>刑法第 38 條之 1（犯罪所得沒收）</td>
+              <td>法院判決曾宣告沒收出金，無法沒收時追徵價額</td>
+            </tr>
+            <tr>
+              <td>營利供給賭博場所、聚眾賭博（經營者、代理、拉人頭）</td>
+              <td>刑法第 268 條</td>
+              <td>3 年以下有期徒刑，得併科 9 萬元以下罰金</td>
+            </tr>
+            <tr>
+              <td>提供帳戶替賭博網站收款、轉帳</td>
+              <td>洗錢相關罪名</td>
+              <td>法院判決曾認定構成洗錢</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>實際案例：桃園地方法院曾判一名職業軍人在網路賭博網站下注，處罰金 1 萬元，他賭贏的 3 萬元也被沒收。那是電子拉霸機，不是輪盤，但適用的是同一條法律。</p>
+      <p>警方常見的線索來源，是查扣人頭帳戶後，從交易明細回頭找到儲值與收款的玩家。</p>
+
+      <h3>平台在國外或有外國牌照，有用嗎？</h3>
+      <p>法律實務上的普遍看法是，看的是你人在台灣下注這個行為，而不是網站伺服器放在哪裡。</p>
+      <p>外國牌照代表平台在發照國受管理，不代表你在台灣下注就合法。台灣沒有開放線上現金輪盤的許可制度，所以這類遊戲在台灣沒有合法的參與管道。</p>
+      <p>以上是整理法條與判決的一般性說明，不是法律意見；實際個案請諮詢律師。</p>
+
+      <h2>想練習或研究機率，可以怎麼做？</h2>
+      <p>最安全的方式是不涉及真錢：自己用 Excel 或程式模擬，或用紙筆記錄。</p>
+
+      <h3>用 Excel 模擬 1,000 局</h3>
+      <ol>
+        <li>在 A2 輸入 <code>=RANDBETWEEN(0,36)</code>，往下複製 1,000 列。</li>
+        <li>在 B2 判斷顏色：</li>
+      </ol>
+      <pre><code>=IF(A2=0,"綠",IF(ISNUMBER(MATCH(A2,{1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36},0)),"紅","黑"))</code></pre>
+      <ol start="3">
+        <li>用 <code>COUNTIF</code> 統計每個號碼和每種顏色的次數，再對照上面的正常範圍。</li>
+      </ol>
+
+      <h3>用 Python 模擬</h3>
+      <pre><code>import random
+from collections import Counter
+
+spins = [random.randint(0, 36) for _ in range(1000)]
+count = Counter(spins)
+print("開過的號碼數：", len(count))
+print("0 開了幾次：", count[0])
+print("最熱／最冷：", max(count.values()), min(count.values()))</code></pre>
+      <p>自己跑幾次，就會看到連開、冷號、熱號在公平輪盤上本來就很常見。</p>
+
+      <h3>免費試玩要小心</h3>
+      <p>免費試玩的結果由誰產生、是否和真錢版相同，同樣無法驗證，有些試玩頁面也會導向真錢下注。沒有真錢輸贏的自製模擬，不會有這些問題。</p>
+
+      <h2>本文的數字與資料怎麼來</h2>
+      <p>統計數字全部用程式計算，沒有也不會測試任何博弈平台。</p>
+      <ul>
+        <li><strong>連開同色</strong>：用動態規劃逐局計算，歐式 37 格、紅黑各 18 格，開 0 會中斷連開；與押紅黑文章的數據一致。</li>
+        <li><strong>0 的正常範圍</strong>：二項分布的 95% 區間（2.5%–97.5%）。</li>
+        <li><strong>冷號與熱號、卡方檢定的誤報與偵測率</strong>：各 20,000 次公平輪盤模擬（固定隨機種子），模擬結果有小幅誤差。</li>
+        <li><strong>偵測所需局數</strong>：雙尾檢定、顯著水準 5%、檢定力 80%，以常態近似計算，每個情境只檢查一個事先指定的假設。</li>
+        <li><strong>回報率</strong>：歐式 36/37＝97.30%，美式 36/38＝94.74%。</li>
+      </ul>
+      <p>法律部分參考刑法第 266 條條文（對照 2026 年法院判決附錄所載現行文字，實際以全國法規資料庫為準）、司法院裁判書系統的判決（臺灣桃園地方法院 113 年度桃簡字第 1853 號、臺灣臺中地方法院 115 年度中簡字第 1205 號）與新聞報導的桃園地院判決。RNG 與真人輪盤的運作說明，整理自業界的公開技術介紹與 GLI-19 測試標準的公開說明。</p>
+
+      <h2>常見問題</h2>
+
+      <h3>線上輪盤可以預測嗎？</h3>
+      <p>不行。電子輪盤每局的號碼由 RNG 獨立抽出，真人輪盤由實體輪盤與珠子決定，兩者都沒有可預測的規律。號稱能預測的軟體或「老師帶單」，多半是在賣東西或導流，要特別小心。想知道各種打法為什麼沒用，可以看<a href="/game/roulette/winning-system-myth">輪盤必勝法存在嗎</a>。</p>
+
+      <h3>連續開同色是不是被控制？</h3>
+      <p>不一定，連開同色在公平輪盤上很常見。玩 100 局出現連開 10 次同色的機率是 6.8%，玩 1,000 局超過一半（53.3%）。單看連開，無法判斷輪盤有沒有被動手腳。</p>
+
+      <h3>在台灣玩線上輪盤違法嗎？</h3>
+      <p>有真錢輸贏的話，可能違法。依刑法第 266 條第 2 項，以網際網路賭博財物可處 5 萬元以下罰金，贏的錢也可能被沒收。實際個案請諮詢律師。</p>
+
+      <h3>免費輪盤和真錢輪盤機率一樣嗎？</h3>
+      <p>不一定，而且你無法驗證。標準規則下，歐式輪盤每個號碼的機率是 1/37，但免費試玩的結果由誰產生、是否和真錢版相同，外人無從確認。想研究機率，自己用 Excel 或程式模擬最可靠。</p>
+
+      <h3>真人荷官輪盤比電子輪盤公平嗎？</h3>
+      <p>不一定。兩者的莊家優勢相同，差別只在隨機性來源：真人輪盤靠物理，電子輪盤靠 RNG。不論哪一種，你都看不到系統內的結算，所以公平與否仍然無法自行驗證。</p>
+
+      <h2>延伸閱讀</h2>
+      <ul>
+        <li><a href="/game/roulette/payouts">完整輪盤賠率表</a>：每種下注賠多少，和真實機率、莊家優勢一次對照。</li>
+        <li><a href="/game/roulette/bankroll-management">輪盤資金控管</a>：本金、單注金額、停損停利怎麼設，控制你最多輸多少。</li>
+      </ul>
+
+      <h2>理性遊戲與法律提醒</h2>
+      <ul>
+        <li>輪盤每一局都是獨立事件，任何下注方式都無法改變莊家優勢；長期下注的期望值是負的。</li>
+        <li>只用輸得起的閒錢娛樂，事先設定停損並嚴格執行；輸錢時不要加碼追回。</li>
+        <li>依中華民國刑法第 266 條，在公共場所、公眾得出入場所，或透過網際網路、電子通訊等方式賭博財物，可處新臺幣 5 萬元以下罰金。本站內容僅供規則與機率教育，不鼓勵、也不推薦任何博弈平台。</li>
+        <li>如果賭博已影響你的生活、工作或家庭，可撥打衛福部 24 小時安心專線 1925，或向各縣市心理衛生中心求助。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    playlogtw-玩局誌 · 實戰玩家數據與攻略筆記站 · <a href="/">回首頁</a> · <a href="/sitemap.xml">Sitemap</a>
+  </footer>
+
+  <!-- 呼叫根目錄的共用選單腳本 -->
+  <script src="/nav.js" defer></script>
+</body>
+</html>
