@@ -21,19 +21,18 @@ npm run preview  # 預覽 build 結果
 - 新增真實評測時：在 `platforms` 陣列加入查核完成的條目（slug、名稱、別名、分類、狀態、評分、核對日期、
   官網網域、摘要、標籤、證據/來源、FAQ），頁面會自動產生；未查核的欄位保持 `null`，不要捏造。
 
-## 之後連接 GitHub 與 Cloudflare（尚未執行）
+## GitHub 與 Cloudflare 部署
 
-計畫沿用既有 repo `playlogtw/playlogtw` 清空歷史重建。推送前必須先在 Cloudflare 後台修改建置設定：
+Repo `playlogtw/playlogtw` 已清空舊歷史重建，Cloudflare Workers Builds 已重新連接此 repo。
+推送到 `main` 會自動建置並部署到 `playlogtw.com`。
 
-| 設定 | 目前 | 推送前改為 |
-|---|---|---|
-| Production branch | `main` | `main`（不變） |
-| Build command | `None` | `npm run build` |
-| Deploy command | `npx wrangler deploy` | `npx wrangler deploy`（不變） |
-| Root directory | `/` | `/`（不變） |
+| 設定 | 值 |
+|---|---|
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
 
 `wrangler.jsonc` 已設定 Workers static assets 指向 Astro 的 `./dist`。
-若不先把 build command 從 `None` 改為 `npm run build`，Cloudflare 會直接部署未建置的原始碼，導致部署失敗或網站空白。
 
-流程：改 Cloudflare build command → 把本目錄內容推送到 repo 的 `main`（清空歷史）→ Cloudflare 自動建置部署 →
-驗證 `playlogtw.com` 與 sitemap → 向 Google Search Console 重新提交 sitemap。
+部署後驗證 `playlogtw.com` 與 sitemap，再向 Google Search Console 重新提交 sitemap。
