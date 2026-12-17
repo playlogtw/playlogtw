@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers static assets: serves the Astro build output.
+  // Deploy command (Cloudflare dashboard / Workers Builds): npx wrangler deploy
+  "name": "playlogtw",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

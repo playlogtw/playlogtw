@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import Faq from '../../../components/Faq.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { site } from '../../../config/site';
+import { categories, byCategory, realPlatforms, reviewHref, type CategorySlug } from '../../../data/platforms';
+
+const cats = Object.entries(categories) as [CategorySlug, (typeof categories)[CategorySlug]][];
+const az = [...realPlatforms].sort((a, b) => a.name.localeCompare(b.name, 'zh-TW'));
+const faq = [
+  { q: '平台是怎麼分類的？', a: '先按產品分成現金娛樂城、國際運彩、加密貨幣平台與社交遊戲四組，不同類型不混在一起排名，分數也不可跨組比較。' },
+  { q: '收錄代表推薦嗎？', a: '不代表。收錄只是完成查核並公開紀錄；評分反映證據完整度與條款風險，不保證出金或資金安全。' },
+  { q: '為什麼有些分類還沒有平台？', a: '評測逐批查核中。未完成官網、條款與付款規則核對的平台不會先上架，也不會先給分數。' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '台灣平台評測總覽', url: `${site.url}/review/zh-TW/`, inLanguage: 'zh-TW' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: '評測總覽', item: `${site.url}/review/zh-TW/` },
+  ]},
+];
+---
+<BaseLayout title="台灣平台評測總覽" description="依現金娛樂城、國際運彩、加密貨幣平台與社交遊戲分類的台灣平台評測總覽，附查核方法與常見問題。" jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '評測總覽' }]} />
+  <p class="eyebrow">台灣 · 平台評測總覽</p>
+  <h1>台灣平台評測總覽</h1>
+  <p class="lede">先分清是哪一類，再看同類排行；不同類型不混在一起排名次。收錄不等於推薦，分數也不保證出金。</p>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="找某一間平台（名稱或別名）" aria-label="搜尋平台" />
+    <select id="cat-filter" aria-label="分類篩選">
+      <option value="">全部分類</option>
+      {cats.map(([slug, c]) => <option value={slug}>{c.label}</option>)}
+    </select>
+  </div>
+
+  {cats.map(([slug, c]) => {
+    const list = byCategory(slug);
+    return (
+      <section>
+        <h2>{c.label}{list.length > 0 && `：${list.length} 間`}</h2>
+        <p class="lede">{c.description}</p>
+        {list.length > 0 ? (
+          <>
+            <div class="grid">
+              {list.slice(0, 5).map((p, i) => <PlatformCard platform={p} rank={i + 1} />)}
+            </div>
+            <p><a href={`/review/zh-TW/rankings/${slug}/`}>看完整{c.short}排名 →</a></p>
+          </>
+        ) : (
+          <div class="empty">查核中，即將公布。此分類尚未完成任何平台的查核，因此不列名次與評分。</div>
+        )}
+      </section>
+    );
+  })}
+
+  <h2>全部評測 A–Z</h2>
+  {az.length > 0 ? (
+    <div class="az">{az.map((p) => <a href={reviewHref(p)}>{p.name}</a>)}</div>
+  ) : (
+    <div class="empty">尚無已公布的評測。第一批查核完成後會依名稱排列在此。</div>
+  )}
+  <p class="meta">版面示範：<a href="/review/zh-TW/example-casino-review-tw/">單篇評測模板範例（待查核，不列入索引）</a></p>
+
+  <h2>這些平台怎麼評、怎麼分組</h2>
+  <h3>先分類，再比較</h3>
+  <p>現金娛樂城、國際運彩、加密貨幣平台與社交遊戲是不同產品，每組只在組內按編輯評分排列。</p>
+  <h3>分數看什麼</h3>
+  <p>逐間核對官網、營運公司、牌照自述、條款、付款、實名驗證與出金規則，並對照公開投訴。滿分 10；分數不是推薦，也不保證出金。</p>
+
+  <h2>常見問題</h2>
+  <Faq items={faq} />
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('search') as HTMLInputElement;
+  const select = document.getElementById('cat-filter') as HTMLSelectElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-search]')];
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    const cat = select.value;
+    for (const card of cards) {
+      const hit = (!q || card.dataset.search!.includes(q)) && (!cat || card.dataset.category === cat);
+      card.style.display = hit ? '' : 'none';
+    }
+  };
+  input?.addEventListener('input', apply);
+  select?.addEventListener('change', apply);
+</script>

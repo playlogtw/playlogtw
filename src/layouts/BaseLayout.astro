@@ -1,0 +1,62 @@
+---
+import { site, nav } from '../config/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title, description, noindex = false, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const fullTitle = title.includes(site.brand) ? title : `${title}｜${site.brand}`;
+---
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">PlayLog<span>TW</span></a>
+        <nav class="main" aria-label="主導覽">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <nav aria-label="頁尾導覽">
+          <a href="/about/">關於我們</a>
+          <a href="/contact/">聯絡我們</a>
+          <a href="/privacy/">隱私政策</a>
+          <a href="/disclaimer/">免責聲明</a>
+          <a href="/responsible-gambling/">責任博弈</a>
+        </nav>
+        <p>{site.brand} 是資訊整理網站。收錄不等於推薦，評分不保證出金；線上博弈在台灣有法律風險，請先查核所在地規定。</p>
+        <p>© {new Date().getFullYear()} {site.brand}</p>
+      </div>
+    </footer>
+  </body>
+</html>

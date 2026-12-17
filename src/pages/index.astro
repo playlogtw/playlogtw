@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { categories, byCategory, type CategorySlug } from '../data/platforms';
+
+const cats = Object.entries(categories) as [CategorySlug, (typeof categories)[CategorySlug]][];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.brand,
+  url: site.url,
+  inLanguage: 'zh-TW',
+  description: site.description,
+};
+---
+<BaseLayout title={`${site.brand}｜${site.tagline}`} description={site.description} jsonLd={jsonLd}>
+  <p class="eyebrow">台灣 · 平台查核</p>
+  <h1>先分清是哪一類平台，再看查核結果</h1>
+  <p class="lede">
+    {site.brand} 依產品類型整理台灣玩家常查的平台：現金娛樂城、國際運彩、加密貨幣平台與社交遊戲分開列示，
+    不同類型不混在一起排名。收錄不等於推薦，分數也不保證出金。
+  </p>
+  <div class="notice">本站第一版骨架已上線，平台評測正在逐批查核中；未查核的平台不會出現評分或排名。</div>
+
+  <h2>依分類查</h2>
+  <div class="grid">
+    {cats.map(([slug, c]) => (
+      <article class="card">
+        <h3><a href={`/review/zh-TW/rankings/${slug}/`}>{c.label}</a></h3>
+        <p>{c.description}</p>
+        <p class="meta">{byCategory(slug).length > 0 ? `已收錄 ${byCategory(slug).length} 間` : '查核中，即將公布'}</p>
+      </article>
+    ))}
+  </div>
+
+  <h2>查核專題</h2>
+  <div class="grid">
+    <article class="card">
+      <h3><a href="/review/zh-TW/topics/payout-risk/">出金風險與不出金怎麼辦</a></h3>
+      <p>出金卡關、代理補款要求、實名驗證與 USDT 轉錯鏈時，先做哪幾步、保存哪些證據。</p>
+    </article>
+    <article class="card">
+      <h3><a href="/review/zh-TW/topics/closed-platforms/">停業與冒名查核</a></h3>
+      <p>如何用官方紀錄、停業公告與冒名網址紀錄判讀一個平台的狀態，以及每種紀錄代表什麼、不代表什麼。</p>
+    </article>
+  </div>
+
+  <h2>我們怎麼查核</h2>
+  <p>
+    每篇評測逐項核對官網身分、營運公司與牌照自述、服務條款、付款與出金規則、實名驗證要求，
+    並對照公開投訴與官方紀錄，寫明核對日期與證據來源。查不到的項目照實標示，不用宣傳文案補齊。
+    完整分類與方法見<a href="/review/zh-TW/">評測總覽</a>。
+  </p>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PlatformCard from '../../../../components/PlatformCard.astro';
+import Faq from '../../../../components/Faq.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import { site } from '../../../../config/site';
+import { realPlatforms } from '../../../../data/platforms';
+
+const topics = {
+  'payout-risk': {
+    title: '娛樂城不出金與出金風險怎麼辦',
+    eyebrow: '台灣平台查核 · 出金風險',
+    lede: '遇到不出金、出金一直審核中，或代理要求補稅、保證金、解凍費，先停止付款、保存證據。本頁按問題整理查核方式，不排名次，也不是官方黑名單。',
+    steps: [
+      ['先停下來', '不追加儲值，不付補稅、保證金或解凍費。'],
+      ['保存證據', '帳戶頁、出金申請、付款紀錄、交易編號、客服對話與條款截圖。'],
+      ['對照條款', '查流水、實名驗證、單筆與每日上限、多帳號規則。'],
+      ['找正式管道', '只用已核對的官網客服或電郵；涉及詐騙請撥 165。'],
+    ],
+    faq: [
+      { q: '出金一直審核中，怎麼判斷是否異常？', a: '先比對申請時間、條款承諾的審核期與目前狀態，請客服書面說明延誤原因。條款沒寫、客服不說明或改要求補款時，不要再付錢，並保存申請與回覆。' },
+      { q: '客服要求補稅、保證金、解凍費正常嗎？', a: '要先停下來。出金前要求額外付款是常見詐騙話術；保存對話與付款要求，不要再付款，可以撥 165 反詐騙專線諮詢。' },
+    ],
+    filter: (tags: string[]) => tags.includes('出金風險'),
+  },
+  'closed-platforms': {
+    title: '停業與冒名平台查核',
+    eyebrow: '台灣 · 查核索引，不是黑名單',
+    lede: '想查某個平台的狀態，先用完整網址查。本頁把紀錄分成官方紀錄、已證實冒名、已停業或失聯、有公開來源的玩家投訴四類；每一條都寫明日期、來源，以及代表什麼、不代表什麼。',
+    steps: [
+      ['用完整網址查', '同名網站很多，先確認你查的是哪一個網域。'],
+      ['分清紀錄類型', '官方紀錄、冒名、停業公告與玩家投訴的證據強度不同。'],
+      ['看日期', '停業或無法連線是觀察當天的狀態，不等於已倒閉。'],
+      ['不追加付款', '遇到要求補款解凍，先保存證據並撥 165 查證。'],
+    ],
+    faq: [
+      { q: '網站打不開就是詐騙嗎？', a: '不等於。停業、維護或網域問題都可能讓網站打不開；要對照公告、官方紀錄與日期判讀。' },
+      { q: '被冒名代表品牌本身有問題嗎？', a: '不代表。冒名紀錄只證明該網址不是官方網站，品牌本身的狀態要看其評測與官方紀錄。' },
+    ],
+    filter: (_tags: string[], status?: string) => status === 'closed' || status === 'impersonated',
+  },
+} as const;
+
+export function getStaticPaths() {
+  return [{ params: { topic: 'payout-risk' } }, { params: { topic: 'closed-platforms' } }];
+}
+const topic = topics[Astro.params.topic as keyof typeof topics];
+const list = realPlatforms.filter((p) => topic.filter(p.tags, p.status));
+const jsonLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: '首頁', item: `${site.url}/` },
+  { '@type': 'ListItem', position: 2, name: '評測總覽', item: `${site.url}/review/zh-TW/` },
+  { '@type': 'ListItem', position: 3, name: topic.title, item: `${site.url}/review/zh-TW/topics/${Astro.params.topic}/` },
+]};
+---
+<BaseLayout title={topic.title} description={topic.lede} jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '評測總覽', href: '/review/zh-TW/' }, { label: topic.title }]} />
+  <p class="eyebrow">{topic.eyebrow}</p>
+  <h1>{topic.title}</h1>
+  <p class="lede">{topic.lede}</p>
+
+  <h2>先做這 4 步</h2>
+  <ol>
+    {topic.steps.map(([t, d]) => <li><strong>{t}：</strong>{d}</li>)}
+  </ol>
+
+  <h2>相關平台紀錄</h2>
+  {list.length > 0 ? (
+    <div class="grid">{list.map((p) => <PlatformCard platform={p} />)}</div>
+  ) : (
+    <div class="empty">查核中，即將公布。目前尚無完成查核的相關紀錄，不先列名。</div>
+  )}
+
+  <h2>常見問題</h2>
+  <Faq items={[...topic.faq]} />
+</BaseLayout>
