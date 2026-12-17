@@ -41,26 +41,39 @@ const jsonLd = [
   <p class="lede">{p.summary}</p>
   {p.isExample && <div class="notice"><strong>範例／待查核：</strong>本頁是評測模板示範，未查核任何真實平台，不構成推薦或評價，也不列入搜尋索引。</div>}
   <p class="meta">
-    {p.score !== null ? <span class="score">編輯評分 {p.score} / 10</span> : <span class="score pending">待查核</span>}
+    {p.score !== null ? <span class="score">編輯評分 {p.score} / 10</span> : <span class="score pending">{p.checkedAt ? '未評分' : '待查核'}</span>}
     {' '}分類：{cat.label} · 更新：{p.updatedAt}
     {p.checkedAt ? ` · 官網核對：${p.checkedAt}` : ' · 尚未核對官網'}
     {p.officialDomain && ` · 官網網域：${p.officialDomain}`}
   </p>
 
-  <h2><span class="section-num">01</span> 官網、登入網址與牌照怎麼核對</h2>
-  <p>正式評測在此逐一列出裁定的官網、備用網址與宣傳站，寫明營運公司、牌照自述與查核方式；不一致的說法照實並列。</p>
-
-  <h2><span class="section-num">02</span> 儲值、出金與實名驗證</h2>
-  <p>正式評測在此整理付款方式、出金通道與上限、手續費、流水與實名驗證要求，並註明本站是否實際儲值或出金。</p>
-
-  <h2><span class="section-num">03</span> 優惠與流水條款</h2>
-  <p>正式評測在此拆解體驗金、首存與續儲優惠的金額、流水算式、期限與限制；不提供優惠碼，只解釋條款。</p>
-
-  <h2><span class="section-num">04</span> 遊戲與 App</h2>
-  <p>正式評測在此整理遊戲分類與供應商自述、App 下載方式（商店上架或站外安裝檔）與安全提醒。</p>
-
-  <h2><span class="section-num">05</span> 最後判斷</h2>
-  <p>正式評測在此給出依證據的結論與不同情境的建議動作（還沒註冊／準備儲值／已經儲值）。未查核前不下結論。</p>
+  {p.sections ? (
+    <>
+      <h2><span class="section-num">01</span> 官網、登入網址與牌照怎麼核對</h2>
+      {p.sections.official.split('\n\n').map((para) => <p>{para}</p>)}
+      <h2><span class="section-num">02</span> 儲值、出金與實名驗證</h2>
+      {p.sections.payments.split('\n\n').map((para) => <p>{para}</p>)}
+      <h2><span class="section-num">03</span> 優惠與流水條款</h2>
+      {p.sections.bonuses.split('\n\n').map((para) => <p>{para}</p>)}
+      <h2><span class="section-num">04</span> 遊戲與 App</h2>
+      {p.sections.games.split('\n\n').map((para) => <p>{para}</p>)}
+      <h2><span class="section-num">05</span> 最後判斷</h2>
+      {p.sections.verdict.split('\n\n').map((para) => <p>{para}</p>)}
+    </>
+  ) : (
+    <>
+      <h2><span class="section-num">01</span> 官網、登入網址與牌照怎麼核對</h2>
+      <p>正式評測在此逐一列出裁定的官網、備用網址與宣傳站，寫明營運公司、牌照自述與查核方式；不一致的說法照實並列。</p>
+      <h2><span class="section-num">02</span> 儲值、出金與實名驗證</h2>
+      <p>正式評測在此整理付款方式、出金通道與上限、手續費、流水與實名驗證要求，並註明本站是否實際儲值或出金。</p>
+      <h2><span class="section-num">03</span> 優惠與流水條款</h2>
+      <p>正式評測在此拆解體驗金、首存與續儲優惠的金額、流水算式、期限與限制；不提供優惠碼，只解釋條款。</p>
+      <h2><span class="section-num">04</span> 遊戲與 App</h2>
+      <p>正式評測在此整理遊戲分類與供應商自述、App 下載方式（商店上架或站外安裝檔）與安全提醒。</p>
+      <h2><span class="section-num">05</span> 最後判斷</h2>
+      <p>正式評測在此給出依證據的結論與不同情境的建議動作（還沒註冊／準備儲值／已經儲值）。未查核前不下結論。</p>
+    </>
+  )}
 
   <h2>證據與來源</h2>
   <table>
