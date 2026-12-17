@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
-import { categories, byCategory, type CategorySlug } from '../data/platforms';
+import { categories, byCategory, realPlatforms, reviewHref, type CategorySlug } from '../data/platforms';
 
 const cats = Object.entries(categories) as [CategorySlug, (typeof categories)[CategorySlug]][];
 const jsonLd = {
@@ -20,7 +20,14 @@ const jsonLd = {
     {site.brand} 依產品類型整理台灣玩家常查的平台：現金娛樂城、國際運彩、加密貨幣平台與社交遊戲分開列示，
     不同類型不混在一起排名。收錄不等於推薦，分數也不保證出金。
   </p>
-  <div class="notice">本站第一版骨架已上線，平台評測正在逐批查核中；未查核的平台不會出現評分或排名。</div>
+  <div class="notice">平台評測逐批查核中；未完成查核的平台不會出現評分或排名，查核完成但證據不足以評分的標示「未評分」。</div>
+
+  {realPlatforms.length > 0 && (
+    <>
+      <h2>最新查核</h2>
+      <div class="az">{realPlatforms.map((p) => <a href={reviewHref(p)}>{p.name}評價</a>)}</div>
+    </>
+  )}
 
   <h2>依分類查</h2>
   <div class="grid">

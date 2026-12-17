@@ -10,7 +10,7 @@ const searchText = [p.name, ...p.aliases, ...p.tags].join(' ').toLowerCase();
   <p class="meta">
     {p.score !== null
       ? <span class="score">編輯評分 {p.score} / 10</span>
-      : <span class="score pending">待查核</span>}
+      : <span class="score pending">{p.checkedAt ? '未評分' : '待查核'}</span>}
     {p.officialDomain && <> · 官網 {p.officialDomain}</>}
     {p.checkedAt && <> · 核對 {p.checkedAt}</>}
   </p>
