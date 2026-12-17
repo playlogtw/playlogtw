@@ -1,9 +1,14 @@
 {
   // Cloudflare Workers static assets: serves the Astro build output.
+  // The Worker script only handles old-site 410s and the www redirect.
   // Deploy command (Cloudflare dashboard / Workers Builds): npx wrangler deploy
   "name": "playlogtw",
+  "main": "src/worker.js",
   "compatibility_date": "2025-01-01",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   }
 }
