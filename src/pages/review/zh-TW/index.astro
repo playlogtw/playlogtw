@@ -11,7 +11,7 @@ const az = [...realPlatforms].sort((a, b) => a.name.localeCompare(b.name, 'zh-TW
 const faq = [
   { q: '平台是怎麼分類的？', a: '先按產品分成現金娛樂城、國際運彩、加密貨幣平台與社交遊戲四組，不同類型不混在一起排名，分數也不可跨組比較。' },
   { q: '收錄代表推薦嗎？', a: '不代表。收錄只是完成查核並公開紀錄；評分反映證據完整度與條款風險，不保證出金或資金安全。' },
-  { q: '為什麼有些分類還沒有平台？', a: '評測逐批查核中。未完成官網、條款與付款規則核對的平台不會先上架，也不會先給分數。' },
+  { q: '為什麼平台都顯示未評分？', a: '本站先公開查核證據，不急著給分。出金速度與成功率未經實測前不評分，避免用分數誤導讀者；查不到的事項會標示未能查證。' },
 ];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '台灣平台評測總覽', url: `${site.url}/review/zh-TW/`, inLanguage: 'zh-TW' },
@@ -27,7 +27,7 @@ const jsonLd = [
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '評測總覽' }]} />
   <p class="eyebrow">台灣 · 平台評測總覽</p>
   <h1>台灣平台評測總覽</h1>
-  <p class="lede">先分清是哪一類，再看同類排行；不同類型不混在一起排名次。收錄不等於推薦，分數也不保證出金。</p>
+  <p class="lede">目前已查核 {realPlatforms.length} 家平台。先分清是哪一類，再看同類清單；不同類型不混在一起排名次。收錄不等於推薦，未評分也不保證出金。</p>
 
   <div class="toolbar">
     <input id="search" type="search" placeholder="找某一間平台（名稱或別名）" aria-label="搜尋平台" />
