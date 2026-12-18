@@ -20,8 +20,17 @@ const topics = {
     faq: [
       { q: '出金一直審核中，怎麼判斷是否異常？', a: '先比對申請時間、條款承諾的審核期與目前狀態，請客服書面說明延誤原因。條款沒寫、客服不說明或改要求補款時，不要再付錢，並保存申請與回覆。' },
       { q: '客服要求補稅、保證金、解凍費正常嗎？', a: '要先停下來。出金前要求額外付款是常見詐騙話術；保存對話與付款要求，不要再付款，可以撥 165 反詐騙專線諮詢。' },
+      { q: '平台說我異常下注、沒收盈利，怎麼辦？', a: '先要求平台書面說明依據條款與注單明細，保存條款截圖、投注紀錄與對話。多家平台條款寫明平台保留最終解釋權，台灣也沒有主管機關受理這類申訴；金額大或涉及詐欺話術時，撥 165 或報案。' },
+      { q: '出金成功就代表平台安全合法嗎？', a: '不代表。小額出金成功只證明該次交易完成；平台金流若使用人頭帳戶，玩家帳戶可能被列警示，網路賭博本身也涉刑法第 266 條罰金。' },
+      { q: '165 通報或停止解析代表平台是詐騙嗎？', a: '不等於法院認定。165 通報是民眾通報紀錄，停止解析是行政處置；兩者都是風險訊號，要配合判決、條款與經營主體揭露一起判讀。' },
     ],
-    filter: (tags: string[]) => tags.includes('出金風險'),
+    body: [
+      ['不出金常見的四種說法', '本站查核 10 家平台的條款與判決後，出金卡關最常出現四種理由：流水未達標、帳號或 IP 異常、被認定「不正常遊戲行為」或套利、多帳號。這些條款在多家平台都寫明平台有權凍結帳號、沒收盈利，甚至只退最後一筆儲值，且保留最終解釋權。換句話說，條款本身就給了平台不付的依據，爭議時玩家在台灣沒有主管機關可以申訴。'],
+      ['先看條款，再看客服說法', '申請出金前，先截圖保存優惠條款與流水倍數，算清楚（本金＋紅利）×流水倍數是否達標；客服若以流水不足拒付，要求對方書面指出是哪一條、哪幾筆注單。只回「系統判定」而無法核對的，保存完整對話，不要追加儲值去「補流水」。'],
+      ['要求再匯錢才能出金，是警訊', '補稅、保證金、解凍費、帳戶驗證金，都是判決與 165 通報中反覆出現的話術。正常出金流程不會要求先匯一筆錢才能領錢。遇到這種要求，先停手，保存對話、帳號與匯款資訊，撥打 165 反詐騙專線；若已匯款，盡快聯繫銀行詢問止付可能。'],
+      ['出金入帳後也不是沒事', '法院判決記載，平台金流常使用人頭或承租帳戶收付款；玩家帳戶若與洗錢金流往來，可能被列為警示帳戶，或因網路賭博涉刑法第 266 條罰金，贏得的錢也可能被沒收。出金成功不等於合法或安全。'],
+    ],
+    filter: (tags: string[]) => tags.some((t) => ['165通報', '停止解析', '機房判決', '集團判決'].includes(t)),
   },
   'closed-platforms': {
     title: '停業與冒名平台查核',
@@ -36,8 +45,16 @@ const topics = {
     faq: [
       { q: '網站打不開就是詐騙嗎？', a: '不等於。停業、維護或網域問題都可能讓網站打不開；要對照公告、官方紀錄與日期判讀。' },
       { q: '被冒名代表品牌本身有問題嗎？', a: '不代表。冒名紀錄只證明該網址不是官方網站，品牌本身的狀態要看其評測與官方紀錄。' },
+      { q: '怎麼查一個娛樂城有沒有牌照？', a: '要求平台提供持牌公司全名與牌照號碼，再到發照機關官方名冊核對。PAGCOR 離岸網路博弈執照已於 2024-12-15 全數取消；沒有公司名與號碼的牌照宣稱無法查證。' },
+      { q: '平台換網址是正常嗎？', a: '換網址本身不證明詐騙，但多網域並存、說法不一致會讓玩家無法確認哪個入口由原經營者負責，也更容易誤入冒名站。查核時要看新舊網域是否有官方互相指向。' },
     ],
-    filter: (_tags: string[], status?: string) => status === 'closed' || status === 'impersonated',
+    body: [
+      ['同名網站是最常見的陷阱', '本站查核中反覆出現同一品牌多個網域並存：宣稱唯一官網卻有多個入口、舊網域被重新註冊轉作無關用途、台灣頁面自稱官方卻導流到另一家平台。查狀態時要用完整網址，不要只看品牌名稱與 Logo。'],
+      ['四種紀錄，證據強度不同', '官方紀錄（165 停止解析、法院判決載明網域）證據最強；已證實冒名證明該網址不是官方站；停業或無法連線只是觀察當天的狀態；玩家投訴是單方說法，需要其他紀錄交叉驗證。本站每篇評測都分開標示這四類，不混為一談。'],
+      ['牌照宣稱怎麼查', '先看平台有沒有揭露持牌公司全名與牌照號碼，再到發照機關名冊核對。菲律賓 PAGCOR 已於 2024-12-15 取消全部離岸網路博弈執照，宣稱持有有效 PAGCOR 離岸牌照的說法與官方公告牴觸；只有牌照圖案、沒有號碼與公司名的，一律當作未證實。'],
+      ['舊連結不要直接登入', '歷史網域可能已被他人重新註冊，舊書籤、舊訊息裡的登入連結可能通往無關甚至冒名網站。輸入帳密前，先確認網域與本站評測頁記載的查核結果一致；要求補款解凍的，先撥 165。'],
+    ],
+    filter: (_tags: string[], status?: string) => status === 'closed' || status === 'impersonated' || status === 'pending',
   },
 } as const;
 
@@ -46,11 +63,14 @@ export function getStaticPaths() {
 }
 const topic = topics[Astro.params.topic as keyof typeof topics];
 const list = realPlatforms.filter((p) => topic.filter(p.tags, p.status));
-const jsonLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: topic.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: '首頁', item: `${site.url}/` },
   { '@type': 'ListItem', position: 2, name: '評測總覽', item: `${site.url}/review/zh-TW/` },
   { '@type': 'ListItem', position: 3, name: topic.title, item: `${site.url}/review/zh-TW/topics/${Astro.params.topic}/` },
-]};
+  ]},
+];
 ---
 <BaseLayout title={topic.title} description={topic.lede} jsonLd={jsonLd}>
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '評測總覽', href: '/review/zh-TW/' }, { label: topic.title }]} />
@@ -62,6 +82,13 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
   <ol>
     {topic.steps.map(([t, d]) => <li><strong>{t}：</strong>{d}</li>)}
   </ol>
+
+  {topic.body.map(([t, d]) => (
+    <>
+      <h2>{t}</h2>
+      <p>{d}</p>
+    </>
+  ))}
 
   <h2>相關平台紀錄</h2>
   {list.length > 0 ? (
