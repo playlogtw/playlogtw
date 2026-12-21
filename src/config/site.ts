@@ -16,4 +16,5 @@ export const nav = [
   { label: 'USDT', href: '/review/zh-TW/rankings/crypto-casino/' },
   { label: '社交遊戲', href: '/review/zh-TW/rankings/social-games/' },
   { label: '出金風險', href: '/review/zh-TW/topics/payout-risk/' },
+  { label: '體驗金查核', href: '/review/zh-TW/topics/bonus-experience/' },
 ] as const;
