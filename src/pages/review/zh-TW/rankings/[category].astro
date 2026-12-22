@@ -13,8 +13,11 @@ const category = Astro.params.category as CategorySlug;
 const c = categories[category];
 const list = byCategory(category);
 const isCasino = category === 'casino';
-const pageTitle = isCasino ? `娛樂城推薦與評價查核：${list.length} 家編輯評分與出金風險` : `${c.label}排名與評價`;
-const pageH1 = isCasino ? '娛樂城推薦與評價查核' : `${c.label}排名`;
+const isSocial = category === 'social-games';
+const pageTitle = isCasino ? `娛樂城推薦與評價查核：${list.length} 家編輯評分與出金風險`
+  : isSocial ? `LINE娛樂城推薦與社交遊戲評價查核：${list.length} 款編輯評分`
+  : `${c.label}排名與評價`;
+const pageH1 = isCasino ? '娛樂城推薦與評價查核' : isSocial ? 'LINE娛樂城推薦與社交遊戲評價查核' : `${c.label}排名`;
 const faq = [
   { q: `${c.label}排名怎麼排？`, a: '按編輯評分由高到低（滿分 10）；同分時看證據完整度，再按名稱。評分依官網、營運公司、條款、付款與出金規則、實名驗證和公開投訴等證據，不是玩家評星，也不是出金成功率。' },
   { q: '排第一就可以放心儲值嗎？', a: '不行。排在前面只表示查得到的證據比較完整，不代表安全、在台合法或保證出金。儲值前仍要逐一核對所在地限制、條款與出金規則。' },
@@ -29,7 +32,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '評測總覽', href: '/review/zh-TW/' }, { label: `${c.label}排名` }]} />
   <p class="eyebrow">台灣 · 編輯評分排名</p>
   <h1>{pageH1}</h1>
-  <p class="lede">{isCasino ? `找娛樂城推薦之前，先看查核證據。本頁是依公開標準計分的查核清單，不是推薦名單；` : c.description}分數不是推薦，也不保證出金。其他分類請看<a href="/review/zh-TW/">評測總覽</a>。</p>
+  <p class="lede">{isCasino ? `找娛樂城推薦之前，先看查核證據。本頁是依公開標準計分的查核清單，不是推薦名單；` : isSocial ? `找 LINE 娛樂城推薦之前，先分清楚：本頁是遊戲幣不能換現金的社交遊戲查核清單，不是推薦名單，也不是現金娛樂城；` : c.description}分數不是推薦，也不保證出金。其他分類請看<a href="/review/zh-TW/">評測總覽</a>。</p>
 
   {list.length > 0 ? (
     <>
