@@ -17,4 +17,5 @@ export const nav = [
   { label: '社交遊戲', href: '/review/zh-TW/rankings/social-games/' },
   { label: '出金風險', href: '/review/zh-TW/topics/payout-risk/' },
   { label: '體驗金查核', href: '/review/zh-TW/topics/bonus-experience/' },
+  { label: '百家樂', href: '/guide/baccarat/' },
 ] as const;
