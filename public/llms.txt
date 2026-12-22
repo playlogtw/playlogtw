@@ -1,0 +1,33 @@
+# PlayLogTW 娛樂城查核誌
+
+> 台灣平台查核網站。逐家核對娛樂城、運彩、加密貨幣賭場與社交遊戲的官網身分、經營公司、牌照揭露、服務條款、出金規則，並對照司法院判決與 165 反詐騙開放資料。查不到的項目標示「未能查證」，不用宣傳文案補齊。
+
+重要聲明：
+- 本站不放代理連結、不推薦任何平台、不提供註冊或儲值導流。
+- 編輯評分（滿分 10）依公開標準計分：詐騙與判決紀錄 4 分、出金條款與糾紛 3 分、優惠活動透明度 2 分、經營與牌照揭露 1 分。出金速度與成功率未測試、不計分；分數不可跨分類比較，也不是推薦。
+- 在台灣以網際網路賭博財物涉刑法第 266 條罰金；經營或代理招攬涉第 268 條。境外牌照不使在台參與合法化。
+
+## 主要頁面
+
+- [評測總覽](https://playlogtw.com/review/zh-TW/): 全部已查核平台與分類
+- [娛樂城推薦與評價查核](https://playlogtw.com/review/zh-TW/rankings/casino/): 現金娛樂城查核清單（不是推薦名單）
+- [LINE娛樂城推薦與社交遊戲評價查核](https://playlogtw.com/review/zh-TW/rankings/social-games/): 遊戲幣不能換現金的社交遊戲
+- [運彩排名與評價](https://playlogtw.com/review/zh-TW/rankings/sportsbook/)
+- [USDT 加密貨幣賭場排名與評價](https://playlogtw.com/review/zh-TW/rankings/crypto-casino/)
+- [關於與查核方法](https://playlogtw.com/about/)
+
+## 查核專題
+
+- [娛樂城不出金與出金風險怎麼辦](https://playlogtw.com/review/zh-TW/topics/payout-risk/)
+- [娛樂城體驗金查核](https://playlogtw.com/review/zh-TW/topics/bonus-experience/): 流水倍數、提領限制與已查核平台優惠條款對照表
+- [停業與冒名平台查核](https://playlogtw.com/review/zh-TW/topics/closed-platforms/)
+
+## 遊戲規則與機率
+
+- [百家樂規則與機率總覽](https://playlogtw.com/guide/baccarat/)
+- [百家樂基本玩法流程](https://playlogtw.com/guide/baccarat/how-to-play/)
+- [百家樂賠率與莊家優勢](https://playlogtw.com/guide/baccarat/odds/)
+
+## 完整索引
+
+- [Sitemap](https://playlogtw.com/sitemap-index.xml)
