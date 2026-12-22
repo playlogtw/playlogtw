@@ -8,6 +8,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   line-height:1.75;font-size:17px}
 a{color:var(--accent);text-decoration:none}
+p a,li a,td a{text-decoration:underline;text-underline-offset:2px}
 a:hover{text-decoration:underline}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 header.site{position:sticky;top:0;background:rgba(10,15,20,.92);backdrop-filter:blur(6px);
