@@ -11,12 +11,24 @@ const GONE_HTML = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>頁面已移除｜PlayLogTW</title>
+<title>頁面已移除｜PlayLogTW 娛樂城查核誌</title>
+<style>
+body{margin:0;background:#0a0f14;color:#e8eef4;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:64px 20px}
+h1{font-size:2rem;margin:0 0 16px}
+p{color:#9fb0c0;line-height:1.7}
+a{color:#ff7a1a}
+.brand{font-weight:800;font-size:1.25rem;color:#e8eef4;text-decoration:none}
+.brand span{color:#ff7a1a}
+</style>
 </head>
 <body>
+<main>
+<p><a class="brand" href="/">PlayLog<span>TW</span></a></p>
 <h1>這個頁面已移除</h1>
 <p>PlayLogTW 已改版，舊內容不再提供。</p>
-<p><a href="/">前往 PlayLogTW 首頁</a> · <a href="/review/zh-TW/">台灣平台評測總覽</a></p>
+<p><a href="/">前往 PlayLogTW 首頁</a> · <a href="/review/zh-TW/">台灣平台評測總覽</a> · <a href="/guide/baccarat/">百家樂規則與機率</a></p>
+</main>
 </body>
 </html>`;
 
