@@ -1,11 +1,12 @@
 ---
 import { reviewHref, type Platform } from '../data/platforms';
-interface Props { platform: Platform; rank?: number }
-const { platform: p, rank } = Astro.props;
+interface Props { platform: Platform; rank?: number; headingLevel?: 2 | 3 }
+const { platform: p, rank, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const searchText = [p.name, ...p.aliases, ...p.tags].join(' ').toLowerCase();
 ---
 <article class="card" data-search={searchText} data-category={p.category}>
-  <h3>{rank !== undefined && `${rank}. `}<a href={reviewHref(p)}>{p.name}</a></h3>
+  <Heading>{rank !== undefined && `${rank}. `}<a href={reviewHref(p)}>{p.name}</a></Heading>
   <p>{p.summary}</p>
   <p class="meta">
     {p.score !== null

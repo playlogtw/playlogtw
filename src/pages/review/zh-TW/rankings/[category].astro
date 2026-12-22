@@ -40,7 +40,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
         <input id="search" type="search" placeholder={`在 ${list.length} 間裡找`} aria-label="搜尋平台" />
       </div>
       <div class="grid">
-        {list.map((p, i) => <PlatformCard platform={p} rank={i + 1} />)}
+        {list.map((p, i) => <PlatformCard platform={p} rank={i + 1} headingLevel={2} />)}
       </div>
     </>
   ) : (
