@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import { site } from '../../../../config/site';
+const faq = [{ q: '百家樂押莊的莊家優勢是多少？', a: '抽 5% 佣金時約 1.06%，是百家樂主要押法中最低的，但仍是負期望。' },
+{ q: '為什麼押和賠率看起來高卻最差？', a: '和的機率只有 9.52%，公平賠率應約 9.5 賠 1，實際只賠 8 賠 1，差距就是 14.36% 的莊家優勢。' },
+{ q: '副數不同機率會變嗎？', a: '會小幅變動。6 副或 1 副的機率與 8 副接近但不相同，本頁數字以最常見的 8 副為準。' },
+{ q: '百家樂有可能長期贏錢嗎？', a: '三種主要押法期望值都是負的，長期結果會趨近莊家優勢；短期輸贏是波動，不是技巧。' },
+{ q: '免傭百家樂和抽傭版哪個莊家優勢低？', a: '抽傭版押莊 1.06%，免傭版約 1.46%，抽傭版較低。' }];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<BaseLayout title="百家樂賠率與莊家優勢：押莊、押閒、押和機率計算" description="百家樂機率精確計算：莊贏 45.86%、閒贏 44.62%、和 9.52%，莊家優勢與佣金、免傭版差別一次算清楚。" jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '百家樂賠率與莊家優勢' }]} />
+  <p class="eyebrow">遊戲規則與機率查核</p>
+  <h1>百家樂賠率與莊家優勢</h1>
+<h2>機率怎麼來的</h2>
+<p>標準百家樂用 8 副牌共 416 張：牌值 0 的有 128 張（10、J、Q、K），1–9 各 32 張。把所有可能的發牌序列（閒、莊、閒、莊，必要時各補一張）依補牌規則枚舉並加權，得到精確機率：</p>
+<ul><li>莊贏：45.8597%</li><li>閒贏：44.6247%</li><li>和：9.5156%</li></ul>
+<p>莊贏較高，是因為莊家在閒家補牌後才決定補不補，規則本身偏向莊家。</p>
+<h2>莊家優勢計算</h2>
+<p>莊家優勢＝玩家每押 100 元，長期平均損失多少。</p>
+<p><strong>押莊</strong>（1 賠 1，贏抽 5% 佣金）：贏的機率 45.8597%，贏 95 元；輸的機率 44.6247%，輸 100 元；和退回。期望值＝0.458597×95－0.446247×100＝－1.06 元，莊家優勢 1.06%。</p>
+<p><strong>押閒</strong>（1 賠 1）：期望值＝0.446247×100－0.458597×100＝－1.24 元，莊家優勢 1.24%。</p>
+<p><strong>押和</strong>（8 賠 1）：期望值＝0.095156×800－0.904844×100＝－14.36 元，莊家優勢 14.36%。即使賠 9 賠 1，莊家優勢仍有 4.84%，遠高於押莊押閒。</p>
+<table><thead><tr><th>押法</th><th>賠率</th><th>莊家優勢</th><th>每押 100 元平均損失</th></tr></thead><tbody><tr><td>莊</td><td>1 賠 1 抽 5%</td><td>1.06%</td><td>1.06 元</td></tr><tr><td>閒</td><td>1 賠 1</td><td>1.24%</td><td>1.24 元</td></tr><tr><td>和</td><td>8 賠 1</td><td>14.36%</td><td>14.36 元</td></tr><tr><td>莊（免傭，6 點贏賠一半）</td><td>1 賠 1</td><td>1.46%</td><td>1.46 元</td></tr></tbody></table>
+<h2>免傭版為什麼不划算</h2>
+<p>免傭版不抽佣金，但莊以 6 點贏只賠一半。莊以 6 點獲勝的機率約 5.3864%，這部分少賠的金額超過省下的佣金，押莊莊家優勢從 1.06% 升到約 1.46%。看到「免傭」先算這筆帳。</p>
+<h2>機率不會因為看路改變</h2>
+<p>每一局的機率只由剩餘牌組成決定，過去開莊開閒的路紙紀錄不影響下一局。倍投、跟單、看路都改變不了期望值，只改變輸贏的分布形狀。玩法流程見<a href="/guide/baccarat/how-to-play/">百家樂基本玩法流程</a>，總覽見<a href="/guide/baccarat/">百家樂規則與機率總覽</a>。</p>
+<p>線上平台的百家樂還要加上平台風險：條款、流水與出金查核見<a href="/review/zh-TW/">評測總覽</a>、<a href="/review/zh-TW/topics/bonus-experience/">體驗金查核</a>與<a href="/review/zh-TW/topics/payout-risk/">出金風險專題</a>。</p>
+
+  <h2>常見問題</h2>
+  <Faq items={faq} />
+  <p>相關查核：<a href="/review/zh-TW/topics/payout-risk/">出金風險專題</a> · <a href="/review/zh-TW/topics/bonus-experience/">體驗金查核</a> · <a href="/review/zh-TW/">評測總覽</a></p>
+</BaseLayout>

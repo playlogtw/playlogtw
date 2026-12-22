@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import { site } from '../../../../config/site';
+const faq = [{ q: '百家樂 10、J、Q、K 算幾點？', a: '都算 0 點。A 算 1 點，其餘照牌面，總和只看個位數。' },
+{ q: '什麼是例牌？', a: '前兩張合計 8 或 9 點，雙方都不補牌直接比大小。9 點例牌最大。' },
+{ q: '閒家 6 點為什麼不補牌？', a: '規則規定閒家 6–7 點停牌。補牌規則是固定的，玩家不能自己決定補不補。' },
+{ q: '和局時押莊押閒的錢呢？', a: '退回本金，不輸不贏；只有押和的人贏得賠付。' },
+{ q: '線上百家樂規則一樣嗎？', a: '真人視訊百家樂多用同一套補牌規則，但副數、佣金、邊注賠率各平台不同，參與前先看條款；平台風險見[評測總覽](/review/zh-TW/)與[出金風險專題](/review/zh-TW/topics/payout-risk/)。' }];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<BaseLayout title="百家樂基本玩法流程：牌值、發牌與補牌規則表" description="百家樂教學：A 到 K 牌值怎麼算、閒莊補牌規則表、例牌與和局處理，一次看懂標準 8 副牌百家樂流程。" jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '百家樂基本玩法流程' }]} />
+  <p class="eyebrow">遊戲規則與機率查核</p>
+  <h1>百家樂基本玩法流程</h1>
+<h2>牌值計算</h2>
+<p>A 算 1 點，2–9 照牌面，10、J、Q、K 算 0 點。兩張牌相加只看個位數，例如 7＋8＝15，算 5 點；9＋9＝18，算 8 點。點數最大 9，最小 0。</p>
+<h2>發牌流程</h2>
+<ol><li>玩家先下注押莊、押閒或押和（邊注另計）。</li><li>閒家、莊家各發兩張牌，閒家先開。</li><li>任一方兩張合計 8 或 9 點稱為例牌（Natural），直接比大小，不再補牌。</li><li>沒有例牌時，依補牌規則決定閒家是否補第三張，再決定莊家是否補。</li><li>補牌結束後比點數，接近 9 者勝；同點為和，押莊押閒退回本金。</li></ol>
+<h2>閒家補牌規則</h2>
+<p>閒家兩張合計 0–5 點必須補牌，6–7 點停牌，8–9 點例牌不補。</p>
+<h2>莊家補牌規則表</h2>
+<p>莊家是否補牌，取決於莊家點數與閒家第三張牌：</p>
+<table><thead><tr><th>莊家點數</th><th>閒家未補牌（6–7 點停牌）</th><th>閒家第三張牌</th></tr></thead><tbody><tr><td>0–2</td><td>補牌</td><td>一律補牌</td></tr><tr><td>3</td><td>補牌</td><td>第三張是 8 時停牌，其餘補牌</td></tr><tr><td>4</td><td>補牌</td><td>第三張 2–7 補牌，其餘停牌</td></tr><tr><td>5</td><td>補牌</td><td>第三張 4–7 補牌，其餘停牌</td></tr><tr><td>6</td><td>停牌</td><td>第三張 6–7 補牌，其餘停牌</td></tr><tr><td>7</td><td>停牌</td><td>停牌</td></tr><tr><td>8–9</td><td>例牌，不補</td><td>例牌，不補</td></tr></tbody></table>
+<p>這張表是百家樂機率的來源：莊家看得到閒家第三張才決定補不補，因此莊贏機率（45.86%）高於閒贏（44.62%），賭場用 5% 佣金平衡。計算見<a href="/guide/baccarat/odds/">百家樂賠率與莊家優勢</a>。</p>
+<h2>免傭百家樂差在哪</h2>
+<p>免傭版押莊贏不抽佣金，但莊家以 6 點獲勝時只賠一半（例如押 100 贏 50）。莊以 6 點贏的機率約 5.39%，換算後押莊莊家優勢約 1.46%，高於抽傭版的 1.06%。「免傭」是行銷說法，數學上不比較划算。</p>
+
+  <h2>常見問題</h2>
+  <Faq items={faq} />
+  <p>相關查核：<a href="/review/zh-TW/topics/payout-risk/">出金風險專題</a> · <a href="/review/zh-TW/topics/bonus-experience/">體驗金查核</a> · <a href="/review/zh-TW/">評測總覽</a></p>
+</BaseLayout>

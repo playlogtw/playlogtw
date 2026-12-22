@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Faq from '../../../components/Faq.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { site } from '../../../config/site';
+const faq = [{ q: '百家樂押莊還是押閒機率比較高？', a: '莊贏機率 45.86%，高於閒贏 44.62%，但押莊贏要抽 5% 佣金，換算莊家優勢押莊 1.06%、押閒 1.24%，兩者接近。' },
+{ q: '百家樂和牌值得押嗎？', a: '和的機率 9.52%，賠 8 賠 1 的莊家優勢 14.36%，長期平均每押 100 元損失約 14.4 元，是三種押法中最差的。' },
+{ q: '百家樂需要記牌或看路嗎？', a: '不需要，也沒有效果。每局獨立，過去開莊開閒的紀錄不改變下一局機率。' },
+{ q: '免傭百家樂比較划算嗎？', a: '不一定。免傭版莊以 6 點贏只賠一半，押莊莊家優勢約 1.46%，反而高於抽 5% 佣金的 1.06%。' }];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<BaseLayout title="百家樂規則與機率總覽：玩法、賠率與莊家優勢" description="百家樂怎麼玩、押莊押閒機率差多少、和牌賠率為什麼最差。本頁整理 8 副牌百家樂的規則、補牌表與機率計算，不教下注策略。" jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '百家樂規則與機率總覽' }]} />
+  <p class="eyebrow">遊戲規則與機率查核</p>
+  <h1>百家樂規則與機率總覽</h1>
+<p>百家樂（Baccarat）是比點數的遊戲：閒家與莊家各發兩張牌，點數接近 9 的一方獲勝，玩家可以押莊、押閒或押和。本頁整理標準 8 副牌百家樂的規則與機率，數字以程式精確枚舉全部發牌序列計算，不是經驗估計。</p>
+<h2>三個結果的機率</h2>
+<table><thead><tr><th>結果</th><th>機率</th><th>一般賠率</th><th>莊家優勢</th></tr></thead><tbody><tr><td>莊贏</td><td>45.86%</td><td>1 賠 1，贏抽 5% 佣金</td><td>1.06%</td></tr><tr><td>閒贏</td><td>44.62%</td><td>1 賠 1</td><td>1.24%</td></tr><tr><td>和</td><td>9.52%</td><td>8 賠 1</td><td>14.36%</td></tr></tbody></table>
+<p>莊贏機率比閒贏高，是因為補牌規則對莊有利；佣金就是為了平衡這個差距。押和的莊家優勢高達 14.36%，是三者中最差的選擇，原因在賠率篇說明。</p>
+<h2>本集群目錄</h2>
+<ul><li><a href="/guide/baccarat/how-to-play/">百家樂基本玩法流程</a>：牌值計算、發牌順序、補牌規則表</li><li><a href="/guide/baccarat/odds/">百家樂賠率與莊家優勢</a>：機率怎麼算、佣金與免傭差別</li><li>百家樂和牌與對子邊注（撰寫中）</li><li>百家樂看路的數學真相（撰寫中）</li><li>線上百家樂風險與出金查核（撰寫中）</li></ul>
+<h2>先講清楚</h2>
+<p>百家樂每一局獨立，前一局結果不影響下一局機率；任何看路、跟單或倍投方法都改變不了莊家優勢。在台灣以網際網路賭博財物涉刑法第 266 條罰金，境外平台牌照不使參與合法化。平台查核見<a href="/review/zh-TW/">評測總覽</a>，出金問題見<a href="/review/zh-TW/topics/payout-risk/">出金風險專題</a>。</p>
+
+  <h2>常見問題</h2>
+  <Faq items={faq} />
+  <p>相關查核：<a href="/review/zh-TW/topics/payout-risk/">出金風險專題</a> · <a href="/review/zh-TW/topics/bonus-experience/">體驗金查核</a> · <a href="/review/zh-TW/">評測總覽</a></p>
+</BaseLayout>
