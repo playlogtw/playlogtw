@@ -11,7 +11,7 @@ const GONE_HTML = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>頁面已移除｜PlayLogTW 娛樂城查核誌</title>
+<title>頁面已移除｜PlayLogTW</title>
 <style>
 body{margin:0;background:#0a0f14;color:#e8eef4;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
 main{max-width:760px;margin:0 auto;padding:64px 20px}
