@@ -1,4 +1,5 @@
 ---
+import Byline from '../../../components/Byline.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Faq from '../../../components/Faq.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
@@ -13,6 +14,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '百家樂規則與機率總覽' }]} />
   <p class="eyebrow">遊戲規則與機率查核</p>
   <h1>百家樂規則與機率總覽</h1>
+  <Byline publishedAt="2026-12-22" updatedAt="2026-12-23" />
 <p>百家樂（Baccarat）是比點數的遊戲：閒家與莊家各發兩張牌，點數接近 9 的一方獲勝，玩家可以押莊、押閒或押和。本頁整理標準 8 副牌百家樂的規則與機率，數字以程式精確枚舉全部發牌序列計算，不是經驗估計。</p>
 <h2>三個結果的機率</h2>
 <table><thead><tr><th>結果</th><th>機率</th><th>一般賠率</th><th>莊家優勢</th></tr></thead><tbody><tr><td>莊贏</td><td>45.86%</td><td>1 賠 1，贏抽 5% 佣金</td><td>1.06%</td></tr><tr><td>閒贏</td><td>44.62%</td><td>1 賠 1</td><td>1.24%</td></tr><tr><td>和</td><td>9.52%</td><td>8 賠 1</td><td>14.36%</td></tr></tbody></table>

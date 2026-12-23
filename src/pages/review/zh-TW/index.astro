@@ -1,4 +1,5 @@
 ---
+import Byline from '../../../components/Byline.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PlatformCard from '../../../components/PlatformCard.astro';
 import Faq from '../../../components/Faq.astro';
@@ -27,6 +28,7 @@ const jsonLd = [
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '評測總覽' }]} />
   <p class="eyebrow">台灣 · 平台評測總覽</p>
   <h1>台灣平台評測總覽</h1>
+  <Byline publishedAt="2026-12-17" updatedAt="2026-12-22" />
   <p class="lede">目前已查核 {realPlatforms.length} 家平台。先分清是哪一類，再看同類清單；不同類型不混在一起排名次。收錄不等於推薦，分數也不保證出金。</p>
 
   <div class="toolbar">

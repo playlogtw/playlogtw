@@ -57,3 +57,5 @@ footer.site nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .card{transition:border-color .15s ease}
 .card:hover{border-color:var(--accent)}
 ::selection{background:var(--accent);color:var(--accent-ink)}
+
+.byline{color:var(--muted);font-size:.9rem;margin:.4em 0 1.2em}

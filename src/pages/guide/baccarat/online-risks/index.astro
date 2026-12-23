@@ -1,4 +1,5 @@
 ---
+import Byline from '../../../../components/Byline.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Faq from '../../../../components/Faq.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
@@ -13,6 +14,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '數據來源與計算方法' }]} />
   <p class="eyebrow">遊戲規則與機率查核</p>
   <h1>數據來源與計算方法</h1>
+  <Byline publishedAt="2026-12-23" updatedAt="2026-12-23" />
 <ul><li>範圍：本站已查核現金娛樂城 29 家（active 14、pending 身分未確認 12、closed 停業 2、impersonated 冒名 1），不含範例條目；全站共 50 家平台。</li><li>方法：逐家讀評測條目的 official／payments／bonuses／games 章節文字，統計條款是否載明凍結、沒收、最終解釋、實名驗證、流水等字樣與內容。條款讀不到或身分未確認者不推測，維持「未能查證」。</li><li>active 14 家中：payments 章節載明凍結條款 11 家、沒收條款 8 家、平台最終解釋／決定 9 家、實名或 KYC 要求 10 家、流水或投注量門檻 13 家。</li><li>經營揭露：active 14 家中 12 家 official 章節明載公司或牌照未揭露／未公開；贏家現行條款擷取 403 未能查證；明陞揭露公司名但兩版條款主體不一致、牌照號碼未能以名冊核實。29 家中沒有任何一家提出可在發照機關名冊核對的牌照。</li><li>出金速度與成功率本站全數未測試，頁面不做任何保證。</li></ul>
 <p># 第六頁</p>
 <ul><li>建議 slug：`/guide/baccarat/online-risks/`</li><li>SEO 標題：線上百家樂風險：真人視訊、洗碼流水與出金查核</li><li>Meta 描述：線上百家樂和實體牌桌差在哪？真人視訊與 RNG、流水倍數、出金上限、凍結沒收條款與代理補款詐騙，用本站查核 29 家娛樂城的證據整理。</li></ul>

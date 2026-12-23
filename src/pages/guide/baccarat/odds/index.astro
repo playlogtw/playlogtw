@@ -1,4 +1,5 @@
 ---
+import Byline from '../../../../components/Byline.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Faq from '../../../../components/Faq.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
@@ -14,6 +15,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '百家樂賠率與莊家優勢' }]} />
   <p class="eyebrow">遊戲規則與機率查核</p>
   <h1>百家樂賠率與莊家優勢</h1>
+  <Byline publishedAt="2026-12-22" updatedAt="2026-12-23" />
 <h2>機率怎麼來的</h2>
 <p>標準百家樂用 8 副牌共 416 張：牌值 0 的有 128 張（10、J、Q、K），1–9 各 32 張。把所有可能的發牌序列（閒、莊、閒、莊，必要時各補一張）依補牌規則枚舉並加權，得到精確機率：</p>
 <ul><li>莊贏：45.8597%</li><li>閒贏：44.6247%</li><li>和：9.5156%</li></ul>

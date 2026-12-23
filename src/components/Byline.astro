@@ -1,0 +1,14 @@
+---
+import { site } from '../config/site';
+interface Props { publishedAt: string; updatedAt: string }
+const { publishedAt, updatedAt } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  author: { '@type': 'Organization', name: site.author, url: `${site.url}/about/#editorial` },
+  publisher: { '@type': 'Organization', name: site.brand },
+  datePublished: publishedAt, dateModified: updatedAt,
+  mainEntityOfPage: new URL(Astro.url.pathname, site.url).href,
+};
+---
+<p class="byline">作者：<a href="/about/#editorial">娛樂城查核誌編輯部</a> · 發布 {publishedAt} · 更新 {updatedAt}</p>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

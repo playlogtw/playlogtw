@@ -1,4 +1,5 @@
 ---
+import Byline from '../../../../components/Byline.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Faq from '../../../../components/Faq.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
@@ -14,6 +15,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '百家樂基本玩法流程' }]} />
   <p class="eyebrow">遊戲規則與機率查核</p>
   <h1>百家樂基本玩法流程</h1>
+  <Byline publishedAt="2026-12-22" updatedAt="2026-12-23" />
 <h2>牌值計算</h2>
 <p>A 算 1 點，2–9 照牌面，10、J、Q、K 算 0 點。兩張牌相加只看個位數，例如 7＋8＝15，算 5 點；9＋9＝18，算 8 點。點數最大 9，最小 0。</p>
 <h2>發牌流程</h2>
@@ -26,6 +28,9 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
 <p>這張表是百家樂機率的來源：莊家看得到閒家第三張才決定補不補，因此莊贏機率（45.86%）高於閒贏（44.62%），賭場用 5% 佣金平衡。計算見<a href="/guide/baccarat/odds/">百家樂賠率與莊家優勢</a>。</p>
 <h2>免傭百家樂差在哪</h2>
 <p>免傭版押莊贏不抽佣金，但莊家以 6 點獲勝時只賠一半（例如押 100 贏 50）。莊以 6 點贏的機率約 5.39%，換算後押莊莊家優勢約 1.46%，高於抽傭版的 1.06%。「免傭」是行銷說法，數學上不比較划算。</p>
+
+  <h2>本站驗算</h2>
+  <p>本頁補牌規則表不是抄教學站的整理：本站以程式枚舉 8 副牌（416 張，牌值 0 共 128 張、1–9 各 32 張）所有發牌序列，逐一套用閒家與莊家補牌規則加權計算，得到莊贏 45.8597%、閒贏 44.6247%、和 9.5156%。莊家看得到閒家第三張牌才決定補不補，這個順序差就是莊贏機率較高的來源，5% 佣金則是賭場平衡差距的方式。</p>
 
   <h2>常見問題</h2>
   <Faq items={faq} />

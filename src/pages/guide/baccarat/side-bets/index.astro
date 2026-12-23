@@ -1,4 +1,5 @@
 ---
+import Byline from '../../../../components/Byline.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Faq from '../../../../components/Faq.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
@@ -13,6 +14,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '百家樂和牌與對子邊注：賠率為什麼最差' }]} />
   <p class="eyebrow">遊戲規則與機率查核</p>
   <h1>百家樂和牌與對子邊注：賠率為什麼最差</h1>
+  <Byline publishedAt="2026-12-23" updatedAt="2026-12-23" />
 <p>百家樂除了押莊、押閒、押和，還有對子、完美對子等邊注。邊注的共同點是賠率看起來高，但換算莊家優勢後，全部遠差於主注。本頁以 8 副牌精確計算每個邊注的機率與莊家優勢，玩法流程見<a href="/guide/baccarat/how-to-play/">百家樂基本玩法流程</a>，主注機率見<a href="/guide/baccarat/odds/">百家樂賠率與莊家優勢</a>。</p>
 <h2>邊注有哪些</h2>
 <ul><li><strong>和</strong>：閒莊同點，常見賠率 8 賠 1。</li><li><strong>閒對子／莊對子</strong>：指定一邊前兩張同牌面（例如兩張 7、兩張 K；10 與 J 牌面不同，不算對子），常見賠率 11 賠 1。</li><li><strong>任一邊對子</strong>：閒或莊任一邊成對子就賠，常見賠率 5 賠 1。</li><li><strong>完美對子</strong>：前兩張同牌面又同花色（例如兩張紅心 7）。多數規則是任一邊出現就賠，常見賠率 25 賠 1；下注前先確認平台定義的是任一邊還是指定一邊，兩者機率差一倍。</li></ul>

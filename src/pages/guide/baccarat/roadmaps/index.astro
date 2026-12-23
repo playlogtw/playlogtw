@@ -1,4 +1,5 @@
 ---
+import Byline from '../../../../components/Byline.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Faq from '../../../../components/Faq.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
@@ -13,6 +14,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '百家樂看路有用嗎：大路與珠盤路的數學真相' }]} />
   <p class="eyebrow">遊戲規則與機率查核</p>
   <h1>百家樂看路有用嗎：大路與珠盤路的數學真相</h1>
+  <Byline publishedAt="2026-12-23" updatedAt="2026-12-23" />
 <p>百家樂牌桌旁邊幾乎都有路紙：大路、珠盤路，還有大眼仔、小路、曱甴路等衍生路。很多人照著路紙的圖形決定押莊押閒。本頁說明這些路在記錄什麼，以及為什麼它們改變不了下一局的機率。基本規則見<a href="/guide/baccarat/how-to-play/">百家樂基本玩法流程</a>，機率計算見<a href="/guide/baccarat/odds/">百家樂賠率與莊家優勢</a>。</p>
 <h2>五種路在記什麼</h2>
 <table><thead><tr><th>路名</th><th>記錄方式</th><th>記的是什麼</th></tr></thead><tbody><tr><td>珠盤路</td><td>每局一格，依序填滿</td><td>每一局的原始結果，含和與對子標記</td></tr><tr><td>大路</td><td>連開同邊往下排，換邊才換列</td><td>莊閒連續段的長度與換邊時機</td></tr><tr><td>大眼仔路</td><td>比較大路相隔一列的形狀</td><td>大路圖形是否「整齊」，用紅藍表示</td></tr><tr><td>小路</td><td>比較大路相隔兩列的形狀</td><td>同上，間隔不同</td></tr><tr><td>曱甴路</td><td>比較大路相隔三列的形狀</td><td>同上，間隔再放大</td></tr></tbody></table>
@@ -26,6 +28,9 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
 <p>隨機序列本來就會出現連開、單跳、長龍等圖形，這是隨機的正常樣貌，不是規律。人腦擅長在隨機圖形裡找模式，加上只記得猜中的時候，就容易覺得看路有效。把任何一段路紙拿來回測「照圖形押」的結果，長期都會趨近莊家優勢，因為每一注的期望值都是負的，組合方式改變不了總和。</p>
 <h2>先講清楚</h2>
 <p>看路、跟單、倍投都改變不了莊家優勢，只改變輸贏分布與波動。邊注的機率同樣不受路紙影響，見<a href="/guide/baccarat/side-bets/">百家樂和牌與對子邊注</a>。在台灣以網際網路賭博財物涉刑法第 266 條罰金，境外平台牌照不使參與合法化。平台查核見<a href="/review/zh-TW/">評測總覽</a>，出金問題見<a href="/review/zh-TW/topics/payout-risk/">出金風險專題</a>，優惠條款見<a href="/review/zh-TW/topics/bonus-experience/">體驗金查核</a>。</p>
+
+  <h2>本站驗算</h2>
+  <p>本站以程式枚舉驗算的單局機率為莊贏 45.8597%、閒贏 44.6247%、和 9.5156%，每一局的機率只由剩餘牌組成決定，不由路紙決定。把這個機率重複模擬上萬局，連開、單跳與長龍都會自然出現，出現頻率與隨機序列一致——這正是路紙看起來有規律、實際上沒有預測力的原因。</p>
 
   <h2>常見問題</h2>
   <Faq items={faq} />
