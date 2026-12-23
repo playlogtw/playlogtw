@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+const faq = [{ q: '百家樂對子賠率 11 賠 1 划算嗎？', a: '不划算。對子機率約 7.47%，公平賠率約 12.39 賠 1，賠 11 賠 1 的莊家優勢是 10.36%，遠高於押莊的 1.06%。' },
+{ q: '10 和 J 算對子嗎？', a: '不算。對子看牌面是否相同，10、J、Q、K 彼此不算對子，兩張 K 才算。完美對子還要同花色。' },
+{ q: '完美對子 25 賠 1 的機率是多少？', a: '任一邊出現完美對子的機率約 3.35%，公平賠率約 28.90 賠 1，賠 25 賠 1 的莊家優勢約 13.03%。若平台定義為指定一邊，機率只有約 1.69%，下注前先看條款定義。' },
+{ q: '押和跟押對子哪個比較差？', a: '押和莊家優勢 14.36%，押對子 10.36%，押和更差；兩者都遠差於押莊、押閒。' },
+{ q: '很久沒開對子，下一局是不是比較容易開？', a: '不是。每一局機率由剩餘牌組成決定，過去沒開的紀錄不影響下一局，這是常見的賭徒謬誤。' }];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<BaseLayout title="百家樂和牌與對子邊注：賠率為什麼最差" description="百家樂押和、閒對子、莊對子、完美對子的機率精確計算：和 9.52%、對子 7.47%，邊注莊家優勢為什麼高達 10% 以上。" jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: '首頁', href: '/' }, { label: '百家樂', href: '/guide/baccarat/' }, { label: '百家樂和牌與對子邊注：賠率為什麼最差' }]} />
+  <p class="eyebrow">遊戲規則與機率查核</p>
+  <h1>百家樂和牌與對子邊注：賠率為什麼最差</h1>
+<p>百家樂除了押莊、押閒、押和，還有對子、完美對子等邊注。邊注的共同點是賠率看起來高，但換算莊家優勢後，全部遠差於主注。本頁以 8 副牌精確計算每個邊注的機率與莊家優勢，玩法流程見<a href="/guide/baccarat/how-to-play/">百家樂基本玩法流程</a>，主注機率見<a href="/guide/baccarat/odds/">百家樂賠率與莊家優勢</a>。</p>
+<h2>邊注有哪些</h2>
+<ul><li><strong>和</strong>：閒莊同點，常見賠率 8 賠 1。</li><li><strong>閒對子／莊對子</strong>：指定一邊前兩張同牌面（例如兩張 7、兩張 K；10 與 J 牌面不同，不算對子），常見賠率 11 賠 1。</li><li><strong>任一邊對子</strong>：閒或莊任一邊成對子就賠，常見賠率 5 賠 1。</li><li><strong>完美對子</strong>：前兩張同牌面又同花色（例如兩張紅心 7）。多數規則是任一邊出現就賠，常見賠率 25 賠 1；下注前先確認平台定義的是任一邊還是指定一邊，兩者機率差一倍。</li></ul>
+<h2>機率與莊家優勢對照</h2>
+<table><thead><tr><th>押法</th><th>機率</th><th>常見賠率</th><th>莊家優勢</th><th>每押 100 元平均損失</th></tr></thead><tbody><tr><td>莊（主注，抽 5% 佣金）</td><td>45.86%</td><td>1 賠 1</td><td>1.06%</td><td>1.06 元</td></tr><tr><td>閒（主注）</td><td>44.62%</td><td>1 賠 1</td><td>1.24%</td><td>1.24 元</td></tr><tr><td>閒對子／莊對子</td><td>7.47%</td><td>11 賠 1</td><td>10.36%</td><td>10.36 元</td></tr><tr><td>任一邊完美對子</td><td>3.35%</td><td>25 賠 1</td><td>13.03%</td><td>13.03 元</td></tr><tr><td>任一邊對子</td><td>14.38%</td><td>5 賠 1</td><td>13.71%</td><td>13.71 元</td></tr><tr><td>和</td><td>9.52%</td><td>8 賠 1</td><td>14.36%</td><td>14.36 元</td></tr></tbody></table>
+<p>邊注的莊家優勢約是主注的 8 到 13 倍。賠率數字大，只反映事件本身罕見，不代表划算；划不划算要看賠率和公平賠率的差距。</p>
+<h2>為什麼賠率總是差一截</h2>
+<p>以對子為例：指定一邊前兩張同牌面的機率是 31/415，約 7.47%。公平賠率應該約 12.39 賠 1，實際只賠 11 賠 1，差額就是 10.36% 的莊家優勢。和也一樣：機率 9.52% 的公平賠率約 9.51 賠 1，實際賠 8 賠 1，莊家優勢 14.36%。即使有平台賠和 9 賠 1，莊家優勢仍有 4.84%，還是主注的四倍左右。</p>
+<h2>兩邊同時對子有多罕見</h2>
+<p>閒莊兩邊同時成對子的機率約 0.56%，大約每 179 局出現一次。這類罕見事件常被拿來宣傳大賠率，但機率和賠率的差距才是成本所在，算法和上面相同。</p>
+<h2>先講清楚</h2>
+<p>邊注每一局獨立，連續沒開對子不會讓下一局更容易開；看路紀錄也改變不了邊注機率，原因見<a href="/guide/baccarat/roadmaps/">百家樂看路有用嗎</a>。在台灣以網際網路賭博財物涉刑法第 266 條罰金，境外平台牌照不使參與合法化。平台條款與出金查核見<a href="/review/zh-TW/">評測總覽</a>與<a href="/review/zh-TW/topics/payout-risk/">出金風險專題</a>，優惠流水見<a href="/review/zh-TW/topics/bonus-experience/">體驗金查核</a>。</p>
+
+  <h2>常見問題</h2>
+  <Faq items={faq} />
+  <p>相關查核：<a href="/review/zh-TW/topics/payout-risk/">出金風險專題</a> · <a href="/review/zh-TW/topics/bonus-experience/">體驗金查核</a> · <a href="/review/zh-TW/">評測總覽</a></p>
+</BaseLayout>
