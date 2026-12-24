@@ -98,7 +98,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-17',
     officialDomain: null,
-    summary: '平台宣稱唯一官網，卻有多個 ofa 網域並存；未揭露經營公司與牌照號碼，165 通報合計 12 件，ofa177.net 已被停止解析。',
+    summary: '鉅城娛樂城編輯評分 4.5 分：宣稱唯一官網卻有多個 ofa 網域並存，卻有多個 ofa 網域並存；未揭露經營公司與牌照號碼，165 通報合計 12 件，ofa177.net 已被停止解析。',
     tags: ['牌照未證實', '165通報', '停止解析', '多網域'],
     evidence: [
       { label: '警政署 165 假投資（博弈）網站通報資料', url: 'https://data.gov.tw/dataset/160055', checkedAt: '2026-12-17', note: '「鉅城娛樂城」10 筆紀錄合計 12 件（2023–2024）' },
@@ -129,7 +129,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-17',
     officialDomain: null,
-    summary: '歷史經營集團機房曾被查獲，起訴書記載調整賠率／機率；165 無相符紀錄。現行網站與歷史經營者是否同一未能證實，條款未能查證。',
+    summary: '贏家娛樂城編輯評分 1.5 分：歷史經營集團機房曾被查獲，起訴書記載調整賠率／機率；165 無相符紀錄。現行網站與歷史經營者是否同一未能證實，條款未能查證。',
     tags: ['牌照未證實', '機房判決', '條款未查證'],
     evidence: [
       { label: '警政署 165 通報與停止解析資料', url: 'https://data.gov.tw/dataset/160055', checkedAt: '2026-12-17', note: '以贏家娛樂城、WINBET、WGaming 及候選網域比對均無相符紀錄' },
@@ -159,7 +159,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-17',
     officialDomain: 'rggo5269.com',
-    summary: '判決連結的主站網域有兩起臺中機房判刑與金流洗錢起訴報導；未揭露經營公司，牌照宣稱與 PAGCOR 官方公告牴觸。',
+    summary: '富遊娛樂城編輯評分 0.5 分：判決連結的主站網域有兩起臺中機房判刑與金流洗錢起訴報導；未揭露經營公司，牌照宣稱與 PAGCOR 官方公告牴觸。',
     tags: ['牌照未證實', '機房判決', '165通報'],
     evidence: [
       { label: '警政署 165 假投資（博弈）網站通報資料', url: 'https://data.gov.tw/dataset/160055', checkedAt: '2026-12-17', note: '富遊娛樂（Rich Game）4 筆合計 8 件，為其他網域；rggo5269.com 本身無相符通報' },
@@ -189,7 +189,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-17',
     officialDomain: 'gm1688.net',
-    summary: '網域與條款證據最完整：未宣稱牌照、未揭露經營公司，首儲 5 倍流水，條款含沒收盈利與 IP 異常只退最後一筆。165 通報僅 2 件舊紀錄。',
+    summary: '大老爺娛樂城編輯評分 6.0 分：網域與條款證據在同批中最完整：未宣稱牌照、未揭露經營公司，首儲 5 倍流水，條款含沒收盈利與 IP 異常只退最後一筆。165 通報僅 2 件舊紀錄。',
     tags: ['未宣稱牌照', '條款公開', '165通報'],
     evidence: [
       { label: '警政署 165 假投資（博弈）網站通報資料', url: 'https://data.gov.tw/dataset/160055', checkedAt: '2026-12-17', note: 'oni618.gm1788.net 2 件（2022）；gm1688.net 本身無相符通報' },
@@ -219,7 +219,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-17',
     officialDomain: null,
-    summary: '判決記載的 tb657.com 已被停止解析，出金帳戶涉洗錢案；被指現行主站 tb668.com 身分未能以一手資料證實，條款全數未能查證。',
+    summary: '通博娛樂城編輯評分 0.5 分：判決記載的 tb657.com 已被停止解析，出金帳戶涉洗錢案；被指現行主站 tb668.com 身分未能以一手資料證實，條款全數未能查證。',
     tags: ['牌照未證實', '停止解析', '條款未查證'],
     evidence: [
       { label: '警政署遭停止解析涉詐網站資料', url: 'https://data.gov.tw/dataset/176455', checkedAt: '2026-12-17', note: 'tb657.com 於 2026-04 列入停止解析' },
