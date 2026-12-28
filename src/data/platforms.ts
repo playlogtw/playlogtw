@@ -250,7 +250,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-18',
     officialDomain: null,
-    summary: '判決確認九州後更名 LEO、同屬九州集團，集團案一審判刑可上訴；現行自稱官網至少三處說法不一致，無一能證實由原集團經營，165 通報合計 40 件。',
+    summary: '判決確認九州後更名 LEO、同屬九州集團，集團案一審判刑可上訴；現行自稱官網至少三處說法不一致，無一能證實由原集團經營，165 通報合計 40 件。編輯評分 1.5/10，出金未測試。',
     tags: ['牌照未證實', '165通報', '集團判決', '多網域'],
     evidence: [
       { label: '警政署 165 假投資（博弈）網站通報資料', url: 'https://data.gov.tw/dataset/160055', checkedAt: '2026-12-17', note: '名稱含九州或為 LEO娛樂城者 16 筆紀錄合計 40 件（2022–2024），涉及 15 個網址，未區分自營或冒名' },
@@ -282,7 +282,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-18',
     officialDomain: null,
-    summary: '以一手來源無法確認現行面向台灣現金玩家的凱旋娛樂城官方網站；同名候選站多為 2026 年新註冊的範本頁，經營公司、牌照與條款全數未能查證。',
+    summary: '多個 2026 年新註冊的 kaixuan 網域自稱凱旋娛樂城官方，內容拼湊且主體不一致；現行面向台灣現金玩家的官方網站無法以一手來源確認，經營公司、牌照與條款全數未能查證。編輯評分 0.5/10，出金未測試。',
     tags: ['身分未確認', '牌照未證實', '條款未查證'],
     evidence: [
       { label: '警政署 165 假投資（博弈）網站通報資料', url: 'https://data.gov.tw/dataset/160055', checkedAt: '2026-12-17', note: '無凱旋娛樂城紀錄；唯一含凱旋者為凱旋門（L’Arc Macau）2 件，屬不同品牌' },
@@ -314,7 +314,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-18',
     officialDomain: 'dbi88.gr66.net',
-    summary: '主站可達且條款公開，但未揭露經營公司、主站未宣稱牌照；多個同名網域並存且客服說法不一，165 無相符紀錄，同名判決與現行平台無證據連結。',
+    summary: '淘金娛樂城主站可達、條款公開，165 無相符紀錄；但未揭露經營公司、主站未宣稱牌照，多個同名網域並存且客服說法不一，手續費說法前後矛盾。編輯評分 6.5/10，出金未測試。',
     tags: ['未宣稱牌照', '條款公開', '多網域'],
     evidence: [
       { label: '警政署 165 通報與停止解析資料', url: 'https://data.gov.tw/dataset/160055', checkedAt: '2026-12-17', note: '以淘金及全部候選網域比對，通報與停止解析均無相符紀錄；查無不代表安全' },
@@ -345,7 +345,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-18',
     officialDomain: 'goodluck777.com',
-    summary: '台灣公司經營的社交型遊戲，官方不提供遊戲幣兌現，與現金娛樂城分開列示；主要風險是第三方幣商私下買賣遊戲幣與同名冒名站。',
+    summary: '金好運由台灣公司經營，官方系統不提供遊戲幣兌現，經營公司有揭露；主要風險是第三方幣商私下買賣遊戲幣，平台明文禁止並得停權歸零，另有同名冒名站。編輯評分 7.5/10，遊戲幣不能換現金。',
     tags: ['社交遊戲', '公司已揭露', '幣商風險', '165通報'],
     evidence: [
       { label: '金好運使用者合約（官網公開頁）', url: 'https://www.goodluck777.com/userRule?tab=contract', checkedAt: '2026-12-17', note: '揭露企業經營者為超遊國際有限公司；虛擬遊戲幣單向兌換、禁止買賣' },
@@ -377,7 +377,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-17',
     updatedAt: '2026-12-18',
     officialDomain: null,
-    summary: '國際品牌名義上 2022 年已關閉；台灣現行落地頁 yabo-tw.com 實際把註冊導向富遊，非獨立平台，未揭露經營公司與牌照號碼。',
+    summary: '亞博國際品牌名義上 2022 年已關閉，台灣落地頁 yabo-tw.com 實際把註冊導向富遊，非獨立平台；經營公司、牌照號碼與資金保管責任均未揭露。編輯評分 1.5/10，出金未測試。',
     tags: ['非獨立平台', '導流富遊', '牌照未證實'],
     evidence: [
       { label: '警政署 165 假投資（博弈）網站通報資料', url: 'https://data.gov.tw/dataset/160055', checkedAt: '2026-12-17', note: '亞博娛樂城與 yabo-tw.com 無相符紀錄；名稱相近的亞博國際 9 筆合計 11 件，身分未連結' },
@@ -411,7 +411,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-18',
     updatedAt: '2026-12-18',
     officialDomain: 'pinnacle.com',
-    summary: '官網同時出現兩套營運主體與牌照敘述（Anjouan／Curaçao）且未說明關係；台灣未被條款點名限制，但概括禁止於違法地區使用。',
+    summary: 'Pinnacle 官網同時出現 Anjouan 與 Curaçao 兩套營運主體與牌照敘述且未說明關係，牌照狀態待複核；台灣未被條款點名限制，但概括禁止於違法地區使用。編輯評分 6.5/10，出金未測試。',
     tags: ['牌照待複核', '主體不一致', '冒名判決'],
     evidence: [
       { label: 'Pinnacle 條款（Curaçao 版）', url: 'https://www.pinnacle.com/en/future/termsandconditions/curacao', checkedAt: '2026-12-18', note: '限制國家未列台灣，概括禁止違法地區使用' },
@@ -441,7 +441,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-18',
     updatedAt: '2026-12-18',
     officialDomain: 'bet365.com',
-    summary: '英國與直布羅陀牌照可在監管名冊核到，但合約主體依市場而異；條款未明文開放台灣、不收台幣轉帳、禁止 VPN。',
+    summary: 'bet365 英國與直布羅陀牌照可在監管名冊核到，是相對透明的一點；但條款未明文開放台灣、適用清單未含台灣、不收台幣轉帳且禁止 VPN。編輯評分 7.5/10，出金未測試。',
     tags: ['牌照可查', '台灣未開放', '禁VPN'],
     evidence: [
       { label: 'UK Gambling Commission 名冊（體育）', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/55148', checkedAt: '2026-12-18', note: 'Hillside (UK Sports) ENC 牌照 Active' },
@@ -472,7 +472,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-18',
     updatedAt: '2026-12-18',
     officialDomain: 'dafabet.com',
-    summary: '條款明文將 Taiwan 列入禁止地區，台灣使用者註冊即違約；Curaçao 牌照效期已屆滿、續發未證實。',
+    summary: 'Dafabet 條款明文將 Taiwan 列入禁止地區，台灣使用者註冊即違約且有沒收條款；Curaçao 牌照效期已屆滿，續發狀態未能證實。編輯評分 4.5/10，出金未測試。',
     tags: ['台灣禁止地區', '牌照效期屆滿', '沒收條款'],
     evidence: [
       { label: 'Dafabet 條款', url: 'https://www.dafabet.com', checkedAt: '2026-12-18', note: '第 4.3.1 條 Taiwan 列入 Prohibited Jurisdictions' },
@@ -501,7 +501,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-18',
     updatedAt: '2026-12-18',
     officialDomain: null,
-    summary: '品牌已於 2025 年改名 taptap，歷史牌照全數終止（曼島繳回、PAGCOR 取消），現行牌照未能查證，不可呈現為持牌平台。',
+    summary: '188BET 品牌已於 2025 年改名 taptap，歷史牌照全數終止，曼島牌照繳回、PAGCOR 牌照取消；現行牌照與條款未能查證，不可呈現為持牌平台。編輯評分 1.0/10，出金未測試。',
     tags: ['已改名', '牌照終止', '條款未查證'],
     evidence: [
       { label: 'Isle of Man GSC 前持牌人名冊', url: 'https://www.isleofmangsc.com', checkedAt: '2026-12-18', note: 'Cube Limited 牌照 2007–2024，狀態 Surrendered' },
@@ -532,7 +532,7 @@ export const platforms: Platform[] = [
   checkedAt: '2026-12-18',
   updatedAt: '2026-12-18',
   officialDomain: '1xbet.com',
-  summary: 'Curaçao 牌照可在監管機關證書頁核到（Caecus N.V.，Active），但台灣有選舉賭盤金流起訴案，經手逾 5.3 億元；現行條款原文未能取得。',
+  summary: '1xBet 的 Curaçao 牌照可在監管機關證書頁核到（Caecus N.V.，Active），但台灣選舉賭盤金流案經手逾 5.3 億元已被檢方起訴，現行條款原文未能取得。編輯評分 2.0/10，出金未測試。',
   tags: ['牌照可查', '選舉賭盤起訴', '條款未查證'],
   evidence: [
     { label: 'Curaçao Gaming Authority 證書頁', url: 'https://cert.cga.cw/token?id=493', checkedAt: '2026-12-18', note: 'Caecus N.V. 牌照 OGL/2024/1262/0493，狀態 Active，核准網域含 1xbet.com' },
