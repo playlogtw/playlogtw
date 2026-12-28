@@ -565,7 +565,7 @@ export const platforms: Platform[] = [
   checkedAt: '2026-12-18',
   updatedAt: '2026-12-18',
   officialDomain: 'stake.com',
-  summary: 'Stake 為庫拉索公司 Medium Rare N.V. 營運的加密貨幣娛樂城，宣稱持 CGA 牌照 OGL/2024/1451/0918；證書頁顯示 Active，但 2026-12-16 登記冊顯示期限欄已屆滿且狀態為 Assessment in progress，兩者口徑不一致。條款禁止地區名單未點名台灣，但境外牌照不使在台灣參與網路賭博合法化，仍有刑法第 266 條罰金風險。本站',
+  summary: 'Stake 牌照證書頁顯示 Active，但監管登記冊期限已屆滿、狀態為評估進行中，兩邊說法不一致；台灣未被條款點名限制，不等於在台合法。編輯評分 6.5/10，出金未測試。',
   tags: ['加密貨幣', 'USDT', '庫拉索牌照', '牌照狀態待確認', '165查無紀錄', ],
   evidence: [
     { label: 'Stake 服務條款（營運商、禁止地區、KYC、凍結與申訴）', url: 'https://stake.com/policies/terms', checkedAt: '2026-12-18', note: '條款 1.1、4.8、4.9、8.10、14.3、23' },
@@ -605,7 +605,7 @@ export const platforms: Platform[] = [
   checkedAt: '2026-12-18',
   updatedAt: '2026-12-18',
   officialDomain: 'bc.game',
-  summary: '現行 Anjouan 牌照可在監管機關名冊核到（Twocent Technology Limited，到期 2027-10-01），但前營運公司曾被庫拉索法院宣告破產、庫拉索牌照已撤銷；台灣未列入業者限制名單不等於合法。',
+  summary: 'BC.Game 現行 Anjouan 牌照可在名冊核到（到期 2027-10-01），但前營運公司曾被庫拉索法院宣告破產、原牌照已撤銷；台灣未列限制名單不等於合法。編輯評分 5.5/10，出金未測試。',
   tags: ['加密貨幣娛樂城', 'Anjouan 牌照可查', '前營運公司破產紀錄', '165 未查證'],
   evidence: [
     { label: 'Anjouan Gaming 公開牌照名冊', url: 'https://anjouangaming.com/license-register/?search=ALSI-202410011-FI1', checkedAt: '2026-12-18', note: 'Twocent Technology Limited，牌照 ALSI-202410011-FI1，狀態 valid，2024-10-02 核發、2027-10-01 到期，登記網域 12 個含 bc.game' },
@@ -643,7 +643,7 @@ export const platforms: Platform[] = [
   checkedAt: '2026-12-18',
   updatedAt: '2026-12-18',
   officialDomain: 'roobet.com',
-  summary: 'Curaçao 牌照 OGL/2024/687/0427 可在監管機關證書頁核到（Raw Entertainment B.V.，快取顯示 Active），台灣未列入限制名單，但條款禁止自違法地區使用，台灣網路賭博涉刑法第 266 條；條款另有全權酌情關帳凍結餘額條款。',
+  summary: 'Roobet 的 Curaçao 牌照可在證書頁核到，但條款保留全權酌情關帳、凍結餘額的權利；台灣未列限制名單，網路賭博仍涉刑法第 266 條。編輯評分 6.5/10，出金未測試。',
   tags: ['牌照可查', '台灣未列限制名單', '凍結條款', '165查無紀錄'],
   evidence: [
     { label: 'Curaçao Gaming Control Board 證書頁', url: 'https://cert.cga.cw/token?id=427', checkedAt: '2026-12-18', note: 'Raw Entertainment B.V.（公司編號 157205）牌照 OGL/2024/687/0427，核准網域含 Roobet.com；查核日即時擷取回 522，狀態 Active 來自 2026-10-28 快取' },
@@ -675,7 +675,7 @@ export const platforms: Platform[] = [
   checkedAt: '2026-12-18',
   updatedAt: '2026-12-18',
   officialDomain: 'duelbits.com',
-  summary: 'Curaçao 牌照號可在監管登記冊核到，但狀態為評估進行中、到期欄已過；台灣未列入平台限制名單，惟網路賭博仍涉刑法第 266 條。另有 12 個月閒置沒收與 2026 年熱錢包被盜事件。',
+  summary: 'Duelbits 牌照號查得到，狀態卻是評估進行中、到期欄已過；條款還有 12 個月閒置全額沒收，2026 年發生熱錢包被盜事件。編輯評分 5.5/10，出金未測試。',
   tags: ['牌照評估中', '閒置沒收', '熱錢包事件'],
   evidence: [
     { label: 'Curaçao Gaming Authority 牌照登記冊（2026-11-20 版）', url: 'https://gamingcontrol.spin-cdn.com/media/license_registry/20261120_20261120_ogl_registry.pdf', checkedAt: '2026-12-18', note: 'OGL/2024/1507/0838、Liquid Entertainment N.V.、狀態 Assessment in progress、到期欄 2025-12-24' },
@@ -709,7 +709,7 @@ export const platforms: Platform[] = [
   checkedAt: '2026-12-18',
   updatedAt: '2026-12-18',
   officialDomain: 'shuffle.com',
-  summary: 'Shuffle 為庫拉索持牌的境外加密貨幣娛樂城，牌照可在監管機關登記冊與證書查到且狀態有效；但條款以概括條款排除當地法律不允許的地區，未明列台灣不等於在台合法，台灣網路賭博仍有刑法第266條罰金風險。165開放資料查無紀錄，不代表安全。',
+  summary: 'Shuffle 牌照可在監管登記冊核到且狀態有效，是加密類相對透明的一家；但條款概括排除違法地區，未明列台灣不等於在台合法。編輯評分 8.0/10，出金未測試。',
   tags: ['加密貨幣娛樂城', 'USDT', '庫拉索牌照', '境外平台', ],
   evidence: [
     { label: 'Shuffle 服務條款（Version 2.1, October 2026）', url: 'https://shuffle.com/info/terms', checkedAt: '2026-12-18', note: '營運者 Natural Nine B.V.、登記號碼160998、牌照OGL/2024/1337/0628；第8.3條禁止地區未明列台灣但含概括條款；KYC、流水、凍結沒收條款' },
@@ -746,7 +746,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-18',
     updatedAt: '2026-12-18',
     officialDomain: null,
-    summary: '找不到可確認的現行官方平台：判決載明的 rybet8.com 已變成 K8凯发、888ry8.com 已改名富88；原機房集團與出金帳戶負責人均被判刑，165 無相符紀錄。',
+    summary: '皇家娛樂城找不到可確認的現行官方平台：判決中的 rybet8.com 已變成 K8、888ry8.com 改名富88，原機房集團與出金帳戶負責人均被判刑。編輯評分 0.5/10，出金未測試。',
     tags: ['無現行官網', '機房判決', '牌照未證實', '冒名詐騙'],
     evidence: [
       { label: '臺中地院 112 年度金重訴字第 636 號判決', url: 'https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=TCDM%2c112%2c%e9%87%91%e9%87%8d%e8%a8%b4%2c636%2c20260821%2c7', checkedAt: '2026-12-18', note: '認定機房經營皇家娛樂城（rybet8.com）等五站，首腦應執行 7 年 10 月' },
@@ -779,7 +779,7 @@ export const platforms: Platform[] = [
   checkedAt: '2026-12-18',
   updatedAt: '2026-12-18',
   officialDomain: null,
-  summary: '同名身分混淆：可核對的《錢街Online》是糖蛙公司經營、不兌現的社交遊戲；自稱可出金的現金版落地頁未揭露公司與牌照號碼，兩者關係無證據。165 兩份資料查無相符紀錄。',
+  summary: '錢街身分混淆：可核對的《錢街Online》是不兌現的社交遊戲，自稱可出金的現金版落地頁未揭露公司與牌照，兩者關係無任何證據，165 亦查無紀錄。編輯評分 0.5/10，出金未測試。',
   tags: ['身分未確認', '同名混淆', '牌照未證實', '社交遊戲同名'],
   evidence: [
     { label: 'App Store《錢街Online》頁面', url: 'https://apps.apple.com/tw/app/%E9%8C%A2%E8%A1%97online-%E9%BA%BB%E5%B0%87-%E6%8D%95%E9%AD%9A%E6%A9%9F-%E8%80%81%E8%99%8E%E6%A9%9F-%E7%B4%85%E5%8C%85%E9%9B%A8-%E5%A8%9B%E6%A8%82%E5%9F%8E/id1192272619', checkedAt: '2026-12-18', note: '供應商 TONWA ONLINE ENTERTAINMENT CO., LTD；明示不提供現金交易賭博、遊戲幣不可退換現金' },
@@ -815,7 +815,7 @@ export const platforms: Platform[] = [
   checkedAt: '2026-12-18',
   updatedAt: '2026-12-18',
   officialDomain: '168six.com',
-  summary: '168six.com 自 2015 年註冊、多份判決載明以此品牌經營賭博網站，2016 年經營者曾被判刑；現行站僅自稱菲律賓合法公司，未揭露公司名與牌照號碼，PAGCOR 認證名單查無。165 兩份開放資料查無品牌與網域紀錄。',
+  summary: '168娛樂城網域自 2015 年註冊，多份判決載明以此品牌經營賭博網站、2016 年經營者被判刑；現行站未揭露公司名與牌照號碼。編輯評分 2.5/10，出金未測試。',
   tags: ['牌照未證實', '經營者未揭露', '165查無紀錄', '同名網站多'],
   evidence: [
     { label: '警政署 165 假投資（博弈）網站通報資料', url: 'https://data.gov.tw/dataset/160055', checkedAt: '2026-12-18', note: 'CSV 45,258 筆至 2025-12-31，以「168娛樂城」「168six」比對無相符紀錄' },
@@ -851,7 +851,7 @@ export const platforms: Platform[] = [
   checkedAt: '2026-12-18',
   updatedAt: '2026-12-18',
   officialDomain: null,
-  summary: '身分未能確認：2013–2017 年代理文連結的 fk168.net、fk888.net 已於 2026 年重新註冊（現為越南語博弈頁面），fk588.net 查無註冊；無可確認的現行官方站、經營公司與條款。165 通報與停止解析均無相符紀錄。',
+  summary: '富貴娛樂城身分未能確認：舊代理文連結的網域已被重新註冊成越南語博弈頁面，無可確認的現行官方站、經營公司與條款，165 通報查無紀錄。編輯評分 0.5/10，出金未測試。',
   tags: ['身分未確認', '牌照未證實', '165查無紀錄', '條款未查證'],
   evidence: [
     { label: 'fk168.net 網域註冊資料（RDAP）', url: 'https://rdap.org/domain/fk168.net', checkedAt: '2026-12-18', note: '2026-10-16 才重新註冊，現為越南語博弈頁面，與歷史台灣平台同一性無法證明' },
@@ -884,7 +884,7 @@ export const platforms: Platform[] = [
     checkedAt: '2026-12-18',
     updatedAt: '2026-12-18',
     officialDomain: null,
-    summary: '與贏家娛樂城（WINBET）是不同網站。判決記載的 bw777.net 已於 2022 年被警方破獲，金流帳戶涉組織犯罪與洗錢起訴；現行官方網站與經營者未能確認，165 無相符紀錄。',
+    summary: '大贏家與贏家娛樂城是不同網站；判決記載的 bw777.net 已於 2022 年被警方破獲，金流帳戶涉組織犯罪與洗錢起訴，現行官方站未能確認。編輯評分 0.5/10，出金未測試。',
     tags: ['身分未確認', '牌照未證實', '條款未查證'],
     evidence: [
       { label: '新竹地院 113 年度竹簡字第 12 號判決', url: 'https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=SCDM%2c113%2c%e7%ab%b9%e7%b0%a1%2c12%2c20240115%2c1', checkedAt: '2026-12-18', note: '大贏家娛樂城網址為 bw777.net，2022-11-08 被臺中市刑大破獲；玩家罰金 5,000 元' },
