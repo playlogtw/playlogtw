@@ -68,6 +68,9 @@ export const categories: Record<
  * real score, licence or payout conclusion, are excluded from counts/rankings,
  * and their pages are noindex.
  */
+const D='2026-12-29';
+const e165=(n:string)=>({label:'警政署165假投資（博弈）通報',url:'https://data.gov.tw/dataset/160055',checkedAt:D,note:`45,258筆（2021-12-27–2025-12-31），${n}`});
+const s165=(n:string)=>({label:'警政署遭停止解析涉詐網站',url:'https://data.gov.tw/dataset/176455',checkedAt:D,note:`113,991筆（民國11412–11511），${n}；查無不代表安全`});
 export const platforms: Platform[] = [
   {
     slug: 'example-casino-review-tw',
@@ -2297,8 +2300,38 @@ export const platforms: Platform[] = [
     bonuses: '未查得傳統首存配對獎金，現行模式為 Rewards 與 rakeback：Bonus Drops、Reloads（每 24 小時可領一部分，無投注領 5%、依投注量最高 20%）、升級獎勵、每月獎勵，以及 0% 莊家優勢期間的 100% Rakeback、持有 RLB 代幣或 Rollbot 的 rakeback；多數獎勵 60% 入餘額、40% 入 Reloads。透明度缺口在於 Bonus Drop 與每月獎勵金額依個人投注而定、公式不公開，條款亦保留隨時撤回或取消優惠、認定濫用即拒付獎金與鎖帳的裁量權；獎勵入餘額後的流水要求未能查證。本站不提供優惠碼或註冊連結。',
     games: '產品包括自家 Originals（如 Dice、Crash、Plinko、Mines，幫助中心稱一般 RTP 99%）、第三方老虎機與真人娛樂場、體育投注，以及 RLB 平台代幣與 Rollbot NFT；曾有加密期貨產品，現況未能以一手頁面查證。遊戲數量、供應商名單與 provably fair 公平性宣稱未以獨立一手證據逐項證實。代幣與 NFT 價格波動、質押解鎖需較高驗證等級等，屬額外資產風險。',
     verdict: 'Rollbit 是營運多年、身分可確認的加密娛樂城，現行安儒昂牌照有登記冊讀取紀錄支持；但前庫拉索牌照已被監管機關撤銷、前營運者涉烏克蘭洗錢扣押案，出金凍結條款寬泛且未解投訴多，整體對手方風險偏高。對台灣讀者而言，條款未排除台灣不等於合法，網路賭博涉刑法第 266 條五萬元以下罰金，經營或代理涉第 268 條；165 查無紀錄不代表安全。編輯評分 5.0／10（詐騙與判決 2.0、出金條款與糾紛 1.0、優惠透明度 1.0、經營與牌照揭露 1.0），出金未測試，分數不是推薦。',
+    },
   },
-},
+  {slug:'renyibo-review-tw',name:'任你博娛樂城',aliases:['999xc.net'],category:'casino',status:'active',score:5.0,checkedAt:D,updatedAt:D,officialDomain:'999xc.net',
+summary:'任你博 999xc.net 條款與優惠公式公開、165 精確比對查無紀錄，但歷史投資與客服經營涉賭博洗錢判刑，首儲存1000送1000須打15倍流水，公司與牌照均未揭露可核。編輯評分 5.0/10，出金未測試。',
+tags:['條款可讀','首儲15倍流水','公司牌照未揭露','165查無紀錄'],
+evidence:[{label:'任你博官網',url:'https://999xc.net/',checkedAt:D,note:'牌照宣稱僅圖片與日期，無機關號碼，更新日期兩處不一致'},{label:'幫助中心',url:'https://999xc.net/help',checkedAt:D,note:'一般1倍流水、台幣每日1次、身分驗證、資料不實凍結'},{label:'首儲優惠',url:'https://999xc.net/promotion/article/51',checkedAt:D,note:'存1000送1000、15倍公式、套利扣盈利與本金'},e165('任你博/999xc 精確0筆'),s165('999xc.net 0筆'),{label:'嘉義地院109金重訴8',url:'https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=CYDM%2c109%2c%e9%87%91%e9%87%8d%e8%a8%b4%2c8%2c20221216%2c2',checkedAt:D,note:'歷史投資任你博、客服美工，賭博洗錢判刑；現行經營者同一性未證'}],
+faq:[{q:'任你博首儲流水多少？',a:'存1000送1000，流水15倍，公式(1000+1000)×15=30,000，彩票棋牌捕魚不計；須投注前向客服申請。'},{q:'編輯評分怎麼來的？',a:'詐騙與判決2.0、出金條款1.5、優惠透明1.5、經營牌照0，合計5.0/10。出金未測試，分數不是推薦。'}],
+sections:{official:'現行主站999xc.net，判決亦曾記載此網址。官網宣稱持牌但僅圖片與日期，無經營公司、發照機關、牌照號碼可核，兩處更新日期不一致。165兩檔精確比對0筆，查無不代表安全。歷史上有人投資任你博並負責客服美工，涉賭博洗錢判刑，現行經營者是否相同未證實。台灣網路賭博涉刑法第266條。',payments:'一般存款1倍流水可出款，台幣託售每日1次、USDT不限次，宣稱免手續費；首次存款與出金須身分驗證，資料不實得凍結或終止帳號。套利、對沖等違規投注得取消優惠並扣除盈利和本金，平台保留最終解釋權。託售金額上下限未能查證，出金未測試。',bonuses:'首儲存1000送1000、15倍流水附公式；存2萬以上另送10%最高5000；回娘家紅包5倍流水；VIP返水0.3%–0.7%。須投注前申請，彩票棋牌捕魚不計首儲流水。',games:'體育與真人百家樂等，判決記載體育及百家樂投注；供應商授權未能查證。',verdict:'條款透明度在本批較高、165查無，但公司牌照全未揭露、歷史經營判刑、首儲門檻重且沒收條款及於本金。評分5.0/10，出金未測試，不是推薦。'}},
+{slug:'3a-casino-review-tw',name:'3A娛樂城',aliases:['3a1788.bet','aaa1788.com'],category:'casino',status:'active',score:3.0,checkedAt:D,updatedAt:D,officialDomain:'3a1788.bet',
+summary:'3A娛樂城現行頁面可達、首儲宣稱1倍流水，但165同名通報17列23件、兩起台中經營機房判刑，多網域歸屬混雜，公司與牌照均未揭露。編輯評分 3.0/10，出金未測試。',
+tags:['165通報23件','機房判刑','多網域','公司牌照未揭露'],
+evidence:[{label:'3A優惠頁',url:'https://m.3a1788.bet/promos',checkedAt:D,note:'首儲1000送1000表列1倍、USDT 1%、返水0.4–0.8%、沒收條款'},{label:'關於我們',url:'https://m.3a1788.bet/problem/company',checkedAt:D,note:'TST/GLI宣稱無證書，公司牌照未揭露'},e165('3A娛樂城16列21件+3A遊戲城1列2件'),s165('3a1888.com、penny1011.aaawin88.com停止解析；3a1788.bet本身0筆'),{label:'臺中地院112易3476',url:'https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=TCDM%2c112%2c%e6%98%93%2c3476%2c20240507%2c1',checkedAt:D,note:'經營3A機房判刑，yi999.aaa1788.com'}],
+faq:[{q:'3A娛樂城165紀錄如何？',a:'同名通報17列23件（2022–2025），含相關網域家族；多網域歸屬混雜，不能全數歸同一經營者，也不能排除代理冒名。'},{q:'編輯評分怎麼來的？',a:'詐騙與判決0.5、出金條款1.0、優惠透明1.5、經營牌照0，合計3.0/10。出金未測試。'}],
+sections:{official:'現行公開頁m.3a1788.bet自稱官方網站，判決曾連結aaa1788.com等網域與3A機房，但多網域是否同一經營者未證實。公司、牌照、TST/GLI證書均未揭露可核。165同名通報17列23件。',payments:'優惠條款載明異常或套利可取消資格、扣除彩金與盈利，平台最終解釋；一般託售限額、手續費、KYC、凍結條件未能查證。出金未測試。',bonuses:'首儲1000送1000表列1倍流水但計算基礎未明寫，限台幣須投注前申請；USDT充值送1%表列1倍；VIP返水0.4%–0.8%宣稱免流水，部分遊戲不計。',games:'真人、體育、彩票、電子、棋牌、捕魚等宣稱；供應商授權未能查證。',verdict:'優惠寫得具體，但165通報與機房判刑紀錄重、身分混雜、公司牌照空白。評分3.0/10，出金未測試，不是推薦。'}},
+{slug:'super-casino-review-tw',name:'SUPER娛樂城',aliases:['king888.pro','sp88.bet'],category:'casino',status:'active',score:0.5,checkedAt:D,updatedAt:D,officialDomain:'king888.pro',
+summary:'SUPER娛樂城現行站 king888.pro 與 sp88.bet 可達，但 sp88.bet 已列165停止解析名單，同名機房曾判刑且同一性未證實，公司牌照與條款均未能查證。編輯評分 0.5/10，出金未測試。',
+tags:['停止解析紀錄','同名機房判刑','條款未能查證'],
+evidence:[{label:'SUPER現行站',url:'https://king888.pro/',checkedAt:D,note:'JS站，條款優惠未能讀取，上線前需複核'},{label:'sp88.bet',url:'https://sp88.bet/',checkedAt:D,note:'同標題'},e165('SUPER/king888/sp88 0筆'),s165('www.sp88.bet精確1筆（2026-05）'),{label:'臺中地院111易420',url:'https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=TCDM%2c111%2c%e6%98%93%2c420%2c20220421%2c1',checkedAt:D,note:'同名SUPER機房判刑，同一性未證'}],
+faq:[{q:'SUPER娛樂城為什麼分數低？',a:'現行網域sp88.bet遭停止解析，公司牌照未揭露，條款與優惠一手文本未能讀取，同名機房判刑同一性未證實。'},{q:'編輯評分怎麼來的？',a:'詐騙與判決0.5、其餘三項0，合計0.5/10。出金未測試。'}],
+sections:{official:'king888.pro與sp88.bet標題同為SUPER娛樂城，註冊人未揭露，公司牌照未能查證。sp88.bet列停止解析名單。2020–2021同名機房判刑與現行站同一性未證實。',payments:'條款JS載入未能讀取，出金凍結沒收未能查證，出金未測試。',bonuses:'優惠頁未能讀取，流水未能查證。',games:'體育與娛樂城宣稱，供應商未能查證。',verdict:'警示等級：停止解析紀錄加身分條款空白。評分0.5/10，不是推薦。'}},
+{slug:'jy-casino-review-tw',name:'JY娛樂城',aliases:['jyec168.com'],category:'casino',status:'closed',score:0.0,checkedAt:D,updatedAt:D,officialDomain:'jyec168.com',
+summary:'JY娛樂城官網已停止服務且未交代帳戶餘額處理，中檢2026年12月起訴其博弈洗錢集團44人、投注金額逾27億元（起訴非判決確定）。編輯評分 0.0/10，出金未測試。',
+tags:['已停業','起訴44人','餘額未交代'],
+evidence:[{label:'JY停服公告',url:'https://jyec168.com/',checkedAt:D,note:'停止服務，僅留LINE，未交代餘額'},{label:'中央社2026-12-01',url:'https://www.cna.com.tw/news/asoc/202612010064.aspx',checkedAt:D,note:'起訴44人、投注27.7億、假交易洗錢'},e165('JY/jyec168精確0筆'),s165('精確0筆')],
+faq:[{q:'JY娛樂城還能玩嗎？',a:'官網已公告停止服務，餘額處理未交代；同名推廣站勿儲值。'},{q:'編輯評分怎麼來的？',a:'四項皆0，合計0.0/10。起訴不等於判決確定。'}],
+sections:{official:'jyec168.com僅剩停服公告，公司牌照未能查證。中央社報導中檢起訴JY博弈洗錢集團44人，假帳號招攬、假交易掩飾賭資，投注逾27億元；起訴非判決。165兩檔精確0筆。',payments:'已停服，餘額處理未交代；出金未測試。',bonuses:'已停服，無現行優惠。',games:'歷史提供百家樂、老虎機（檢方說法）。',verdict:'停業加重大起訴，警示頁。評分0.0/10。'}},
+{slug:'bole-casino-review-tw',name:'博樂娛樂城',aliases:['fafa88.tw'],category:'casino',status:'pending',score:0.5,checkedAt:D,updatedAt:D,officialDomain:null,
+summary:'博樂娛樂城查無可錨定現行官網，2019年代理經營機房曾判刑，品牌名亦被詐欺集團冒用，公司牌照條款全數未能查證。編輯評分 0.5/10，出金未測試。',
+tags:['身分未確認','代理判刑','品牌被冒用'],
+evidence:[{label:'新北地院109原易41',url:'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=PCDM%2C109%2C%E5%8E%9F%E6%98%93%2C41%2C20200819%2C1',checkedAt:D,note:'fafa88.tw後台代理判3月'},e165('博樂娛樂城/fafa88.tw精確0筆；博樂子字串3筆為博樂信用網不同實體'),s165('精確0筆')],
+faq:[{q:'博樂娛樂城官網是哪個？',a:'未能查證。搜尋僅SEO宣傳頁，勿依私訊連結儲值；泊樂娛樂城為不同品牌。'},{q:'編輯評分怎麼來的？',a:'詐騙與判決0.5、其餘0，合計0.5/10。出金未測試。'}],
+sections:{official:'無現行官網錨點，公司牌照未能查證。2019年機房管理博樂後台代理判刑；2024年詐欺者以博樂名義行騙，屬品牌冒用紀錄。165精確0筆。',payments:'條款未能查證，出金未測試。',bonuses:'優惠流水未能查證。',games:'未能查證。',verdict:'身分未確認警示頁。評分0.5/10，不是推薦。'}},
 ];
 
 export const realPlatforms = platforms.filter((p) => !p.isExample);
