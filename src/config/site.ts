@@ -4,7 +4,7 @@ export const site = {
   url: 'https://playlogtw.com',
   locale: 'zh-TW',
   description:
-    'PlayLogTW 是台灣娛樂城查核誌，整理台灣玩家常查的平台分類、評測方法與查核紀錄；收錄不等於推薦，評分不保證出金。',
+    'PlayLogTW 是台灣娛樂城查核與平台評測網站，整理台灣玩家常查的平台分類、評測方法與查核紀錄；收錄不等於推薦，評分不保證出金。',
   author: 'PlayLogTW 編輯部',
   email: 'drinkanytime6@gmail.com',
 } as const;
