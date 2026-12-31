@@ -2883,6 +2883,122 @@ sections:{official:'無現行官網錨點，公司牌照未能查證。2019年�
     "verdict": "編輯評分6.5/10（詐騙與判決3.0、退費條款透明度1.5、優惠透明度1.0、經營與牌照揭露1.0）。公司揭露完整、165查無、未查得營運者涉詐刑事判決；主要風險是幣商買賣經判決證詞證實、三角詐欺以遊戲幣為工具、退費條文矛盾與滿七日不得退費。認明官方網域 bonuswinner.com.tw，勿私下買賣金幣，遇到要求匯款買幣者先停手並撥165。"
   }
 },
+{
+    slug: 'william-hill-review-tw', name: 'William Hill', aliases: ['williamhill.com', 'William Hill Global PLC', '威廉希爾'],
+    category: 'sportsbook', status: 'active', score: 7.5, checkedAt: "2026-12-31", updatedAt: "2026-12-31", officialDomain: 'williamhill.com',
+    summary: '國際客戶由馬爾他 William Hill Global PLC（C 96298）經營，MGA 牌照 MGA/CRP/121/2006-05 至 2028-03-19，MGA 驗證頁 Licensed 且登記 williamhill.com；英國客戶另由 WHG (International) Limited（UKGC 帳號 39225 Active）經營。限制名單未列台灣，但條款概括排除博弈違法地區、合法性自負，無台灣授權，在台賭博涉刑法第266條。UKGC 三度處分（2018 £6.2m、2023 WHG £12.5m、2025 £82,687，反洗錢／社會責任缺失）。165 精確相符 0 筆。編輯評分 7.5/10，出金未測試。',
+    tags: ['國際運彩', 'MGA牌照', 'UKGC罰款', '未列名不等於合法', '165查無紀錄'],
+    evidence: [
+      { label: 'MGA 驗證頁 William Hill Global PLC', url: 'https://authorisation.mga.org.mt/verification.aspx?lang=EN&company=3358d23c-c63c-4fff-a7e2-079ca9a464f4&details=1', checkedAt: "2026-12-31", note: 'MGA/CRP/121/2006-05 Licensed，登記 williamhill.com' },
+      { label: 'UKGC 登記 39225', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39225', checkedAt: "2026-12-31", note: 'WHG (International) Limited 牌照 Active' },
+      { label: '國際版條款 v1.13', url: 'https://help.williamhill.com/hc/en-gb/articles/29441330630301-Terms-Conditions-International-Customers-excluding-UK-Jersey-Gibraltar-and-Ireland', checkedAt: "2026-12-31", note: '1.1.4 禁止名單未列台灣、概括排除違法地區；1.1.9 合法性自負' },
+      { label: 'UKGC 2023 處分 £19.2m', url: 'https://www.gamblingcommission.gov.uk/news/article/william-hill-group-businesses-to-pay-record-gbp19-2m-for-failures', checkedAt: "2026-12-31", note: 'WHG £12.5m，反洗錢／社會責任缺失' },
+      e165('williamhill 精確0筆'), s165('williamhill.com 0筆'),
+    ],
+    faq: [
+      { q: '台灣可以用 William Hill 嗎？', a: '限制名單未列台灣不等於開放：條款概括排除博弈違法地區並將合法性責任歸於使用者，無台灣授權，在台賭博涉刑法第266條。' },
+      { q: '編輯評分怎麼來的？', a: '詐騙與判決3.0、出金條款2.0、優惠透明1.5、經營牌照1.0，合計7.5/10。出金未測試，分數不是推薦。' },
+    ],
+    sections: {
+      official: '三主體分地區不可混用：國際客戶 William Hill Global PLC（馬爾他 C 96298，MGA/CRP/121/2006-05 至2028-03-19，MGA 驗證頁 Licensed）；英國 WHG (International) Limited（直布羅陀 99191，UKGC 39225 Active、Gibraltar 034／042 條款自述、持有人列登記冊）。UKGC 三度處分均反洗錢／社會責任缺失，非詐騙判決。165 精確相符 0 筆。',
+      payments: '條款載客戶資金隔離於 Bank of Valletta ring-fenced 帳戶（不保證全額返還），隨時可申請提領，滾動180天存款 €2,000 額外驗證，違規得扣留存款與餘額，國際版12個月 inactive（月費金額條款未載、未能查證），爭議6個月內提出、可向 eCOGRA／MGA 申訴，馬爾他法院專屬管轄。出金未測試。',
+      bonuses: '迎新條件官網具體（Vegas £20 免存款10x流水72小時上限£25等）但均英國限定，台灣可領條件未能查證。',
+      games: '體育博彩兼娛樂城賓果撲克。供應商授權未逐項查證。',
+      verdict: '雙監管登記可查、條款完整，但重複監管處分且條款以當地法排除台灣。評分 7.5/10，出金未測試，不是推薦。',
+    },
+  },
+  {
+    slug: 'ladbrokes-review-tw', name: 'Ladbrokes', aliases: ['ladbrokes.com', 'LC International Limited', '立博'],
+    category: 'sportsbook', status: 'active', score: 7.5, checkedAt: "2026-12-31", updatedAt: "2026-12-31", officialDomain: 'ladbrokes.com',
+    summary: '直布羅陀 LC International Limited（46808，Entain 集團）經營，UKGC 帳號 54743 網域 ladbrokes.com 登記 Active，Gibraltar 牌照 010／012 見條款、持有人列登記冊。關鍵限制：官方註冊白名單僅 Gibraltar、Jersey、愛爾蘭、英國，台灣不在其中，違法地區注單得扣留付款並作廢，無台灣授權。UKGC 兩度大額處分（2019 £5.9m、2022 LC International £14m）。165 精確相符 0 筆。編輯評分 7.5/10，出金未測試。',
+    tags: ['國際運彩', 'UKGC登記', '註冊白名單排除台灣', '165查無紀錄'],
+    evidence: [
+      { label: 'UKGC 網域列 54743', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/54743', checkedAt: "2026-12-31", note: 'ladbrokes.com Active' },
+      { label: '官方註冊地區頁', url: 'https://help.ladbrokes.com/en/general-information/registration/wherecaniregisterfrom', checkedAt: "2026-12-31", note: '僅 Gibraltar、Jersey、愛爾蘭、英國' },
+      { label: 'ROW 版條款', url: 'https://help.ladbrokes.com/en/general-information/legal-matters/general-terms-and-conditions/general-row', checkedAt: "2026-12-31", note: 'LC International 46808、Gibraltar 010／012、32.1.5 違法地區扣留作廢' },
+      { label: 'UKGC 2022 處分 £17m', url: 'https://www.gamblingcommission.gov.uk/news/article/entain-to-pay-gbp17-million-for-regulatory-failures', checkedAt: "2026-12-31", note: 'LC International £14m' },
+      e165('ladbrokes 精確0筆'), s165('ladbrokes.com 0筆'),
+    ],
+    faq: [
+      { q: '台灣可以用 Ladbrokes 嗎？', a: '不能依條款使用：註冊白名單僅四地、台灣不在其中，違法地區注單得扣留付款並作廢。無台灣授權，在台賭博涉刑法第266條。' },
+      { q: '編輯評分怎麼來的？', a: '詐騙與判決3.0、出金條款2.0、優惠透明1.5、經營牌照1.0，合計7.5/10。出金未測試，分數不代表台灣可用。' },
+    ],
+    sections: {
+      official: 'LC International Limited（直布羅陀 46808，Entain）經營線上站，UKGC 54743 網域 Active，Gibraltar 登記冊列名；英國實體店為另一主體不可混用。UKGC 兩度大額處分屬反洗錢／社會責任缺失。165 精確相符 0 筆。',
+      payments: '條款載資金隔離獨立帳戶受託人控制（自述），現金隨時可提、卡／銀行提領免費，查核延遲至5工作天，KYC 未滿意得保留資金關戶，獎金期間提領沒收獎金與待定贏款，13個月 inactive 月扣 £3（可請求退還），IBAS／Gibraltar Commissioner ADR。出金未測試。',
+      bonuses: '流水與免費注條件官網具體（迎新英愛限定、7天到期本金不返），台灣無適用優惠。',
+      games: '體育博彩兼娛樂城。供應商授權未逐項查證。',
+      verdict: '登記可查但白名單明確排除台灣，評分反映證據品質。評分 7.5/10，出金未測試，不是推薦。',
+    },
+  },
+  {
+    slug: 'betano-review-tw', name: 'Betano', aliases: ['betano.com', 'Kaizen Gaming International Limited'],
+    category: 'sportsbook', status: 'active', score: 7.5, checkedAt: "2026-12-31", updatedAt: "2026-12-31", officialDomain: 'betano.com',
+    summary: 'Kaizen Gaming 旗下國際運彩，營運與持牌同一主體 Kaizen Gaming International Limited（馬爾他 C 43209），MGA 牌照 MGA/CRP/152/2007 登記 Licensed、核准網域含 betano.com。禁止地區名單未列台灣，但概括要求所在地合法，未列名不等於合法，在台賭博涉刑法第266條。條款載存款未投注完可拒提領或要求賠率1.50以上投注5倍、KYC 不實可保留存款、休眠月費約 $20 扣至歸零。165 精確相符 0 筆。編輯評分 7.5/10，出金未測試。',
+    tags: ['國際運彩', 'MGA牌照', '未投注拒提領', '165查無紀錄'],
+    evidence: [
+      { label: 'MGA 驗證頁 Kaizen Gaming', url: 'https://authorisation.mga.org.mt/verification.aspx?lang=EN&company=160deea8-baed-4221-9ce3-08bb3bb7c3b4&details=1', checkedAt: "2026-12-31", note: 'MGA/CRP/152/2007 Licensed，核准 betano.com' },
+      { label: '官網條款 lat 版 V2.4', url: 'https://develop-v3-cl-staging-c0j9vocf.betano.com/en/lounge/offers/347497/', checkedAt: "2026-12-31", note: '8.1.4 禁止名單未列台灣；4.8–4.10 未投注提領限制；正式站版本上線前複核' },
+      e165('betano 精確0筆'), s165('betano.com 0筆'),
+    ],
+    faq: [
+      { q: '台灣可以用 Betano 嗎？', a: '禁止名單未列台灣不等於合法：條款概括要求所在地合法，無台灣授權，在台賭博涉刑法第266條。' },
+      { q: '編輯評分怎麼來的？', a: '詐騙與判決3.5、出金條款1.5、優惠透明1.5、經營牌照1.0，合計7.5/10。出金未測試，分數不是推薦。' },
+    ],
+    sections: {
+      official: '營運持牌同一主體、MGA 登記 Licensed，檢索範圍內未查得對 Betano 本身監管罰款原文（集團訊號未能查證）。165 精確相符 0 筆。',
+      payments: '無理由關戶原則退可用餘額；但存款未投注完可拒提領或要求5倍投注、KYC 不實可保留存款、獎金濫用可保留全部餘額、休眠12個月後月收約 $20 至歸零、未見資金隔離條款、馬爾他法院／仲裁。出金未測試。',
+      bonuses: '獎金規則與首存結構寫入條款（秘魯版金額、免費旋轉贏款15倍流水、流水前提領取消獎金），台灣適用金額未能查證。',
+      games: '體育博彩兼娛樂城。供應商授權未逐項查證。',
+      verdict: '牌照登記品質佳、出金條款嚴苛，且不開放台灣合法使用。評分 7.5/10，出金未測試，不是推薦。',
+    },
+  },
+  {
+    slug: 'leovegas-review-tw', name: 'LeoVegas', aliases: ['leovegas.com', 'LeoVegas Gaming plc'],
+    category: 'sportsbook', status: 'active', score: 7.5, checkedAt: "2026-12-31", updatedAt: "2026-12-31", officialDomain: 'leovegas.com',
+    summary: 'LeoVegas Gaming plc 經營，MGA 牌照 MGA/CRP/237/2013 驗證頁 Licensed 且 leovegas.com 列明，UKGC 帳號 39198 四項活動 Active，雙登記一手可查。台灣未列入禁止名單但有概括違法地區條款，無台灣許可。多國罰款累計：UKGC 2018 £600k、2022 £1.32m、荷蘭 €500k、安大略 CAD 25k。國際版條款原文本次 403、條號為二手引述。165 精確相符 0 筆。編輯評分 7.5/10，出金未測試。',
+    tags: ['國際運彩', 'MGA牌照', 'UKGC登記', '多國罰款', '165查無紀錄'],
+    evidence: [
+      { label: 'MGA 驗證頁 LeoVegas Gaming plc', url: 'https://authorisation.mga.org.mt/verification.aspx?company=726b906b-4fe8-4cf9-9294-0a6a8a808d90&details=1', checkedAt: "2026-12-31", note: 'MGA/CRP/237/2013 Licensed，leovegas.com 列明' },
+      { label: 'UKGC 登記 39198', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39198', checkedAt: "2026-12-31", note: '039198-R-319450-029 四項 Active' },
+      { label: 'UKGC 2022 罰款 £1.32m', url: 'https://www.gamblingcommission.gov.uk/news/article/online-operator-leovegas-fined-gbp1-2-million', checkedAt: "2026-12-31", note: '社會責任與反洗錢缺失' },
+      e165('leovegas 精確0筆'), s165('leovegas.com 0筆'),
+    ],
+    faq: [
+      { q: '台灣可以用 LeoVegas 嗎？', a: '台灣未被點名禁止不等於合法：條款概括排除違法地區，無台灣許可，在台賭博涉刑法第266條。' },
+      { q: '編輯評分怎麼來的？', a: '詐騙與判決3.0、出金條款2.0、優惠透明1.5、經營牌照1.0，合計7.5/10。出金未測試，分數不是推薦。' },
+    ],
+    sections: {
+      official: 'MGA／UKGC 雙登記一手可查；多國監管罰款累計含誤導廣告與自排客戶處理缺失。國際版條款 v2.9 原文本次擷取 403，條號內容為二手引述交叉一致，上線前複核。165 精確相符 0 筆。',
+      payments: '條款引述：出金24小時目標／5工作天上限，KYC 未配合扣留，未下注存款出金收5%，休眠12個月後 €5/月，重複帳戶扣10%（最低€30），eCOGRA ADR。出金未測試。',
+      bonuses: '迎新35倍存款流水（非紅利基數）、最高 €1,000，數字來自優惠條款二手引述，首頁未載倍數。',
+      games: '娛樂城兼體育博彩。供應商授權未逐項查證。',
+      verdict: '雙登記品質佳但罰款紀錄多、條款原文待複核，且不開放台灣合法使用。評分 7.5/10，出金未測試，不是推薦。',
+    },
+  },
+  {
+    slug: 'bwin-review-tw', name: 'bwin', aliases: ['bwin.com', 'ElectraWorks Europe Limited', 'bwin Holdings (Malta) Limited'],
+    category: 'sportsbook', status: 'active', score: 7.0, checkedAt: "2026-12-31", updatedAt: "2026-12-31", officialDomain: 'bwin.com',
+    summary: 'Entain 集團國際運彩，EU 營運主體 ElectraWorks Europe Limited（C92636），MGA 牌照 MGA/CRP/688/2019 登記於 bwin Holdings (Malta) Limited、Licensed、核准網域含 bwin.com，UKGC 交易名稱與網域均 Active。台灣「必贏娛樂城」使用的 bwin188.net、bwin688.net、bwin5799.com 不在 MGA 核准清單，165 有通報與停止解析紀錄，與官方 bwin.com 不同主體。條款概括禁止違法地區使用。165 官方網域精確相符 0 筆。編輯評分 7.0/10，出金未測試。',
+    tags: ['國際運彩', 'MGA牌照', '必贏借名警示', '165查無紀錄'],
+    evidence: [
+      { label: 'MGA 驗證頁 bwin Holdings', url: 'https://authorisation.mga.org.mt/verification.aspx?company=7627d226-df21-437e-89f2-5d323a0d88dd&details=1', checkedAt: "2026-12-31", note: 'MGA/CRP/688/2019 Licensed，核准 bwin.com 等7網域' },
+      { label: 'UKGC 網域列 54743', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/54743', checkedAt: "2026-12-31", note: 'bwin.com Active' },
+      { label: 'UKGC 2018 罰款 £350,000', url: 'https://www.gamblingcommission.gov.uk/news/article/gambling-business-fined-gbp350-000-for-advertising-failures', checkedAt: "2026-12-31", note: 'ElectraWorks 誤導獎金廣告，含 bwin.com' },
+      e165('bwin.com 精確0筆；必贏 bwin188.net 2件、bwin688.net 1件屬不同主體'), s165('bwin.com 0筆；bwin5799.com 1筆屬不同主體'),
+    ],
+    faq: [
+      { q: 'bwin 和台灣必贏娛樂城是同一家嗎？', a: '不是。官方 bwin 僅 bwin.com 等 MGA 核准網域；必贏使用的 bwin188.net、bwin688.net、bwin5799.com 不在核准清單，165 有通報與停止解析紀錄，屬借名不同主體。' },
+      { q: '編輯評分怎麼來的？', a: '詐騙與判決3.0、出金條款2.0、優惠透明1.0、經營牌照1.0，合計7.0/10。出金未測試，分數不是推薦。' },
+    ],
+    sections: {
+      official: 'MGA 登記 Licensed、UKGC Active，營運與持牌主體關係有揭露；2018年誤導獎金廣告罰 £350,000，2022年同持牌主體涉 £14m 和解。bwin.com 條款頁本次擷取遭擋，條款引用同集團同牌照姊妹品牌 EU 版，上線前複核。165 官方網域 0 筆。',
+      payments: '條款載資金隔離、提領處理最長2工作天、KYC 未完成可扣留餘額、沒收裁量寬（他站被疑詐欺亦可扣）、休眠365天後收費、18個月可扣留關戶（可取回）、eCOGRA／MGA 申訴、馬爾他法院管轄。出金未測試。',
+      bonuses: '一般規則體育獎金5倍獎金加5倍存款、賠率1.7以上；bwin.com 現行迎新原文未能查證。',
+      games: '體育博彩兼娛樂城。供應商授權未逐項查證。',
+      verdict: '官方登記可查，最大風險是台灣必贏借名混淆；且條款不開放台灣合法使用。評分 7.0/10，出金未測試，不是推薦。',
+    },
+  },
 ];
 
 export const realPlatforms = platforms.filter((p) => !p.isExample);
